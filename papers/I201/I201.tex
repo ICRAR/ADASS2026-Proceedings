@@ -34,11 +34,11 @@
 % Use mixed case type for the shortened title
 % Ensure shortened title does not cause an overfull hbox LaTeX error
 % See ASPmanual2010.pdf 2.1.4  and ManuscriptInstructions.pdf for more details
-\markboth{Author1, Author2, and Author3}{Short Title}
+\markboth{Bait et al.}{Learning the Radio Sky}
 
 \begin{document}
 
-\title{ADASS Author Template with Long Title}
+\title{Learning the Radio Sky: Representation Learning from Visibilities to Data Archives}
 
 % Note the position of the comma between the author name and the 
 % affiliation number.
@@ -49,14 +49,23 @@
 % authors share an affiliation this should be in a single \affil which can then
 % be referenced for several author names. If only one affiliation, no footnotes are needed.
 % See ManuscriptInstructions.pdf and ASP's manual2010.pdf 3.1.4 for more details
-\author{Sample~Author1,$^1$ Sample~Author2,$^2$ and Sample~Author3$^2$}
-\affil{$^1$Institution Name, Institution City, State/Province, Country; \email{AuthorEmail@email.edu}}
-\affil{$^2$Institution Name, Institution City, State/Province, Country}
+\author{O. Bait$^{1,2}$, B. Mason$^{1}$, E. Lastufka$^{3}$, D. Schaerer$^{4}$, S. Voloshynovskiy$^{3}$, and E. Murphy$^{1}$
+\affil{$^1$National Radio Astronomy Observatory, 520 Edgemont Road, Charlottesville, VA 22903, USA}
+\affil{$^2$The NSF-Simons AI Institute for Cosmic Origins, USA, 201 E. 24th Street, POB 4.102, Austin, Texas 78712-1229 \email{obait@nrao.edu}} 
+\affil{$^{3}$Department of Computer Science, University of Geneva, 7 route de Drize, 1227 Carouge, Switzerland } 
+\affil{$^{4}$Observatoire de Gen\`eve, Universit\'e de Gen\`eve, 51 Chemin Pegasi, 1290 Versoix, Switzerland} }
 
 % This section is for ADS Processing.  There must be one line per author. paperauthor has 9 arguments.
-\paperauthor{Sample~Author1}{Author1Email@email.edu}{ORCID_Or_Blank}{Author1 Institution}{Author1 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author2}{Author2Email@email.edu}{ORCID_Or_Blank}{Author2 Institution}{Author2 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author3}{Author3Email@email.edu}{ORCID_Or_Blank}{Author3 Institution}{Author3 Department}{City}{State/Province}{Postal Code}{Country}
+%\paperauthor{Sample~Author1}{Author1Email@email.edu}{ORCID_Or_Blank}{Author1 Institution}{Author1 Department}{City}{State/Province}{Postal Code}{Country}
+%\paperauthor{Sample~Author2}{Author2Email@email.edu}{ORCID_Or_Blank}{Author2 Institution}{Author2 Department}{City}{State/Province}{Postal Code}{Country}
+%\paperauthor{Sample~Author3}{Author3Email@email.edu}{ORCID_Or_Blank}{Author3 Institution}{Author3 Department}{City}{State/Province}{Postal Code}{Country}
+
+\paperauthor{O.~Bait}{obait@nrao.edu}{0000-0003-2722-8841}{National Radio Astronomy Observatory}{}{Charlottesville}{VA}{22903}{USA}
+\paperauthor{B.~Mason}{}{}{National Radio Astronomy Observatory}{}{Charlottesville}{VA}{22903}{USA}
+\paperauthor{E.~Lastufka}{}{O}{University of Geneva}{Department of Computer Science}{Carouge}{}{1227}{Switzerland}
+\paperauthor{D.~Schaerer}{}{}{University of Geneva}{Observatoire de Gen\`eve}{Versoix}{}{1290}{Switzerland}
+\paperauthor{S.~Voloshynovskiy}{}{}{University of Geneva}{Department of Computer Science}{Carouge}{}{1227}{Switzerland}
+\paperauthor{E.~Murphy}{}{}{National Radio Astronomy Observatory}{}{Charlottesville}{VA}{22903}{USA}
 
 % There should be one \aindex line (commented out) for each author. These are used to
 % build up the author index for the Proceedings. The surname must come first, followed by
@@ -66,166 +75,189 @@
 % The Aindex.py command willl create them for you after you have constructed the \author
 % The first entry should be the first author, for bold-facing the author index page-reference
 
-%\aindex{FistAuthor1,~S.~A.}
-%\aindex{Author2,~S.~B.}
-%\aindex{Author3,~S.}
-
+%\aindex{Bait,~O.}
+%\aindex{Mason,~B.}
+%\aindex{Lastufka,~E.}
+%\aindex{Schaerer,~D.}
+%\aindex{Voloshynovskiy,~S.}
+%\aindex{Murphy,~E.}
 
 \begin{abstract}
-This is the ADASS 2025 author template file.  This is based on the
-Astronomical Society of the Pacific (ASP) 2021 template, but has been
-modified to reflect the specific ADASS requirements.
+Radio astronomy is undergoing a transition in which efficient extraction of scientific information from ever-larger data volumes, rather than data acquisition, is becoming the limiting factor. The Square Kilometre Array, the next-generation Very Large Array, and the ALMA Wideband Sensitivity Upgrade will produce data at rates that make human inspection, and even human labelling, impractical. In this invited review we argue that self--supervised representation learning provides a general framework for applying artificial intelligence (AI) across the entire radio data lifecycle: from visibilities, through image reconstruction and large--scale survey analysis, to exploration and anomaly detection at the scale of an observatory archive. We illustrate this with existing work on self-supervised learning methods and foundation models, particularly in the radio domain. We then describe how these ideas could be extended to the observatory level through activities at the NSF--Simons AI Institute for Cosmic Origins (CosmicAI). We close with lessons learned, open challenges, and the need for shared radio datasets, benchmarks, and foundation models.
 \end{abstract}
 
 % These lines show examples of subject index entries. At this stage these have to commented
 % out, and need to be on separate lines. Eventually, they will be automatically uncommented
 % and used to generate entries in the Subject Index at the end of the Proceedings volume.
 % Don't leave these in! - replace them with ones relevant to your paper.
-%\ssindex{FOOBAR!conference!ADASS 2019}
-%\ssindex{FOOBAR!organisations!ASP}
+%\ssindex{techniques!machine learning}
+%\ssindex{algorithm!machine learning!deep learning}
+%\ssindex{techniques!neural networks}
+%\ssindex{astronomy!radio!interferometry}
+%\ssindex{algorithm!imaging}
+%\ssindex{data!quality assurance}
+%\ssindex{surveys}
+%\ssindex{observatories!NRAO}
+%\ssindex{observatories!ground-based!ALMA}
+%\ssindex{observatories!ground-based!SKA}
+%\ssindex{archives!individual!ALMA Science Archive}
 
 % These lines show examples of ASCL index entries. At this stage these have to commented
 % out, and need to be on separate lines. Eventually, they will be automatically uncommented
 % and used to generate entries in the ASCL Index at the end of the Proceedings volume.
 % The ascl.py command will scan your paper on possible code names.
 % Don't leave these in! - replace them with ones relevant to your paper.
-%\ooindex{FOOBAR, ascl:1101.010}
+%\ooindex{MAGPHYS, ascl:1106.010}
+%\ooindex{PyBDSF, ascl:1502.007}
+%\ooindex{Astronomaly, ascl:2010.012}
+
+%======================================================================
+\section{Introduction}
+%======================================================================
+
+Radio astronomy has always been a data-intensive discipline, but the coming decade marks a significant change. The Square Kilometre Array (SKA) will generate data at exabyte scales, with raw data rates that require most of the processing to happen in near real time and largely without human intervention \citep{Scaife2020}. In parallel, the next-generation Very Large Array (ngVLA) will deliver roughly ten times the sensitivity and resolution of the current VLA \citep{Murphy2018}, and the ALMA Wideband Sensitivity Upgrade will increase correlated bandwidths and data rates by about an order of magnitude \citep{Carpenter2023}. The SKA precursors and pathfinders are already producing catalogues that cannot be inspected by eye. The LOFAR Two-metre Sky Survey (LoTSS) DR2 alone contains about 4.4 million sources \citep{Shimwell2022}. EMU on ASKAP \citep{Norris2021a,Hopkins2025}, VLASS \citep{Lacy2020} and the MeerKAT legacy surveys \citep[e.g.][]{Knowles2022} add tens of millions more. The data volumes that these next generation radio facilities will produce will make traditional processing chain (calibration, gridding, CLEAN-based deconvolution, source finding and cross-matching) a computational and human bottleneck at every stage. Additionally, some of the most unexpected discoveries of recent years, such as the odd radio circles \citep{Norris2021b}, the Galactic Centre radio bubbles \citep{Heywood2019} and long-period radio transients \citep{HurleyWalker2022}, came from careful visual inspection, not from automated pipelines. With surveys like EMU and VLASS, that kind of inspection no longer scales, which is a strong motivation for unsupervised and anomaly-detection methods.
+
+Machine learning (ML) has been proposed as a solution to both problems for more than a decade \citep[see the reviews by][]{Baron2019,HuertasCompany2023,SmithGeach2023}. Most of the work to date, however, has been \emph{supervised} where a network is trained to reproduce labels provided by experts, by citizen scientists, or by an existing pipeline. This paradigm has been very productive, but it has various limiataions since labels are scarce, biased towards what we already know, and tied to one instrument or particular task \citep{Ndungu2023}.
+
+In this paper, we argue for a shift in emphasis from \emph{learning labels} to \emph{learning representations}. Self-supervised learning (SSL) trains models on unlabelled data to produce compact embeddings that capture the structure of the data. These embeddings can then be used for many downstream tasks with little or no labelled data. Radio astronomy, with enormous volumes of unlabelled data and very few labels, is exactly the regime where this is advantageous. We also argue that representation learning is not only useful on science data products, where most astronomical ML has concentrated, but across the whole data lifecycle (Figure~\ref{fig:lifecycle}). This includes the raw visibilities, the imaging step, and the observatory archive itself.
+
+\articlefigure[width=0.98\textwidth]{I201_f1.eps}{fig:lifecycle}{A schematic view of the radio data lifecycle (top row) and examples of AI methods applied at each stage (middle row). The thesis of this review is that a shared, self-supervised representation of the data (bottom) can support all of these stages, and can be reused across tasks, surveys and instruments.}
+
+The rest of this paper follows this lifecycle. Section~\ref{sec:origins} briefly reviews the use of supervised learning largely focused on the extragalactic astronomy literature. Section~\ref{sec:ssl} summarises the key ideas of SSL and foundation models. Sections~\ref{sec:raw} and~\ref{sec:repr} discuss AI applied to visibilities and imaging data, and representation learning for survey images. Section~\ref{sec:obs} describes the extension of these ideas to observatory-scale data within the framework of CosmicAI. Section~\ref{sec:lessons} concludes with lessons learned and open challenges.
+
+%======================================================================
+\section{Supervised Learning}
+\label{sec:origins}
+%======================================================================
+%\textit{**Needs to include more work from the literature...**} \\
+Neural networks have been used in astronomy since the early 1990s \citep[see reviews by][]{Baron2019,HuertasCompany2023} with several applications in classification. Recently several AI/ML work built supervised \emph{emulators} of computationally expensive analysis steps. A few examples include, \citet{Hezaveh2017} estimated strong-lens parameters roughly ten million times faster than maximum-likelihood modelling. \citet{Surana2020} reproduced MAGPHYS SED-fitting estimates of stellar mass, star-formation rate and dust luminosity for $\sim$$10^5$ GAMA galaxies. \citet{Grover2021} predicted bulge-to-total ratios from SDSS images for 20,000 galaxies in under a minute, compared with a few fits per minute for conventional decomposition. These studies demonstrated speed-ups of several orders of magnitude thus showing the potential of AI in acting as fast emulators to existing tasks in astronomy. 
+
+%======================================================================
+\subsection{Supervised learning in Radio Astronomy}
+\label{sec:raw}
+%======================================================================
+
+Next we move our focus to radio astronomy, where one of the earliest applications of AI/ML included a CCN-based classifier of Fanaroff--Riley (FR) morphologies which were trained on a few hundred labelled FIRST sources \citep{Aniyan2017}, followed by increasingly sophisticated architectures \citep{Alhassan2018,Lukic2019,Becker2021}. Detection-plus-classification frameworks were trained on Radio Galaxy Zoo (RGZ) labels \citep{Banfield2015,Wu2019}. Architectures that build in rotational symmetry improved both accuracy and calibration \citep{ScaifePorter2021}. Much of these studies largely focused on science ready data products (e.g., continuum images, cubes etc).
+
+Computationally most expensive and least ``AI-native'' part of the radio pipeline however is the step from visibilities to images. Here the key opportunity is to use the known physics of the measurement, the interferometric sampling operator, as part of the learning problem rather than treating the image as a given. A rapidly growing literature replaces or augments CLEAN with learned components. Below we broadly summarize the three approaches experimentated in the literature towards AI-driven radio imaging: 
+
+\paragraph{Learned imaging}
+ These include CNNs that fill in missing Fourier coverage \citep{Schmidt2022}, learned super-resolution deconvolution \citep{Connor2022}, and ``plug-and-play'' algorithms in which a learned denoiser acts as the prior inside an optimisation scheme \citep{Dabbech2022,Terris2023}. The R2D2 approach chains a series of networks to reach high dynamic range at a fraction of the cost of iterative methods \citep{Aghabiglou2024}. Deep generative priors have also been used in the imaging of M87* with the Event Horizon Telescope \citep{Feng2024}. That work makes explicit how strongly the choice of prior shapes the reconstruction.
+%\textit{cite Shunyuan's recent imaging paper...}
+\paragraph{Skipping the image: source localisation in the $uv$-plane}
+In many extragalactic applications the image is only an intermediate product, and the scientific goal is a catalogue of source positions and fluxes. \citet{Taran2023} asked whether we can go directly from visibilities to source positions. Using 9\,164 simulated ALMA (Cycle 5.3 configuration) observations of deep extragalactic fields, they trained a network that takes sampled $uv$-data as input and outputs a source localisation map. With realistic noise it achieves roughly three times higher completeness than the standard CLEAN\,+\,PyBDSF pipeline for sources with $S/N=1$--10, with the largest gains at the faint end. It is also about 30 times faster than imaging followed by source detection.
+
+\paragraph{Reconstruction with uncertainty using diffusion models}
+Imaging is an ill-posed inverse problem, so a single ``best'' image has no measure of uncertainty which is important for detection of faint sources with confidence. \citet{Drozdova2024} used conditional denoising diffusion probabilistic models (DDPMs) to reconstruct sky models from dirty ALMA images. Because a diffusion model is a generative model, repeated sampling produces an \emph{ensemble} of plausible sky models for the same observation. The spread of this ensemble gives an uncertainty on each source's position and flux. The method reaches over 90\% completeness at $S/N\approx2$, well beyond classical methods, and we tested its robustness to observing conditions (precipitable water vapour) not seen during training. \citet{Lai2026} conditioned a latent diffusion model on closure invariants of EHT data and recovered the ring-like shadow of M87$^*$ independently of the usual calibration and imaging assumptions. These results highlight the power of generative models in radio image reconstruction with realistic uncertainty naturally tied in the modelling.
+%These results also highlight a general lesson. Generative models are powerful, but they need calibrated uncertainties and explicit tests under distribution shift before they can be trusted for science.
+
+%Together, these two studies illustrate a point that goes beyond their specific results. Learned models can operate \emph{upstream} of the image, where information is not yet lost to deconvolution. The measurement operator gives a natural and physically meaningful way to inject domain knowledge.
 
 
-\section{The Template}
-To fill in this template, make sure that you read and follow the ASPCS Instructions for Authors and Editors available for download online. Further hints and tips for including graphics, tables, citations, and other formatting helps are available there. With this template, you should have received a copy of the specific ADASS manuscript instructions, and you should also read these.
 
-\subsection{The Author Checklist}
-The following checklist should be followed when writing a submission to a conference proceedings to be published by the ASP for ADASS. The references are to sections in the ADASS manuscript instructions.\footnote{Most URLs should be in a footnote like this one.  In this case, you can download the online material from \url{http://www.adass.org}.} 
+%======================================================================
+\section{Self-Supervised Learning and Foundation Models in a Nutshell}
+\label{sec:ssl}
+%======================================================================
 
-\begin{itemize}
-\checklistitemize
+SSL replaces human labels with a \emph{pretext task} derived from the data. Contrastive methods such as SimCLR \citep{Chen2020} learn an encoder $f_\theta$ that maps two augmented views of the same image to nearby points in an embedding space, while pushing apart views of different images. Non-contrastive methods such as BYOL \citep{Grill2020} and DINO \citep{Caron2021} do away with negative pairs by matching a ``student'' network to a slowly updated ``teacher''. Masked-image modelling \citep[MAE;][]{He2022} learns by reconstructing randomly masked patches. A particularly interesting recent direction is the family of \emph{joint-embedding predictive architectures} (JEPAs). Rather than reconstructing masked pixels, as MAE does, or matching augmented views of the same image, as contrastive methods do, a JEPA predicts the \emph{representation} of masked regions of an image from the representation of the visible context \citep{Assran2023}. Trained at scale, these methods produce general-purpose \emph{foundation models} \citep{Bommasani2021} such as DINOv2 \citep{Oquab2024}, whose frozen features perform well on many tasks with only a simple linear ``probe'' on top.
 
-\item References must all use BibTeX entries in a .bib file. No use of \verb"\bibitem"! (Even though some older ASP templates have them.) (See References.)
-\item All references must be cited in the text, usually using \verb"\citet" or \verb"\citep".  Do not use \verb"\cite". (See References.)
-\item No LaTeX warnings. Particularly, no overfull hboxes or unresolved references. (See LaTeX warnings and errors.)
-\item No use of \verb"\usepackage" except for \verb"\usepackage{asp2023}". (See LaTeX packages and commands.)
-\item No use of \verb"\renewcommand" or \verb"\renewenvironment". (See LaTeX packages and commands.)
-\item Arguments to \verb"\citep" etc., should use ADS type references where possible, fall back on <author><year> or something suitably unique if not. (See References.)
-\item References in the text are all generated automatically (using \verb"\citep" etc), not put in explicitly as ordinary text that just looks like a generated reference. (See References.)
-\item Definitely no LaTeX errors. (See LaTeX warnings and errors.)
-\item Paper is the right length. References don't spill over into one more page. (See Length of Paper.)
-\item Paper has an abstract. (See Length of Paper.)
-\item References are to things that actually exist and can be expected to continue to exist. Not papers ``in preparation'' or URLs for blog items. (See References.)
-\item Graphics files have to be .eps encapsulated Postscript format. Yes they do! Sorry, but they do. (See Figures.)
-\item Name all the files properly:- figures are <paper>\_f<n>.eps, eg O1-3\_f1.eps. Paper names use dashes not periods, O1-3.tex not O1.3.tex. Posters now use the same naming convention as oral papers, e.g.\ X3-21. (See File names and Paper IDs.)
-\item Figure captions should make sense if the figure is printed in monochrome - because it will be! (See Figures.)
-\item Figures are legible at the size ADASS Proceedings volumes are printed, which is quite small. (See Figures.)
-\item Copyright forms signed and filled out - don't use electronic signatures. (See Miscellany.)
-\item Author lists follow the correct format: comma separated, with an `and' for the final author. (See Authors and Affiliations.)
-\item The first author of the paper must be the person who presented the paper at the conference. (See Authors and Affiliations.)
-\item No repetition of affiliations - list each organisation once, with multiple e-mail addresses if you really must. (See Authors and Affiliations.)
-\item Running heads should fit in the same horizontal space as the text does, not pushing the page numbers over to the right. (See LaTeX warnings and errors.)
-\item Run through a spelling checker. (I know that can be tricky with LaTeX.) (See Content and Typesetting.)
-\item Proofread, or have the text proofread, to check for proper English usage. In particular, note that ``allows to'' is not conventional English, and English uses articles (`a',`an',`the') in places where other languages, particularly Eastern European languages, don't have them. (See Content and Typesetting.)
-\end{itemize}
+%A particularly interesting recent direction is the family of \emph{joint-embedding predictive architectures} (JEPAs). Rather than reconstructing masked pixels, as MAE does, or matching augmented views of the same image, as contrastive methods do, a JEPA predicts the \emph{representation} of masked regions of an image from the representation of the visible context \citep{Assran2023}. Because the prediction is made in latent space, the model is not forced to reproduce every pixel. This includes the noise, which dominates most radio images, and it can concentrate instead on predictable, semantic structure. LeJEPA \citep{Balestriero2025} places this idea on a firmer theoretical footing. It replaces the collection of heuristics that most SSL methods need to avoid representation collapse (stop-gradients, teacher--student networks updated by moving averages, carefully tuned schedules) with a single regulariser that pushes the embeddings towards an isotropic Gaussian distribution. The result has very few hyperparameters and trains stably across architectures and model sizes. Both properties are attractive in science, where compute budgets are modest and extensive hyperparameter searches for each new dataset are impractical.
 
-\section{Compiling}
-It is highly recommended that all figures be non-`eps' format, i.e., `png' or `jpg.'  For this case, compiling this article is done simply by using the command \texttt{pdflatex} at least twice on the command line from inside the same folder as the article LaTeX `.tex' file.  If there are references to `eps' image files, pdfLaTeX will not work, and the images should be converted to a non-`eps' type of image file format.
+In optical astronomy, SSL has susbtantially matured. Contrastive representations of SDSS images reduce the number of labels needed for morphology and photometric-redshift tasks \citep{Hayat2021}, and enable similarity search that has produced new strong-lens candidates \citep{Stein2022}. Pre-trained morphology models such as Zoobot \citep{Walmsley2022} show clear neural scaling behaviour with data and model size \citep{Walmsley2024,Smith2024}. Multimodal models such as AstroCLIP align images and spectra in a single embedding space \citep{Parker2024}, and recent ``omnimodal'' models combine dozens of data modalities \citep{Parker2025}. These are supported by large curated datasets such as the Multimodal Universe \citep{MMU2024}. Radio data are still largely missing from these efforts which we return to in Section~\ref{sec:lessons}.
 
-\section{Text}
-Sometimes you just need to have different styles of fonts.  \emph{Sometimes you just need to have different styles of fonts.} \textbf{Sometimes you just need to have different styles of fonts.}
-
-Sometimes you just need to have different sizes of fonts.  {\small Sometimes you just need to have different sizes of fonts.} {\footnotesize Sometimes you just need to have different sizes of fonts.}  It would be very rare to require larger fonts within an ASP volume.
-
-Do \emph{not} reduce the size of the main text font to try to squeeze more content into the paper. It will be restored by the editors and the paper will be rejected as too long.
-
-\section{Math}
-Sometimes authors include formulas inside the main text which should always be enclosed within \$ signs.  Look at the Pythagorean Formula $a^2 + b^2 = c^2$.
-
-Sometimes authors include formulas on their own lines.  This example uses the \verb"displaymath" environment which does not include an equation number.  To include an equation number, use the \verb"equation" environment.
-\begin{displaymath}
-c = \sqrt{a^2 + b^2} \qquad \textrm{Pythagorean Theorem}
-\end{displaymath}
-
-\section{Lists}
-\label{ex_lists}
-There are a lot of ways to make lists including itemized lists with bullets, for which you use  (\verb"\begin{itemize}"), numbered lists (\verb"\begin{enumerate}"), and description lists (\verb"\begin{description}").  This is an example of an itemized list.
-
-\subsection{Itemized Lists}
-Here is an itemized list:
-\begin{itemize}
-\item Item 1
-\item Item 2
-\end{itemize}
+In radio astronomy, SSL has been applied to RGZ sources with BYOL, which produces representations that outperform supervised baselines on MiraBest \citep{Slijepcevic2024}. Contrastive learning has been applied across multiple surveys \citep{Riggi2024}, and different SSL methods have been benchmarked for radio source classification \citep{Cecconello2025} and image similarity searche in large ALMA archives \citep{Stoehr25}. Most radio SSL work, however, still starts from curated cutouts centred on single sources. This inherits some of the selection effects that SSL is meant to avoid. We will discuss the applications of SSL in radio astronomy in the more detail in Section \ref{sec:repr}. 
 
 
-\section{Table}
-Here is an example table that has three colums with various justification and row spacing.
 
-\begin{table}[!ht]
-\caption{Tables in \LaTeXe}
-\smallskip
-\begin{center}
-{\small
-\begin{tabular}{llc}  % l = left, c = centered
-\tableline
-\noalign{\smallskip}
-First Column & Second Column & Third Column:\\
-\noalign{\smallskip}
-\tableline
-\noalign{\smallskip}
-First Row, First Column & First Row, Second Column & First Row, Third Column \\
-Second Row, First Column & Second Row, Second Column & Second Row, Third Column \\
-Third Row, First Column & Third Row, Second Column & Third Row, Third Column \\
-\noalign{\smallskip}
-\tableline % Sometimes you just need a line between table rows
-\noalign{\smallskip}
-Fourth Row, First Column & ~ & Fourth Row, Third Column \\ % Sometimes you have empty cells
-\noalign{\smallskip} % Sometimes you just need space between table rows
-Fifth Row First Column & Fifth Row, Second Column & Fifth Row, Third Column\\ % No \\ if the last row
-\noalign{\smallskip}
-\tableline\
-\end{tabular}
-}
-\end{center}
-\end{table}
-\noindent These tables can get a little messy, but this format is the most common.
+%======================================================================
+\section{Representation Learning for Radio Surveys}
+\label{sec:repr}
+%======================================================================
 
-\section{Images}
-For some figures, see Figures \ref{ex_fig1}- \ref{ex_fig3}.
+%\paragraph{SSL on wide-field images.}
+\citet{Lastufka2024} studied whether SSL can be trained on radio survey images \emph{as they are}, without first building a catalogue and extracting centred cutouts. They trained DINO \citep{Caron2021} with ResNet-50 and vision transformer (ViT) backbones on random, source-rich crops from MeerKAT Galaxy Cluster Legacy Survey (MGCLS) images \citep{Knowles2022}. They explored which preprocessing steps and augmentations matter for radio data. The resulting models match the state of the art (trained on RGZ) for FRI/FRII classification. They also predict the number of compact sources in a crop through a simple linear regression, and do so much more accurately than the other models tested. About 20\,000 crops were sufficient for this performance. The overall outcome is that SSL scales naturally to wide-field surveys, avoids catalogue-driven selection effects, and reduces data preparation time significantly. The learned representation also carries information about the whole field, and not only about single, pre-selected objects.
 
-These figures have been converted to the `png' image format.  Notice
-that the references to the figures do not need to include the file
-extension and that the pdfLaTeX compiler recognizes the non-`eps'
-image files.
+%\paragraph{Generic or radio-specific models?}
+A natural question is whether general-purpose foundation models trained on natural images can simply be reused. \citet{Lastufka2025} evaluated self-supervised, weakly supervised (multimodal), and distillation-based vision foundation models on optical and radio tasks, varying fine-tuning strategies and preprocessing. For optical galaxy morphology, all foundation models outperformed conventional supervised training, reaching F1 scores of about 0.87 with only 800 labelled images. For radio source \emph{detection}, foundation-model features reached equivalent or better performance than supervised approaches. For radio galaxy \emph{classification}, however, performance was generally poor and often fell short of traditional supervised models. The lesson is not that foundation models fail for radio. Rather, the \emph{distribution shift} between natural and radio images is real and depends on the task. Model choice, preprocessing and fine-tuning strategy need to be matched to it. \citet{Lastufka2026} then asked whether a better SSL objective can close this gap with far smaller models. They pre-trained very small ($\sim$6M-parameter) ViT-Tiny and EfficientNet-B0 encoders on unlabelled Radio Galaxy Zoo images with LeJEPA, SimCLR and BYOL, and evaluated them on three morphology classification datasets. At fixed model size, the choice of objective mattered a great deal. LeJEPA gave the strongest ViT-Tiny representations, outperforming the contrastive and bootstrap baselines. After fine-tuning, it matched or exceeded a distilled foundation model almost four times larger (22M parameters). Its latent space was also better organised. Different radio datasets were mapped close to one another, while remaining clearly separated from natural images. This suggests that the model learns features of the radio sky rather than of a particular survey or processing pipeline. Radio-aware pre-training strategies for transformers point in the same direction \citep{DeMarco2026}.
 
- 
-\articlefigure[width=0.65\textwidth]{example.jpg}{ex_fig1}{Welcome to 1365.  Size adjusted to be a little smaller than full.}
-% It is possible to reduce the size of a figure among other changes (see the instructions).  Here is an example:
-% \articlefigure[width=.5\textwidth]{example_image}{ex_fig1_reduced}{Welcome to 1953 a little smaller.}
+%\paragraph{From representations to discovery.}
+Once a survey is embedded in a well-behaved representation space, many tasks reduce to geometry. Similar objects are close together, so similarity search becomes a nearest-neighbour query. For example, EMUSE \citep{Gupta2025} fine-tunes a CLIP model on paired radio, infrared and text descriptions, so that $\sim$170,000 extended EMU sources can be searched with either an image or a text query. Rare objects lie in low-density regions, so anomaly detection becomes density estimation. Frameworks such as Astronomaly \citep{LochnerBassett2021} combine such scores with active learning, so that the system learns what a particular scientist finds interesting. Applied to MeerKAT data, this approach has already led to new and unusual radio sources \citep{Lochner2023}. Human-in-the-loop discovery built on SSL features is emerging as a powerful model for survey science \citep{MohaleLochner2024,LochnerRudnick2025}, alongside citizen science \citep{Vardoulaki2025} and complexity-based anomaly scoring \citep{Segal2023}. This, in our view, is the most promising route to using AI to systematically make new discoveries rather than by chance or manual exploration of data.
 
-\articlefiguretwo{example}{example}{ex_fig2}{Now there are two of them.  \emph{Left:} An image from long ago.  \emph{Right:} The same exact thing.}
-% There is a figure command allowing for three figures:
-% \articlefigurethree{example.eps}{example.eps}{example.eps}{ex_fig1_triple}{Now there are three of them.}
+%======================================================================
+\section{Towards Observatory-Scale AI: CosmicAI}
+\label{sec:obs}
+%======================================================================
 
-\articlefigurefour{example}{example}{example}{example}{ex_fig3}{Now four of them?}
+% ---------------------------------------------------------------------
+% TODO (Omkar): this section is a placeholder in concept + methods form.
+% Open questions to fill in towards the end:
+%  1. Which observatory data? (ALMA / VLA / VLASS; visibilities, calibration
+%     & QA metadata, monitor-and-control data, images, weblogs ...)
+%  2. What counts as an "anomaly"? (RFI, hardware faults, data-quality
+%     issues, scientifically interesting sources ...)
+%  3. Which methods? (SSL embeddings + density / outlier scoring,
+%     autoencoders, time-series models, ...)
+%  4. Other CosmicAI projects to mention in 1-2 sentences ?
+%  5. A figure? (architecture / pipeline diagram of the anomaly system)
+% ---------------------------------------------------------------------
+%\textit{To be improved... how much details to add? Cite Ceci's recent paper...} \\
 
-\clearpage % To force this stuff to happen by this point in the text, otherwise these will probably end up after the references.
-
-There are also the landscape versions \verb"\articlelandscapefigure" and \\
-\verb"\articlelandscapefiguretwo" which are further described in the instructions.
-
-\section{References}
-References must be provided in BibTeX format, in a .bib file, and should usually be referenced using \verb"\citet" or \verb"\citep". The file example.bib supplied with this template is taken from an ADASS 2015 paper, and includes references to previous ADASS proceedings 
-\citep[such as][]{1999ASPC..172..487P} and to papers in what was then the current 2015 proceedings (e.g.\ \citet{O11-4_adassxxv}). Note that the `TBD' entries that appear for papers in the current proceedings will be dealt with by the ADASS editors when the final volume is produced. The example .bib file has a large number of references unused by this template file; such unused references have been left in as an example, but should be removed before a paper is submitted.
-
-\section{Conference Photographs}
-
-At the end of this template you may find a commented line with the bookpartphoto where the editors could decided to add a conference photo,
-might there be enough room at the end of your paper. Leave this comment in, do not supply your own photos in this paper but contact the editors
-if you have some interesting shots.
-
-\acknowledgements The ASP would like to thank the dedicated researchers who are publishing with the ASP.  It will make things a lot easier if you keep this text on the same line as the \verb"\acknowledgements" command. Place it just before the bibliography. It's optional of course.
+Observatories generate far more than science images. Every observation produces calibration tables, quality-assurance (QA) metrics, pipeline logs, weather and monitor data. Much of this information is closely examined only when something goes wrong. Anomaly detection in this setting has two goals. The first is \emph{operational}: finding instrumental problems, radio-frequency interference (RFI) and data-quality issues early, which saves observing time and staff effort. The second is \emph{scientific}: finding the rare and unexpected signals hidden in archival data. Previous work has shown that learned models can detect RFI \citep{Akeret2017,Kerrigan2019,VafaeiSadr2020}, even without RFI labels \citep{Mesarcik2022}, and can monitor system health on LOFAR spectrograms \citep{Mesarcik2023}.
 
 
-\bibliography{I201}  % For BibTex
+The NSF--Simons AI Institute for Cosmic Origins (CosmicAI)\footnote{\url{https://cosmicai.org/}} was established in 2024 to develop trustworthy, robust, explainable and efficient AI for astronomy. It is led by the University of Texas at Austin, with partners including NRAO, NOIRLab and several US universities. Its Observable Universe working group is developing AI methods that make the processing of data from telescopes such as ALMA, the VLA and the ngVLA more automated and reliable, to meet the data volumes of the coming decade. Two areas of focus are quality assurance, i.e.\ detecting anomalies in calibrated data that may need human attention, and segmenting spectral cubes with neural networks to accelerate and improve pipeline imaging. A bandpass anomaly-detection model based on scan statistics \citep{Xue26,Gazi26} improves on current production techniques by a factor of 3--4, and its deployment in production is being explored. This work relies on tools the team has developed at the Texas Advanced Computing Center (TACC), which make it possible to train on datasets the size of a full ALMA cycle. CosmicAI also funds seed-grant projects that broaden this effort: AI-accelerated error detection in radio interferometry (T.~Laskar, Univ.\ of Utah); a machine-learning pipeline for automated spectral labelling in the ALMA archive (A.~Lipnicky \& R.~Loomis, NRAO); an autonomous agent for processing interferometric calibrator datasets (U.~Rao Venkata \& B.~Kirk, NRAO/New Mexico Tech); and efficient inference of spectral-cube masks by transfer learning from video models (Z.~Al-Halah \& N.~Subedi, Univ.\ of Utah). CosmicAI is also building LLM-based tools for efficient archive access. MANNA\footnote{\url{https://github.com/NSF-Simons-CosmicAI-Institute/manna}} is a Model Context Protocol (MCP) server that gives LLM clients standard access to IVOA-compliant archives, including NRAO/ALMA and the NOIRLab Astro Data Lab. Quasar\footnote{\url{https://openreview.net/forum?id=XlPAFUraLK}} is an AI research assistant that turns natural-language questions into multi-step ALMA archive search and retrieval workflows.
 
+
+%The NSF--Simons AI Institute for Cosmic Origins (CosmicAI)\footnote{\url{https://cosmicai.org/}} was established in 2024 to develop trustworthy, robust, explainable and efficient AI for astronomy. It is led by the University of Texas at Austin, with partners including NRAO, NOIRLab and several universities in the US. The Observable Universe working group is developing AI methods to make processing data from telescopes like ALMA, the VLA, and the ngVLA more automated and reliable in order to meet the data volume challenges of the future. Two areas of particular focus are quality assurance-- detecting anamalies in calibrated data that may require human attention or action-- and using neural networks to segment spectral cubes in order to accelerate and improve pipeline imaging. A bandpass anomaly detection model has been developed \citep{Xue26} using scan statistics \citep{Gazi26} that delivers a factor of 3-4 improvement over current in-production techniques, and a production deployment of this classifier is currently being explored. This work has been enabled by tools the team has developed on  Texas Advanced Computing Cente (TACC) enabling a full ALMA cycle scale training datasets.
+
+
+%\textbf{[TODO: describe the CosmicAI anomaly-detection work in brief: data, definition of anomaly, method, current status, and planned deployment. And show prospects of utilizing such datasets with SSL etc.]}
+
+%The approach we are pursuing follows the thesis of this review. Rather than training a separate supervised model for each failure mode, we learn representations of observatory data without labels and then use them for anomaly scoring, clustering and similarity search. In this view the representation space becomes a kind of compressed, searchable \emph{memory} of the observatory. It can be queried by operations staff and scientists alike, and it can be connected to the natural-language interfaces now being developed for astronomical literature and data (Section~\ref{sec:lessons}).
+
+%======================================================================
+\section{Lessons Learned and Open Challenges}
+\label{sec:lessons}
+%======================================================================
+
+\paragraph{1. Distribution shift is the norm, not the exception.}
+Radio images differ from natural images in their dynamic range, noise properties, point spread function and morphology. They also differ between telescopes, configurations and observing conditions. Our foundation-model benchmark \citep{Lastufka2025} and our robustness tests on reconstructions \citep{Drozdova2024} both show that performance depends strongly on whether training and deployment data match. Testing under realistic shifts (a new array configuration, a new survey, different weather) should become standard practice.
+
+\paragraph{2. Uncertainty is a scientific requirement.}
+A catalogue without error bars is of limited scientific use. Generative models provide a natural route to uncertainty through sampling \citep{Drozdova2024}, and simulation-based inference provides a principled framework for connecting learned summaries to physical parameters \citep{Cranmer2020}. Uncertainties must be \emph{calibrated}, however, and calibration must be checked on data that look like the real sky. 
+
+%\paragraph{3. Physical knowledge belongs in the model.}
+%\textit{Adding physics knowledge during training to better model radio data, together with other modalities/wavelengths...}
+
+\paragraph{3. Bigger is not always better.}
+Large general-purpose foundation models are an excellent starting point, especially when labels are scarce \citep{Lastufka2025}. But small, domain-specific models trained on far less data can match them on radio tasks, particularly when paired with a well-founded objective such as LeJEPA \citep{Lastufka2024,Lastufka2026}. They are also cheaper to fine-tune, to deploy near the data, and to run at the data rates of future telescopes. The right trade-off depends on the task, the compute budget and where in the lifecycle the model runs.
+
+\paragraph{4. Radio needs shared data, benchmarks and foundation models.}
+UV/optical/IR astronomy benefits from large ML-ready datasets \citep{MMU2024} and multimodal models \citep{Parker2024,Parker2025}, which is still missing for the radio domain. The SKA Science Data Challenges \citep{Bonaldi2021,Hartley2023} and labelled sets such as MiraBest \citep{PorterScaife2023} are valuable, but we lack large, open, ML-ready collections of radio images, cubes and \emph{visibilities}, with commonaly agreed evaluation tasks. Building these, and including radio as a first-class modality in multimodal foundation models, is a community-scale task.
+
+\paragraph{5. Language interfaces for radio observatory.}
+Large language models fine-tuned on astronomy \citep{Nguyen2023,deHaan2025}, semantic literature search \citep{Iyer2024} and agentic systems that operate analysis tools \citep{Sun2024} point to a future in which astronomers query archives in natural language. Early vision--language models for radio images are promising, but they remain sensitive to how prompts are phrased \citep{Riggi2025,Drozdova2025}. Well-behaved, well-tested representations of the data are what such systems will rely on to be trustworthy. 
+
+
+%\paragraph{6. Lessons from medical imaging}
+%Medical image analysis faces challenges closely analogous to those in radio astronomy, including limited expert annotations, heterogeneous acquisition systems and a high cost of erroneous predictions, and has a longer record of translating deep-learning methods into operational use. Several findings from that field are directly relevant here. Convolutional classifiers for pneumonia detection were shown to exploit site-specific confounders, partially identifying the originating hospital rather than the pathology, and generalised poorly to external institutions \citep{Zech2018}. A systematic review of COVID-19 imaging models found that none of the 62 studies passing quality screening was of potential clinical use, primarily owing to dataset bias and insufficient external validation \citep{Roberts2021}. These results underscore the need for evaluation on independent instruments and surveys. Conversely, self-supervised pre-training on large unlabelled archives has been shown to improve label efficiency and out-of-distribution performance, as demonstrated by RETFound, a foundation model trained on $1.6\times10^{6}$ retinal images \citep{Zhou2023}. Finally, a randomised controlled trial of AI-supported mammography screening reported a 44\% reduction in reading workload with no decrease in cancer detection rate \citep{Lang2023}, supporting a model in which AI assists rather than replaces expert review, analogous to the role envisaged for observatory QA (Section~\ref{sec:obs}).
+%\paragraph{7. Reproducibility and software.}
+%Many of the results summarised here depend on specific preprocessing choices, augmentations and hyperparameters. Releasing code, trained weights and evaluation scripts alongside papers, as we have tried to do, is necessary for results to be compared and built upon. This is especially important in a field where models can be reused across tasks and instruments.
+
+%======================================================================
+\section{Conclusions}
+%======================================================================
+
+The central challenge facing radio astronomy in the era of next-generation radio telescopes (e.g., ngVLA, SKA etc) is that we will not be able to label our way through such large volumes of data which are currently utilized for various stages of the data lifecycle. Self-supervised representation learning offers a natural way forward. Models learn directly from the abundant unlabelled data, and the resulting representations can be used across tasks, surveys and instruments. 
+
+
+
+In this paper we show that this approach is useful across the whole data lifecycle. It can localise sources directly from visibilities, reconstruct images with quantified uncertainty, learn useful representations from wide-field survey images, and, through on-going activities at CosmicAI, explore and monitor observatory data at scale. Making these methods trustworthy will require careful attention to distribution shift, uncertainty and physical knowledge, together with open data and benchmarks that the whole community can use. The tools are now mature enough that the key question is no longer whether AI will change how we do radio astronomy, but how carefully we build it.
+
+\acknowledgements We thank the organisers of ADASS XXXVI 2026 for the invitation. This work was supported by the National Science Foundation under Cooperative Agreement 2421782 and the Simons Foundation grant MPS-AI-00010515 awarded to the NSF--Simons AI Institute for Cosmic Origins --- CosmicAI, https://www.cosmicai.org/. The authors acknowledge the Texas Advanced Computing Center (TACC) at The University of Texas at Austin for providing computational resources that have contributed to the research results reported within this paper. URL: http://www.tacc.utexas.edu. The authors declare the use of generative AI in performing a systematic literature search, summarizing texts and proofreading. 
+
+\bibliography{I201}
 % if we have space left, we might add a conference photograph here. Leave commented for now.
 % \bookpartphoto[width=1.0\textwidth]{foobar.eps}{FooBar Photo (Photo: Any Photographer)}
 
