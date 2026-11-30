@@ -28,27 +28,27 @@
 \begin{abstract}
 \begingroup\setlength{\emergencystretch}{1em}
 We present \textit{starspin}, a new GPU-accelerated signal processing pipeline for real-time
-beamforming, correlation, and radio frequency interference (RFI) subtraction
+beamforming and correlation that incorporates radio frequency interference (RFI) subtraction
 through spatial filtering on aperture arrays and phased array
 feeds. The pipeline is currently being used to commission the new Low-frequency Australian Megametre-Baseline Demonstrator
 Array (LAMBDA).
 
 Although the theory of spatial-filtering-based RFI subtraction is well established,
-building a working real-time system raises genuine systems engineering
+building a working real-time system raises several
 challenges. starspin offers a flexible testbed for trialling and rapidly iterating on solutions to these challenges.
 We benchmark starspin's throughput, showing
-performance sufficient to process 56.25~MHz of bandwidth on one NVIDIA RTX 4000
-for the current LAMBDA array. We demonstrate the pipeline's RFI subtraction on real LAMBDA
+performance sufficient to process 56.25~MHz of bandwidth on one NVIDIA RTX 4000 Ada
+for the current LAMBDA array. We demonstrate the pipeline's RFI subtraction offline on LAMBDA
 data.
 \endgroup
 \end{abstract}
 
 \section{Motivation}
 
-Astronomers want to make as much use of the radio spectrum as possible, but telescopes are often blinded by radio frequency interference (RFI). 
-This RFI leads to contaminated data being flagged and excised. With the increase in satellites in orbit, increasing amounts of data is being contaminated and deleted. 
-New methods are required to see through this RFI as an alternative to data deletion. Recent advances in graphics processing unit (GPU) hardware, such as tensor cores,
-have made software-based real-time systems viable. In this paper, we consider the application of spatial filtering to adaptively subtract RFI in real time.
+Wideband radio astronomy observations are important for both continuum sensitivity and observation of spectral lines; however, telescopes are often blinded by radio frequency interference (RFI). 
+With the increase in satellites in orbit, increasing amounts of data is being contaminated,
+leading to the contaminated data being flagged and excised.  
+New methods are required to see through this RFI as an alternative to data deletion.  In this paper, we consider the application of spatial filtering to adaptively subtract RFI in real time, leading to 20 dB attenuation of satellite RFI (two orders of magnitude). Recent advances in graphics processing unit (GPU) hardware, such as tensor cores, have made such software-based real-time systems viable.
 
 
 \section{Spatial Filtering}
@@ -74,24 +74,22 @@ Interested readers are referred to selected studies \citep{leshem_multichannel_2
 %\begin{equation}
 %Y = w^{*} X.
 %\end{equation}
-
 When a signal arrives at an interferometer, it arrives at some antennas before others due to its propagation direction.
 This characteristic pattern is called a \textit{spatial signature}.
 \textit{Spatial filtering} combines the voltages from each antenna to find and augment or diminish the telescope's sensitivity to signals arriving from particular directions.
 Directions of diminished sensitivity are referred to as \textit{nulls}.
+It should be noted that nulls naturally exist in a beam, but are present at locations on the sky dictated by the interferometer geometry, observing frequency, and beam weights.
 
 %The generally accepted signal model is that under conditions of linearity of the signal chain, we get the following model of the visibilities:
 %\begin{equation}
 %	R = R_{v} + \sum_{i=1}^{k} \sigma^{2}_{k} a_{k} a_{k}^{*} + \sigma^{2} I
 %\end{equation}
 %where $R_{v}$ is the contribution of astronomical sources to the visibilities, $\sigma^{2}_{k}$ is the power of interferer $k$, $a_{k}$ its spatial signature, and $I$ represents the identity matrix of order $N$.
-
-Adaptive spatial filtering is generally done using eigendecompositions of the visibility matrix
-\begin{equation}
-R = U \Lambda U^{*},
-\end{equation} 
+A ``naive" approach would only augment sensitivity to the astronomical object of interest, leaving the nulls to be unsteered; however, we can do better using adaptive spatial filtering.
+Adaptive spatial filtering specifically steers nulls to suppress areas of high power. It is generally done using eigendecompositions of the visibility matrix
+$R = U \Lambda U^{*}$,
 where $U$ represents the eigenvectors and $\Lambda$ is a diagonal matrix representing the eigenvalues of $R$.
-This eigendecomposition provides information about the spatial signatures of strong interfering signals and is used to calculate a projection matrix that suppresses these directions.
+This eigendecomposition provides information about the spatial signatures of strong interfering signals and is used to update beam weights.
 
 %Importantly, spatial filtering needs to be performed on visibilities of the appropriate timescale to avoid smearing, which occurs when one interferer contaminates many eigenmodes.
 %To quantify this, OSKAR \citep{mort_oskar_2010} was used to simulate a
@@ -132,7 +130,7 @@ This eigendecomposition provides information about the spatial signatures of str
 \section{starspin: Mitigation in the Signal Chain}
 
 starspin\footnote{\url{https://github.com/jdgsmallwood/starspin}} is an instrument-agnostic, GPU-accelerated correlator and beamformer that is designed for spatial filtering.
-While configurable, it is designed to form and filter visibility matrices over integrations on the order of milliseconds and to use this information to update beam weights.
+While configurable, it is designed to form and filter visibility matrices over integrations on the order of milliseconds and to use this information to update beam weights on that same millisecond timescale.
 Corrected visibility matrices are then integrated to form long-term visibilities that are output at whatever cadence is feasible for the instrument. 
 starspin is used as the correlator and beamformer for already-channelised data.
 Figure~\ref{fig:starspin-architecture} shows starspin's place in the signal chain, as well as the architecture of its internals. 
@@ -143,7 +141,7 @@ starspin is being used as a commissioning correlator for the Low-frequency Austr
 LAMBDA is a low-frequency array operating from
 50--350~MHz, with the goal of adding Very Long Baseline Interferometry (VLBI) capabilities in the Southern
 Hemisphere. At the time of
-submission, a prototype array of 36 antennas is operational at the Paul Wild Observatory near Narrabri,
+submission, a prototype station of 36 antennas is operational at the Paul Wild Observatory near Narrabri,
 New South Wales, Australia.
 
 
@@ -163,7 +161,7 @@ the pipeline. Orange boxes represent operations relevant to filtering.}
 
 We present selected benchmarks from the LAMBDA production system (one NVIDIA RTX 4000 Ada, two Intel Xeon Silver 4210 CPUs). 
 The server only supports PCIe 3, leading to a theoretical data transfer speed of 16~GB/s
-in each direction. In practice, using pinned memory backed by hugepages, a maximum transfer speed of 
+in each direction. In practice, using pinned memory backed by hugepages\footnote{\url{https://www.kernel.org/doc/html/latest/admin-guide/mm/hugetlbpage.html}}, a maximum transfer speed of 
 12~GB/s was reported in benchmarking tests.
 
 Here, we report benchmarks for only the GPU portion of the starspin pipeline, including memory
@@ -195,9 +193,7 @@ the filtered image in (b) shows Galactic-plane structure similar to the clean ch
 
 The images come from the offline analysis presented by \citet{smallwood_protecting_2026}, which also details the methodology.
 This analysis was made possible because starspin captured and output visibilities at a cadence of 17.7~ms. The method developed from the offline analysis
-has since been added to starspin as a real-time mode.
-
-In normal telescope operations, data from this channel would usually have been flagged and excised from analysis.
+has since been added to starspin as a real-time mode. In normal telescope operations, data from this channel would usually have been flagged and excised from analysis.
 We have shown here that it is still possible to recover useful signal from this RFI-contaminated channel.
 % Assets copied unchanged from manim-animations/src/manim_animations/adass/images/
 % adass_window1_{raw,protected,clean}.png, used by AliveGalacticResult in
@@ -224,7 +220,7 @@ We have shown here that it is still possible to recover useful signal from this 
 \caption{Dirty all-sky images from the same 120-second LAMBDA observing window:
 (a) unfiltered satellite-affected data; (b) two-mode nulling; and (c) a nearby, relatively clean channel. 
 The orange track and cross show the satellite ephemeris and midpoint
-position; the dashed yellow line marks the Galactic plane. Filtering and imaging were performed offline.}
+position; the dashed yellow line marks the Galactic plane.}
 \label{fig:recorded-data}
 \end{figure}
 
