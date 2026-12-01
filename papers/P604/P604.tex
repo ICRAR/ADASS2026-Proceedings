@@ -34,11 +34,12 @@
 % Use mixed case type for the shortened title
 % Ensure shortened title does not cause an overfull hbox LaTeX error
 % See ASPmanual2010.pdf 2.1.4  and ManuscriptInstructions.pdf for more details
-\markboth{Author1, Author2, and Author3}{Short Title}
+\markboth{Greiner et al.}{Activities at the SOFIA Data Center}
 
 \begin{document}
 
-\title{ADASS Author Template with Long Title}
+\title{Activities at the SOFIA Data Center:
+Preserving a rich legacy of observations for the scientific community through collaborative software development}
 
 % Note the position of the comma between the author name and the 
 % affiliation number.
@@ -49,14 +50,29 @@
 % authors share an affiliation this should be in a single \affil which can then
 % be referenced for several author names. If only one affiliation, no footnotes are needed.
 % See ManuscriptInstructions.pdf and ASP's manual2010.pdf 3.1.4 for more details
-\author{Sample~Author1,$^1$ Sample~Author2,$^2$ and Sample~Author3$^2$}
-\affil{$^1$Institution Name, Institution City, State/Province, Country; \email{AuthorEmail@email.edu}}
-\affil{$^2$Institution Name, Institution City, State/Province, Country}
+\author{Benjamin~Greiner, %1
+Aaron~Bryant, Jonas~Fr\"{u}h, Michael~H\"{u}twohl, Christof~Iserlohe, Thomas~Keilig, %
+Bastian~Knieling, Alfred~Krabbe, Karsten~Schindler, Bernhard~Schulz, %
+Manuel~Wiedemann, and Oliver~Zeile}
+\affil{SOFIA Data Center, Institute of Space Systems,
+University of Stuttgart, Germany; \email{benjamin.greiner@irs.uni-stuttgart.de}}
 
 % This section is for ADS Processing.  There must be one line per author. paperauthor has 9 arguments.
-\paperauthor{Sample~Author1}{Author1Email@email.edu}{ORCID_Or_Blank}{Author1 Institution}{Author1 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author2}{Author2Email@email.edu}{ORCID_Or_Blank}{Author2 Institution}{Author2 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author3}{Author3Email@email.edu}{ORCID_Or_Blank}{Author3 Institution}{Author3 Department}{City}{State/Province}{Postal Code}{Country}
+\paperauthor{Benjamin Greiner}%
+{benjamin.greiner@irs.uni-stuttgart.de}{0009-0008-1244-7711}%
+{University of Stuttgart}{SOFIA Data Center at the Institute of Space Systems}%
+{Stuttgart}{Baden-W\"{u}rttemberg}{70569}{Germany}
+\paperauthor{Aaron Bryant}{aaron.bryant@irs.uni-stuttgart.de}{0000-0002-9472-2391}{University of Stuttgart}{SOFIA Data Center at the Institute of Space Systems}{Stuttgart}{Baden-W\"{u}rttemberg}{70569}{Germany}
+\paperauthor{Jonas Fr\"{u}h}{jonas.frueh@irs.uni-stuttgart.de}{0009-0006-4927-3861}{University of Stuttgart}{SOFIA Data Center at the Institute of Space Systems}{Stuttgart}{Baden-W\"{u}rttemberg}{70569}{Germany}
+\paperauthor{Michael H\"{u}twohl}{michael.huetwohl@irs.uni-stuttgart.de}{}{University of Stuttgart}{SOFIA Data Center at the Institute of Space Systems}{Stuttgart}{Baden-W\"{u}rttemberg}{70569}{Germany}
+\paperauthor{Christof Iserlohe}{christof.iserlohe@irs.uni-stuttgart.de}{0000-0003-4223-7439}{University of Stuttgart}{SOFIA Data Center at the Institute of Space Systems}{Stuttgart}{Baden-W\"{u}rttemberg}{70569}{Germany}
+\paperauthor{Thomas Keilig}{thomas.keilig@irs.uni-stuttgart.de}{}{University of Stuttgart}{SOFIA Data Center at the Institute of Space Systems}{Stuttgart}{Baden-W\"{u}rttemberg}{70569}{Germany}
+\paperauthor{Bastian Knieling}{bastian.knieling@irs.uni-stuttgart.de}{0009-0000-7038-0406}{University of Stuttgart}{SOFIA Data Center at the Institute of Space Systems}{Stuttgart}{Baden-W\"{u}rttemberg}{70569}{Germany}
+\paperauthor{Mario Ruoff}{mario.ruoff@irs.uni-stuttgart.de}{0009-0006-6676-4865}{University of Stuttgart}{SOFIA Data Center at the Institute of Space Systems}{Stuttgart}{Baden-W\"{u}rttemberg}{70569}{Germany}
+\paperauthor{Karsten Schindler}{karsten.schindler@irs.uni-stuttgart.de}{0000-0001-7337-2452}{University of Stuttgart}{SOFIA Data Center at the Institute of Space Systems}{Stuttgart}{Baden-W\"{u}rttemberg}{70569}{Germany}
+\paperauthor{Bernhard Schulz}{bernhard.schulz@irs.uni-stuttgart.de}{}{University of Stuttgart}{SOFIA Data Center at the Institute of Space Systems}{Stuttgart}{Baden-W\"{u}rttemberg}{70569}{Germany}
+\paperauthor{Manuel Wiedemann}{manuel.wiedemann@irs.uni-stuttgart.de}{}{University of Stuttgart}{SOFIA Data Center at the Institute of Space Systems}{Stuttgart}{Baden-W\"{u}rttemberg}{70569}{Germany}
+\paperauthor{Oliver Zeile}{oliver.zeile@irs.uni-stuttgart.de}{}{University of Stuttgart}{SOFIA Data Center at the Institute of Space Systems}{Stuttgart}{Baden-W\"{u}rttemberg}{70569}{Germany}
 
 % There should be one \aindex line (commented out) for each author. These are used to
 % build up the author index for the Proceedings. The surname must come first, followed by
@@ -66,163 +82,116 @@
 % The Aindex.py command willl create them for you after you have constructed the \author
 % The first entry should be the first author, for bold-facing the author index page-reference
 
-%\aindex{FistAuthor1,~S.~A.}
-%\aindex{Author2,~S.~B.}
-%\aindex{Author3,~S.}
+%\aindex{Greiner,~B.}
+%\aindex{Bryant,~A.}
+%\aindex{Früh,~J.}
+%\aindex{Hütwohl,~M.}
+%\aindex{Iserlohe,~I.}
+%\aindex{Keilig,~T.}
+%\aindex{Knieling,~B.}
+%\aindex{Ruoff,~M.}
+%\aindex{Schindler,~K.}
+%\aindex{Schulz,~B.}
+%\aindex{Wiedemann,~M.}
+%\aindex{Zeile,~O.}
 
 
 \begin{abstract}
-This is the ADASS 2025 author template file.  This is based on the
-Astronomical Society of the Pacific (ASP) 2021 template, but has been
-modified to reflect the specific ADASS requirements.
+The Stratospheric Observatory for Infrared Astronomy (SOFIA) concluded flight operations in 2022, but preserving and expanding its scientific legacy also requires continued development of software, data products, and services. This part of the effort at the SOFIA Data Center (SDC), has evolved into a collaborative software engineering project that combines the expertise of astronomers, former SOFIA developers and newly onboarded engineers, ensuring continuity while introducing modern development practices and new capabilities.
 \end{abstract}
 
 % These lines show examples of subject index entries. At this stage these have to commented
 % out, and need to be on separate lines. Eventually, they will be automatically uncommented
 % and used to generate entries in the Subject Index at the end of the Proceedings volume.
 % Don't leave these in! - replace them with ones relevant to your paper.
-%\ssindex{FOOBAR!conference!ADASS 2019}
-%\ssindex{FOOBAR!organisations!ASP}
+
+% Yes, they list it as groud-based!
+%\ssindex{observatories!ground-based!SOFIA}
+%\ssindex{organisations!NASA}
+%\ssindex{archives!multiple!NASA/IPAC Infrared Science Archive (IRSA)}
+%\ssindex{archives!individual!SOFIA}
+%\ssindex{data!reduction}
+%\ssindex{code!repository!Git}
+%\ssindex{code!repository!GitHub}
+%\ssindex{code!reviews}
+%\ssindex{computer languages!Python}
+%\ssindex{libraries!Astropy}
+%\ssindex{libraries!numpy}
+%\ssindex{libraries!scipy}
+%\ssindex{packages!pandas}
 
 % These lines show examples of ASCL index entries. At this stage these have to commented
 % out, and need to be on separate lines. Eventually, they will be automatically uncommented
 % and used to generate entries in the ASCL Index at the end of the Proceedings volume.
 % The ascl.py command will scan your paper on possible code names.
 % Don't leave these in! - replace them with ones relevant to your paper.
-%\ooindex{FOOBAR, ascl:1101.010}
+%\ooindex{Astropy: ascl:1304.002}
+
+\section{Introduction}
+
+The Stratospheric Observatory for Infrared Astronomy (SOFIA) concluded flight operations in 2022, but preserving and expanding its scientific legacy also requires continued development of software, data products, and services. This part of the effort at the SOFIA Data Center (SDC), has evolved into a collaborative software engineering project that combines the expertise of astronomers, former SOFIA developers and newly onboarded engineers, ensuring continuity while introducing modern development practices and new capabilities.
+
+A central aspect of this collaboration is the maintenance and evolution of the open-source SOFIA Redux data reduction framework. Managed through a Git-based development workflow, the project enables transparent collaboration on pipeline improvements, the integration of new processing features, and long-term software maintenance. Beyond the reduction software itself, the SDC has established reproducible mechanisms for publishing calibration reference files and derived data products through the DaRUS research data repository, providing persistent, citable access to the resources.
+
+Collaborative development also extends to new software components that were not part of the original mission. We present progress on the SOFIA Imager Pipeline, which processes raw tracker camera images into science-ready products enriched with observatory metadata, including telescope pointing verified by plate-solve, observatory status information, and observing parameters such as chop beam geometry. These data products form an additional layer of information that supports scientific analysis and will be integrated into the public SOFIA archive.
+
+To maximize interoperability, we publish our products through Virtual Observatory standards, enabling seamless discovery and use of SOFIA data alongside other astronomical archives. We further demonstrate new community services developed by the SDC, including the ATRAN\_SDC web service, which replaces the discontinued NASA ATRAN interface and ensures continued access to atmospheric transmission calculations for infrared astronomy.
+
+This contribution illustrates how collaborative team building, open software development, reproducible data publication, and community-oriented services together enable the long-term sustainability of a scientific data center. We discuss the organizational and technical practices that allow software and expertise from an operational observatory to evolve into a sustainable infrastructure supporting the astronomical community well beyond the lifetime of the original mission.
+
+\section{SOFIA Redux}
+
+Data reduction suite for 5 SOFIA Instruments
+Continuing development from legacy code keeping up with changing APIs, see ADASS 2025
+Updated calibration file repository on DaRUS
+Documentation: https://redux.sofiadatacenter.de
+Public code repository:
+    https://github.com/SOFIA-Data-Center/sofia\_redux
+Current version sofia-redux v1.5.2 is on PyPI
+
+Challenges: Not our own code, large legacy code base. "Software drift" through changing APIs of NumPy, AstroPy, etc.
+
+Solutions: CI/CD with large unit test suite (pytest), established git workflows, designated science instrument experts for individual reduction modules
+
+\section{SOFIA Imager Pipeline}
+
+SOFIA had 3 tracking cameras saving
+images into proprietary .ark format
+Extracts all images to FITS format and
+add relevant housekeeping data in the
+header (incl. WCS)
+Conducts plate solves to images where
+possible to verify / correct telescope
+pointing
+Use improved pointing to improve
+Science Data
+The SDC makes all imager data available to the community in FITS format with best possible pointing information
 
 
-\section{The Template}
-To fill in this template, make sure that you read and follow the ASPCS Instructions for Authors and Editors available for download online. Further hints and tips for including graphics, tables, citations, and other formatting helps are available there. With this template, you should have received a copy of the specific ADASS manuscript instructions, and you should also read these.
+Challenge: Built by telescope and camera experts, not software engineers
 
-\subsection{The Author Checklist}
-The following checklist should be followed when writing a submission to a conference proceedings to be published by the ASP for ADASS. The references are to sections in the ADASS manuscript instructions.\footnote{Most URLs should be in a footnote like this one.  In this case, you can download the online material from \url{http://www.adass.org}.} 
+Solutions: Code reviews, guidance by engineers, established git workflows, motivated to dive into non-expert areas
 
-\begin{itemize}
-\checklistitemize
+\section{ATRAN\_SDC}
 
-\item References must all use BibTeX entries in a .bib file. No use of \verb"\bibitem"! (Even though some older ASP templates have them.) (See References.)
-\item All references must be cited in the text, usually using \verb"\citet" or \verb"\citep".  Do not use \verb"\cite". (See References.)
-\item No LaTeX warnings. Particularly, no overfull hboxes or unresolved references. (See LaTeX warnings and errors.)
-\item No use of \verb"\usepackage" except for \verb"\usepackage{asp2023}". (See LaTeX packages and commands.)
-\item No use of \verb"\renewcommand" or \verb"\renewenvironment". (See LaTeX packages and commands.)
-\item Arguments to \verb"\citep" etc., should use ADS type references where possible, fall back on <author><year> or something suitably unique if not. (See References.)
-\item References in the text are all generated automatically (using \verb"\citep" etc), not put in explicitly as ordinary text that just looks like a generated reference. (See References.)
-\item Definitely no LaTeX errors. (See LaTeX warnings and errors.)
-\item Paper is the right length. References don't spill over into one more page. (See Length of Paper.)
-\item Paper has an abstract. (See Length of Paper.)
-\item References are to things that actually exist and can be expected to continue to exist. Not papers ``in preparation'' or URLs for blog items. (See References.)
-\item Graphics files have to be .eps encapsulated Postscript format. Yes they do! Sorry, but they do. (See Figures.)
-\item Name all the files properly:- figures are <paper>\_f<n>.eps, eg O1-3\_f1.eps. Paper names use dashes not periods, O1-3.tex not O1.3.tex. Posters now use the same naming convention as oral papers, e.g.\ X3-21. (See File names and Paper IDs.)
-\item Figure captions should make sense if the figure is printed in monochrome - because it will be! (See Figures.)
-\item Figures are legible at the size ADASS Proceedings volumes are printed, which is quite small. (See Figures.)
-\item Copyright forms signed and filled out - don't use electronic signatures. (See Miscellany.)
-\item Author lists follow the correct format: comma separated, with an `and' for the final author. (See Authors and Affiliations.)
-\item The first author of the paper must be the person who presented the paper at the conference. (See Authors and Affiliations.)
-\item No repetition of affiliations - list each organisation once, with multiple e-mail addresses if you really must. (See Authors and Affiliations.)
-\item Running heads should fit in the same horizontal space as the text does, not pushing the page numbers over to the right. (See LaTeX warnings and errors.)
-\item Run through a spelling checker. (I know that can be tricky with LaTeX.) (See Content and Typesetting.)
-\item Proofread, or have the text proofread, to check for proper English usage. In particular, note that ``allows to'' is not conventional English, and English uses articles (`a',`an',`the') in places where other languages, particularly Eastern European languages, don't have them. (See Content and Typesetting.)
-\end{itemize}
+Web app for calculation of atmospheric transmission spectra
+Online at https://atran.sofiadatacenter.de
+See ADASS ATRAN Poster by A. Bryant
 
-\section{Compiling}
-It is highly recommended that all figures be non-`eps' format, i.e., `png' or `jpg.'  For this case, compiling this article is done simply by using the command \texttt{pdflatex} at least twice on the command line from inside the same folder as the article LaTeX `.tex' file.  If there are references to `eps' image files, pdfLaTeX will not work, and the images should be converted to a non-`eps' type of image file format.
+Challenges: Initial vibe coded version not fit for public facing web service, feature creep through niche user demands
 
-\section{Text}
-Sometimes you just need to have different styles of fonts.  \emph{Sometimes you just need to have different styles of fonts.} \textbf{Sometimes you just need to have different styles of fonts.}
+Solutions: Manual code and security reviews, isolated feature discussions in GitHub issues and pull requests
 
-Sometimes you just need to have different sizes of fonts.  {\small Sometimes you just need to have different sizes of fonts.} {\footnotesize Sometimes you just need to have different sizes of fonts.}  It would be very rare to require larger fonts within an ASP volume.
+\section{SDC Virtual Observatory}
 
-Do \emph{not} reduce the size of the main text font to try to squeeze more content into the paper. It will be restored by the editors and the paper will be rejected as too long.
+All of the SOFIA Data is to be hosted by the SDC in a searchable, IVOA standards compliant archive
+Software used: GAVO DaCHS
+Host is online at https://vo.sofiadatacenter.de
+No public services yet
 
-\section{Math}
-Sometimes authors include formulas inside the main text which should always be enclosed within \$ signs.  Look at the Pythagorean Formula $a^2 + b^2 = c^2$.
+Challenges: Large heterogenous source dataset, complex relations and metadata structure, complex setup of resource descriptors for data ingestion
 
-Sometimes authors include formulas on their own lines.  This example uses the \verb"displaymath" environment which does not include an equation number.  To include an equation number, use the \verb"equation" environment.
-\begin{displaymath}
-c = \sqrt{a^2 + b^2} \qquad \textrm{Pythagorean Theorem}
-\end{displaymath}
-
-\section{Lists}
-\label{ex_lists}
-There are a lot of ways to make lists including itemized lists with bullets, for which you use  (\verb"\begin{itemize}"), numbered lists (\verb"\begin{enumerate}"), and description lists (\verb"\begin{description}").  This is an example of an itemized list.
-
-\subsection{Itemized Lists}
-Here is an itemized list:
-\begin{itemize}
-\item Item 1
-\item Item 2
-\end{itemize}
-
-
-\section{Table}
-Here is an example table that has three colums with various justification and row spacing.
-
-\begin{table}[!ht]
-\caption{Tables in \LaTeXe}
-\smallskip
-\begin{center}
-{\small
-\begin{tabular}{llc}  % l = left, c = centered
-\tableline
-\noalign{\smallskip}
-First Column & Second Column & Third Column:\\
-\noalign{\smallskip}
-\tableline
-\noalign{\smallskip}
-First Row, First Column & First Row, Second Column & First Row, Third Column \\
-Second Row, First Column & Second Row, Second Column & Second Row, Third Column \\
-Third Row, First Column & Third Row, Second Column & Third Row, Third Column \\
-\noalign{\smallskip}
-\tableline % Sometimes you just need a line between table rows
-\noalign{\smallskip}
-Fourth Row, First Column & ~ & Fourth Row, Third Column \\ % Sometimes you have empty cells
-\noalign{\smallskip} % Sometimes you just need space between table rows
-Fifth Row First Column & Fifth Row, Second Column & Fifth Row, Third Column\\ % No \\ if the last row
-\noalign{\smallskip}
-\tableline\
-\end{tabular}
-}
-\end{center}
-\end{table}
-\noindent These tables can get a little messy, but this format is the most common.
-
-\section{Images}
-For some figures, see Figures \ref{ex_fig1}- \ref{ex_fig3}.
-
-These figures have been converted to the `png' image format.  Notice
-that the references to the figures do not need to include the file
-extension and that the pdfLaTeX compiler recognizes the non-`eps'
-image files.
-
- 
-\articlefigure[width=0.65\textwidth]{example.jpg}{ex_fig1}{Welcome to 1365.  Size adjusted to be a little smaller than full.}
-% It is possible to reduce the size of a figure among other changes (see the instructions).  Here is an example:
-% \articlefigure[width=.5\textwidth]{example_image}{ex_fig1_reduced}{Welcome to 1953 a little smaller.}
-
-\articlefiguretwo{example}{example}{ex_fig2}{Now there are two of them.  \emph{Left:} An image from long ago.  \emph{Right:} The same exact thing.}
-% There is a figure command allowing for three figures:
-% \articlefigurethree{example.eps}{example.eps}{example.eps}{ex_fig1_triple}{Now there are three of them.}
-
-\articlefigurefour{example}{example}{example}{example}{ex_fig3}{Now four of them?}
-
-\clearpage % To force this stuff to happen by this point in the text, otherwise these will probably end up after the references.
-
-There are also the landscape versions \verb"\articlelandscapefigure" and \\
-\verb"\articlelandscapefiguretwo" which are further described in the instructions.
-
-\section{References}
-References must be provided in BibTeX format, in a .bib file, and should usually be referenced using \verb"\citet" or \verb"\citep". The file example.bib supplied with this template is taken from an ADASS 2015 paper, and includes references to previous ADASS proceedings 
-\citep[such as][]{1999ASPC..172..487P} and to papers in what was then the current 2015 proceedings (e.g.\ \citet{O11-4_adassxxv}). Note that the `TBD' entries that appear for papers in the current proceedings will be dealt with by the ADASS editors when the final volume is produced. The example .bib file has a large number of references unused by this template file; such unused references have been left in as an example, but should be removed before a paper is submitted.
-
-\section{Conference Photographs}
-
-At the end of this template you may find a commented line with the bookpartphoto where the editors could decided to add a conference photo,
-might there be enough room at the end of your paper. Leave this comment in, do not supply your own photos in this paper but contact the editors
-if you have some interesting shots.
-
-\acknowledgements The ASP would like to thank the dedicated researchers who are publishing with the ASP.  It will make things a lot easier if you keep this text on the same line as the \verb"\acknowledgements" command. Place it just before the bibliography. It's optional of course.
-
+Solutions: Dedicated Science Instrument experts working in collaboration with software engineers. Direct support from upstream software provider (ARI Heidelberg)
 
 \bibliography{P604}  % For BibTex
 
