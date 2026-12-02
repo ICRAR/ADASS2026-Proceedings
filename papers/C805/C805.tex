@@ -34,11 +34,11 @@
 % Use mixed case type for the shortened title
 % Ensure shortened title does not cause an overfull hbox LaTeX error
 % See ASPmanual2010.pdf 2.1.4  and ManuscriptInstructions.pdf for more details
-\markboth{Author1, Author2, and Author3}{Short Title}
+\markboth{Eigenbrot}{solar-wavelength-calibration: A New Tool For Computing Wavelength Solutions Of Solar Spectra}
 
 \begin{document}
 
-\title{ADASS Author Template with Long Title}
+\title{\texttt{solar-wavelength-calibration}: A New Tool For Computing Wavelength Solutions Of Solar Spectra}
 
 % Note the position of the comma between the author name and the 
 % affiliation number.
@@ -49,14 +49,13 @@
 % authors share an affiliation this should be in a single \affil which can then
 % be referenced for several author names. If only one affiliation, no footnotes are needed.
 % See ManuscriptInstructions.pdf and ASP's manual2010.pdf 3.1.4 for more details
-\author{Sample~Author1,$^1$ Sample~Author2,$^2$ and Sample~Author3$^2$}
-\affil{$^1$Institution Name, Institution City, State/Province, Country; \email{AuthorEmail@email.edu}}
-\affil{$^2$Institution Name, Institution City, State/Province, Country}
+\author{Arthur~D.~Eigenbrot$^1$}
+\affil{$^1$National Solar Observatory, Boulder CO, USA; \email{aeigenbrot@nso.edu}}
 
 % This section is for ADS Processing.  There must be one line per author. paperauthor has 9 arguments.
-\paperauthor{Sample~Author1}{Author1Email@email.edu}{ORCID_Or_Blank}{Author1 Institution}{Author1 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author2}{Author2Email@email.edu}{ORCID_Or_Blank}{Author2 Institution}{Author2 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author3}{Author3Email@email.edu}{ORCID_Or_Blank}{Author3 Institution}{Author3 Department}{City}{State/Province}{Postal Code}{Country}
+\paperauthor{Arthur~D.~Eigenbrot}{aeigenbrot@nso.edu}{0000-0003-0810-4368}{National Solar Observatory}{}{Boulder}{Colorado}{80309}{United States of America}
+%% \paperauthor{Sample~Author2}{Author2Email@email.edu}{ORCID_Or_Blank}{Author2 Institution}{Author2 Department}{City}{State/Province}{Postal Code}{Country}
+%% \paperauthor{Sample~Author3}{Author3Email@email.edu}{ORCID_Or_Blank}{Author3 Institution}{Author3 Department}{City}{State/Province}{Postal Code}{Country}
 
 % There should be one \aindex line (commented out) for each author. These are used to
 % build up the author index for the Proceedings. The surname must come first, followed by
@@ -66,15 +65,10 @@
 % The Aindex.py command willl create them for you after you have constructed the \author
 % The first entry should be the first author, for bold-facing the author index page-reference
 
-%\aindex{FistAuthor1,~S.~A.}
-%\aindex{Author2,~S.~B.}
-%\aindex{Author3,~S.}
-
+%\aindex{Eigenbrot,~A.~D.}
 
 \begin{abstract}
-This is the ADASS 2025 author template file.  This is based on the
-Astronomical Society of the Pacific (ASP) 2021 template, but has been
-modified to reflect the specific ADASS requirements.
+Spectroscopic data require accurate wavelength solutions to fully unlock their scientific potential. While there are many tools for fitting wavelength solutions, there are no tools tailored specifically for solar data. In this talk we discuss the development of a new Python package called \verb|solar-wavelength-calibration|, maintained by the Daniel K. Inouye Solar Telescope's Data Center and designed to accurately fit wavelength solutions to spectroscopic observations of the Sun. The novel features of this package include the use of a solar spectral atlas as opposed to line lists and the explicit treatment of telluric lines with varying intensity and an optional Doppler offset. Additionally, the parametrization of the wavelength solution does not use polynomials, as is common in other tools, but rather relies on a physically motivated model, with fit parameters corresponding to the optical  characteristics of the spectrograph. As a result, the final fit is fully compliant with the FITS parametrization of non-linear wavelength axes for grating data (\verb|AWAV-GRA|), eliminating the need to interpolate data onto a linear grid.
 \end{abstract}
 
 % These lines show examples of subject index entries. At this stage these have to commented
