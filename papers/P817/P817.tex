@@ -265,7 +265,7 @@ synthesized beams.
 continuum emission which is needed for self calibration and the
 extraction of spectral line cubes.
 {\bf Continuum subtraction} to separate continuum and spectral line emission.
-{\bf Self-calibration} to improve the calibration using the actual
+{\bf Self-calibration} to enhance the calibration using the actual
 science target data to improve image fidelity, dynamic range, and
 angular resolution.
 {\bf Actual cleaning}, i.e. the iterative image-processing technique used to
@@ -301,10 +301,11 @@ earlier and only the best results should be carried forward. This also
 allows applying time binning to reduce the amount of data that has to be
 cleaned.
 
-The early conversion of all input dataset from TOPO to the native
+The early conversion of all input datasets from TOPO to the native
 frequency frame (LSRK or SOURCE for ephemeris objects) will speed up
 the subsequent cleaning since it avoids iterative forward and backward
-calculations.
+calculations and line broadening in single dish stacking for line
+finding.
 
 Splitting the datasets by source and spectral window opens the
 possibility of parallelizing the imaging more efficiently since it
@@ -316,7 +317,7 @@ processed and the results of each processing step. This information is
 kept in the so called "Pipeline Context" entity object. During data
 import, metadata are analyzed to construct an in-memory model of the
 observations, including datasets, antennas, fields, sources, spectral
-windows, and scans.
+windows, polarization products, and scans.
 
 Each pipeline task produces result objects that are linked to the
 Context. Also information about calibration tables and images / cubes is
@@ -326,7 +327,7 @@ fashion for other tasks to re-use.
 
 The current implementation is made up of a hierarchy of Python classes.
 Over time it has grown in extent and scope. Serialization is done via
-Python pickling. The current parallelization implementation needs to
+Python pickling. The current pipeline parallelization approach needs to
 continuously pickle and unpickle objects. This is not tenable for the
 expected workflow setup. To disentangle the mixture of design concepts
 and purposes we have undertaken an in-depth analysis of the current
@@ -338,7 +339,7 @@ calibrations apply, which imaging parameters to set), from non-domain
 state (which tasks have run, which tasks to run next, execution history,
 execution metadata.) This bookkeeping, along with task scheduling, can be
 handled by workflow orchestration software such as Prefect, removing that
-responsibility from the Context and allowing it to focus on
+responsibility from the Context and allowing it to focus on the
 domain-specific state.
 
 Another area of improvement concerns how tasks interact with shared
@@ -398,10 +399,10 @@ infrastructure, transitioning from disconnected static PDF and
 Wiki/Confluence pages to a continuous "docs-as-code" architecture
 integrated directly within the version-controlled codebase and hosted
 on Read the Docs\footnote[1]{{\bf https://pipe-docs.readthedocs.io}
-https://pixi.prefix.dev/latest/
+https://pixi.prefix.dev/latest
 https://mystmd.org
 https://mermaid.js.org
-https://ui.adsabs.harvard.edu/}
+https://scixplorer.org}
 
 Historically, detailed task heuristics, WebLog descriptions, and
 Quality Assessment (QA) scoring criteria were maintained in external
@@ -419,7 +420,7 @@ CI/CD builds, produces dual distribution formats from source files of
 MyST Markdown\footnotemark[1], reStructuredText, and docstrings
 in the codebase: a modern, responsive HTML site, with client-side
 search, interactive Mermaid\footnotemark[1] diagrams, and
-automated ADS\footnotemark[1] BibTeX citation
+automated SciX\footnotemark[1] BibTeX citation
 resolution, and two standalone LaTeX/PDF manuals (User's Guide and Task
 Reference Manual).
 
