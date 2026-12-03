@@ -5,7 +5,7 @@
 \raggedbottom
 \bibliographystyle{asp2021}
 \markboth{Borra et al.}{Bridging Kubernetes and Slurm}
-\hypersetup{hidelinks,pdftitle={Bridging Kubernetes and Slurm for Transparent HPC Job Offloading},pdfauthor={Perplexity Computer}}
+\hypersetup{hidelinks,pdftitle={Bridging Kubernetes and Slurm for Transparent HPC Job Offloading},pdfauthor={Sagar~Borra, Utku~Canbolat, Marc~Drobek, Lars~Haupt, and Hermann~Hessling}}
 
 \begin{document}
 \title{Bridging Kubernetes and Slurm for Transparent HPC Job Offloading}
@@ -14,15 +14,17 @@
 
 % Draft metadata: confirm author order and add approved correspondence details
 % and, where available, ORCIDs before submitting.
-\paperauthor{Sagar~Borra}{}{}{German Center for Astrophysics (DZA)}{}{G\"orlitz}{Saxony}{}{Germany}
-\paperauthor{Utku~Canbolat}{}{}{German Center for Astrophysics (DZA)}{}{G\"orlitz}{Saxony}{}{Germany}
-\paperauthor{Marc~Drobek}{}{}{German Center for Astrophysics (DZA)}{}{G\"orlitz}{Saxony}{}{Germany}
-\paperauthor{Lars~Haupt}{}{}{German Center for Astrophysics (DZA)}{}{G\"orlitz}{Saxony}{}{Germany}
+\paperauthor{Sagar~Borra}{sagar.borra@dzastro.de}{}{German Center for Astrophysics (DZA)}{Data Science}{G\"orlitz}{Saxony}{02826}{Germany}
+\paperauthor{Utku~Canbolat}{utku.canbolat@dzastro.de}{}{German Center for Astrophysics (DZA)}{Data Science}{G\"orlitz}{Saxony}{02826}{Germany}
+\paperauthor{Marc~Drobek}{marc.drobek@dzastro.de}{}{German Center for Astrophysics (DZA)}{Data Science}{G\"orlitz}{Saxony}{02826}{Germany}
+\paperauthor{Lars~Haupt}{lars.haupt@dzastro.de}{}{German Center for Astrophysics (DZA)}{Data Science}{G\"orlitz}{Saxony}{02826}{Germany}
+\paperauthor{Hermann~Hessling}{hermann.hessling@dzastro.de}{}{German Center for Astrophysics (DZA)}{Data Science}{G\"orlitz}{Saxony}{02826}{Germany}
 
 %\aindex{Borra,~S.}
 %\aindex{Canbolat,~U.}
 %\aindex{Drobek,~M.}
 %\aindex{Haupt,~L.}
+%\aindex{Hessling,~H.}
 
 \begin{abstract}
 Astronomers often develop their analyses in notebooks. Running the same analysis on a larger dataset can require high-performance computing (HPC) resources and a different way to submit and monitor jobs. To bridge this gap, we use interLink to represent a remote Slurm backend as a virtual Kubernetes node. A pod, the smallest deployable unit in Kubernetes, describes one or more containers and serves as the Kubernetes-side record for the offloaded workload. Slurm still queues jobs and allocates the HPC resources. In a proof of concept at the German Center for Astrophysics (DZA), selecting a CPU cluster profile in JupyterHub launched a notebook server. Kubernetes showed the server's pod running on the virtual node, and while Slurm showed the corresponding job running on a CPU compute node. This demonstrates a browser-based launch without a separate user-side Slurm submission. Scaling the service and returning science products to the portal remain future work.
