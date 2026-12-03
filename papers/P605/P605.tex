@@ -1,230 +1,245 @@
-% This is the ADASS_template.tex LaTeX file, 24 Oct 2025.
-% It is based on the ASP general author template file, but modified to reflect the specific
-% requirements of the ADASS proceedings.
-
-% This is the aspauthor.tex LaTeX file
-% Copyright 2021, Astronomical Society of the Pacific Conference Series
-% Revision:  29 November 2021
-
-% To compile, at the command line positioned at this folder, type:
-% pdflatex ADASS_template
-% pdflatex ADASS_template
-% This will create a file called ADASS_template.pdf
-
+% ADASS 2026, paper P605 (featured poster). Built with: make pdf
 \documentclass[11pt,twoside]{article}
 
-% Do NOT use ANY packages other than asp2023. 
+% Do NOT use ANY packages other than asp2023.
 \usepackage{asp2023}
 
 \aspSuppressVolSlug
 \resetcounters
 
-% References must all use BibTeX entries in a .bibfile.
-% References must be cited in the text using \citet{} or \citep{}.
-% Do not use \cite{}.
-% See ManuscriptInstructions.pdf for more details
 \bibliographystyle{asp2021}
 
-% The ``markboth'' line sets up the running heads for the paper.
-% 1 author: "Surname"
-% 2 authors: "Surname1 and Surname2"
-% 3 authors: "Surname1, Surname2, and Surname3"
-% >3 authors: "Surname1 et al."
-% Replace ``Short Title'' with the actual paper title, shortened if necessary.
-% Use mixed case type for the shortened title
-% Ensure shortened title does not cause an overfull hbox LaTeX error
-% See ASPmanual2010.pdf 2.1.4  and ManuscriptInstructions.pdf for more details
-\markboth{Author1, Author2, and Author3}{Short Title}
+\markboth{Bal\'a\v{z} et al.}{Pypsmith: a Pythonic pipeline framework for the ESO software stack}
 
 \begin{document}
 
-\title{ADASS Author Template with Long Title}
+\title{Pypsmith: A Pythonic Data Reduction Pipeline Framework for the ESO Software Stack}
 
-% Note the position of the comma between the author name and the 
-% affiliation number.
-% Authors surnames should come after first names or initials, eg John Smith, or J. Smith.
-% Author names should be separated by commas.
-% The final author should be preceded by "and".
-% Affiliations should not be repeated across multiple \affil commands. If several
-% authors share an affiliation this should be in a single \affil which can then
-% be referenced for several author names. If only one affiliation, no footnotes are needed.
-% See ManuscriptInstructions.pdf and ASP's manual2010.pdf 3.1.4 for more details
-\author{Sample~Author1,$^1$ Sample~Author2,$^2$ and Sample~Author3$^2$}
-\affil{$^1$Institution Name, Institution City, State/Province, Country; \email{AuthorEmail@email.edu}}
-\affil{$^2$Institution Name, Institution City, State/Province, Country}
+% Affiliations are numbered in order of first appearance, as the ASP manual asks.
+\author{Martin Bal\'a\v{z},$^1$ Hugo Buddelmeijer,$^{2,3}$ Chi-Hung Yan,$^4$ Kieran Leschinski,$^1$
+Oliver Czoske,$^1$ Gilles Otten,$^4$ Janus Brink,$^1$ Jennifer Karr,$^4$ Benjamin Eisele,$^1$
+Wolfgang Kausch,$^5$ Jessica Pilling,$^5$ Patrick Aschenbrenner,$^5$ and Thomas Marquart$^6$}
+\affil{$^1$Institute for Astrophysics, University of Vienna, Austria; \email{martin.balaz@univie.ac.at}}
+\affil{$^2$Entropynaut}
+\affil{$^3$University of Groningen, The Netherlands}
+\affil{$^4$Academia Sinica, Institute for Astronomy and Astrophysics, Taipei, Taiwan}
+\affil{$^5$University of Innsbruck, Austria}
+\affil{$^6$Uppsala University, Sweden}
 
-% This section is for ADS Processing.  There must be one line per author. paperauthor has 9 arguments.
-\paperauthor{Sample~Author1}{Author1Email@email.edu}{ORCID_Or_Blank}{Author1 Institution}{Author1 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author2}{Author2Email@email.edu}{ORCID_Or_Blank}{Author2 Institution}{Author2 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author3}{Author3Email@email.edu}{ORCID_Or_Blank}{Author3 Institution}{Author3 Department}{City}{State/Province}{Postal Code}{Country}
+% One line per author, for ADS: name, email, ORCID, institution, department, city, state, postal code, country.
+% TODO: ORCIDs, departments and postal codes (left blank rather than guessed).
+\paperauthor{Martin~Bal\'a\v{z}}{martin.balaz@univie.ac.at}{}{University of Vienna}{Institute for Astrophysics}{Vienna}{}{}{Austria}
+\paperauthor{Hugo~Buddelmeijer}{}{}{Entropynaut}{}{}{}{}{}
+\paperauthor{Chi-Hung~Yan}{}{}{Academia Sinica, Institute for Astronomy and Astrophysics}{}{Taipei}{}{}{Taiwan}
+\paperauthor{Kieran~Leschinski}{}{}{University of Vienna}{Institute for Astrophysics}{Vienna}{}{}{Austria}
+\paperauthor{Oliver~Czoske}{}{}{University of Vienna}{Institute for Astrophysics}{Vienna}{}{}{Austria}
+\paperauthor{Gilles~Otten}{}{}{Academia Sinica, Institute for Astronomy and Astrophysics}{}{Taipei}{}{}{Taiwan}
+\paperauthor{Janus~Brink}{}{}{University of Vienna}{Institute for Astrophysics}{Vienna}{}{}{Austria}
+\paperauthor{Jennifer~Karr}{}{}{Academia Sinica, Institute for Astronomy and Astrophysics}{}{Taipei}{}{}{Taiwan}
+\paperauthor{Benjamin~Eisele}{}{}{University of Vienna}{Institute for Astrophysics}{Vienna}{}{}{Austria}
+\paperauthor{Wolfgang~Kausch}{}{}{University of Innsbruck}{}{Innsbruck}{}{}{Austria}
+\paperauthor{Jessica~Pilling}{}{}{University of Innsbruck}{}{Innsbruck}{}{}{Austria}
+\paperauthor{Patrick~Aschenbrenner}{}{}{University of Innsbruck}{}{Innsbruck}{}{}{Austria}
+\paperauthor{Thomas~Marquart}{}{}{Uppsala University}{}{Uppsala}{}{}{Sweden}
 
-% There should be one \aindex line (commented out) for each author. These are used to
-% build up the author index for the Proceedings. The surname must come first, followed by
-% initials. Note the use of ~ before each initial to control spacing.
-% The \author entries (see above) have surname last. These \aindex entries have
-% surname first.
-% The Aindex.py command willl create them for you after you have constructed the \author
-% The first entry should be the first author, for bold-facing the author index page-reference
-
-%\aindex{FistAuthor1,~S.~A.}
-%\aindex{Author2,~S.~B.}
-%\aindex{Author3,~S.}
-
+% Author index entries (surname first), one per author; the first is the presenting author.
+%\aindex{Bal\'a\v{z},~M.}
+%\aindex{Buddelmeijer,~H.}
+%\aindex{Yan,~C.-H.}
+%\aindex{Leschinski,~K.}
+%\aindex{Czoske,~O.}
+%\aindex{Otten,~G.}
+%\aindex{Brink,~J.}
+%\aindex{Karr,~J.}
+%\aindex{Eisele,~B.}
+%\aindex{Kausch,~W.}
+%\aindex{Pilling,~J.}
+%\aindex{Aschenbrenner,~P.}
+%\aindex{Marquart,~T.}
 
 \begin{abstract}
-This is the ADASS 2025 author template file.  This is based on the
-Astronomical Society of the Pacific (ASP) 2021 template, but has been
-modified to reflect the specific ADASS requirements.
+    In 2023, ESO approved the use of Python in instrument software packages, enabling developers to work
+    at a higher level of abstraction than is possible with legacy C code. This can substantially
+    improve code reuse and allow greater modularity through declarative and object-oriented programming.
+
+    Object-oriented design offers several notable advantages for pipeline development.
+    Data items, their relationships and processing steps can be declared, reused, and extended with minimal effort.
+    Human-readable descriptions of data items and algorithms remain closely integrated with the code,
+    reducing the need to maintain separate documentation. Through use of introspection, automated
+    testing for compliance with the specification can also be integrated into the development process,
+    helping prevent inconsistencies. Most importantly, this approach enables us to decouple the
+    general principles of data-reduction pipelines from the scientific objectives of individual instruments.
+    Pipeline developers can therefore focus on instrument-specific requirements without the
+    necessity to pay attention to the complexities of managing the data flow.
+
+    We present a generic Python framework for building data-processing pipelines,
+    developed collaboratively by A* software group at the University of Vienna and
+    Academia Sinica Institute of Astronomy and Astrophysics in Taipei, Taiwan.
+    The framework is fully compatible with the existing ESO software stack
+    (EDPS, pyesorex) while keeping dependencies to minimum in order to allow independent use.
+    At the same time, it is already being employed to implement the data-reduction pipeline for METIS,
+    one of the first-generation instruments of the Extremely Large Telescope, potentially paving the way for
+    broader adoption across future instruments.
 \end{abstract}
 
-% These lines show examples of subject index entries. At this stage these have to commented
-% out, and need to be on separate lines. Eventually, they will be automatically uncommented
-% and used to generate entries in the Subject Index at the end of the Proceedings volume.
-% Don't leave these in! - replace them with ones relevant to your paper.
-%\ssindex{FOOBAR!conference!ADASS 2019}
-%\ssindex{FOOBAR!organisations!ASP}
+% Subject index entries, one per line; uncommented by the editors.
+%\ssindex{data!pipelines}
+%\ssindex{libraries!Common Pipeline Library (CPL)}
+%\ssindex{observatories!ground-based!E-ELT}
+%\ssindex{instruments!individual!METIS}
+%\ssindex{libraries!PyCPL}
+%\ssindex{data!processing!ESO Data Processing System (EDPS)}
+%\ssindex{computer languages!Python}
 
-% These lines show examples of ASCL index entries. At this stage these have to commented
-% out, and need to be on separate lines. Eventually, they will be automatically uncommented
-% and used to generate entries in the ASCL Index at the end of the Proceedings volume.
-% The ascl.py command will scan your paper on possible code names.
-% Don't leave these in! - replace them with ones relevant to your paper.
-%\ooindex{FOOBAR, ascl:1101.010}
+% ASCL index entries: none; neither ScopeSim (submitted, no ID yet) nor NumPy has an ASCL entry (checked 2026-11-30).
 
+\section{Python and the ESO software stack}
+    ESO pipelines have traditionally been written in C on top of the Common Pipeline Library
+    (CPL) and the High-level Data Reduction Library (HDRL), and executed by EsoRex
+    or ESO Data Processing System \citep[EDPS;][]{freudling2024}.
+    Since 2023, Python is an officially supported alternative.
+    New pipelines can be built on the Python bindings, PyCPL and PyHDRL \citep{deshpande2024, horton2024},
+    and run under PyEsoRex \citep{pyesorex}. For the pipeline author, this is an opportunity to work at a considerably
+    higher level of abstraction and to eliminate most of the boilerplate that dominates a typical C recipe.
 
-\section{The Template}
-To fill in this template, make sure that you read and follow the ASPCS Instructions for Authors and Editors available for download online. Further hints and tips for including graphics, tables, citations, and other formatting helps are available there. With this template, you should have received a copy of the specific ADASS manuscript instructions, and you should also read these.
+    METIS \citep{brandl2021} is among the first instruments to take advantage of this.
+    Instead of delivering a standalone pipeline in Python, our team decided to abstract away all the reusable
+    components (data flow, I/O, base classes for recipes and data items),
+    and only then implement the METIS pipeline as a module on top of those.
+    A simple interface for adding more instruments is preserved.
 
-\subsection{The Author Checklist}
-The following checklist should be followed when writing a submission to a conference proceedings to be published by the ASP for ADASS. The references are to sections in the ADASS manuscript instructions.\footnote{Most URLs should be in a footnote like this one.  In this case, you can download the online material from \url{http://www.adass.org}.} 
+    The result is a framework named \emph{Pypsmith}.\footnote{\url{https://github.com/AstarVienna/METIS_Pipeline}}
+    It stays fully compatible with the ESO ecosystem: the built pipelines run under EDPS and PyEsoRex
+    without any adaptation on the ESO side, and PyCPL and PyHDRL functions are used wherever they
+    provide the required functionality.
 
-\begin{itemize}
-\checklistitemize
+    Python is a good fit wherever flexibility, conciseness and deeper abstraction outweigh its
+    lower raw performance. Managing the data flow, dealing with I/O and processing metadata all
+    benefit greatly, while intensive computations are offloaded. Algorithms can be integrated
+    at whichever level suits them: pure Python for prototyping algorithms,
+    NumPy where detector data vectorise naturally (typically 10--100 times faster than pure Python),
+    PyCPL and PyHDRL wherever the functionality exists, and finally C
+    where NumPy is still too slow or where existing C code can be reused.
 
-\item References must all use BibTeX entries in a .bib file. No use of \verb"\bibitem"! (Even though some older ASP templates have them.) (See References.)
-\item All references must be cited in the text, usually using \verb"\citet" or \verb"\citep".  Do not use \verb"\cite". (See References.)
-\item No LaTeX warnings. Particularly, no overfull hboxes or unresolved references. (See LaTeX warnings and errors.)
-\item No use of \verb"\usepackage" except for \verb"\usepackage{asp2023}". (See LaTeX packages and commands.)
-\item No use of \verb"\renewcommand" or \verb"\renewenvironment". (See LaTeX packages and commands.)
-\item Arguments to \verb"\citep" etc., should use ADS type references where possible, fall back on <author><year> or something suitably unique if not. (See References.)
-\item References in the text are all generated automatically (using \verb"\citep" etc), not put in explicitly as ordinary text that just looks like a generated reference. (See References.)
-\item Definitely no LaTeX errors. (See LaTeX warnings and errors.)
-\item Paper is the right length. References don't spill over into one more page. (See Length of Paper.)
-\item Paper has an abstract. (See Length of Paper.)
-\item References are to things that actually exist and can be expected to continue to exist. Not papers ``in preparation'' or URLs for blog items. (See References.)
-\item Graphics files have to be .eps encapsulated Postscript format. Yes they do! Sorry, but they do. (See Figures.)
-\item Name all the files properly:- figures are <paper>\_f<n>.eps, eg O1-3\_f1.eps. Paper names use dashes not periods, O1-3.tex not O1.3.tex. Posters now use the same naming convention as oral papers, e.g.\ X3-21. (See File names and Paper IDs.)
-\item Figure captions should make sense if the figure is printed in monochrome - because it will be! (See Figures.)
-\item Figures are legible at the size ADASS Proceedings volumes are printed, which is quite small. (See Figures.)
-\item Copyright forms signed and filled out - don't use electronic signatures. (See Miscellany.)
-\item Author lists follow the correct format: comma separated, with an `and' for the final author. (See Authors and Affiliations.)
-\item The first author of the paper must be the person who presented the paper at the conference. (See Authors and Affiliations.)
-\item No repetition of affiliations - list each organisation once, with multiple e-mail addresses if you really must. (See Authors and Affiliations.)
-\item Running heads should fit in the same horizontal space as the text does, not pushing the page numbers over to the right. (See LaTeX warnings and errors.)
-\item Run through a spelling checker. (I know that can be tricky with LaTeX.) (See Content and Typesetting.)
-\item Proofread, or have the text proofread, to check for proper English usage. In particular, note that ``allows to'' is not conventional English, and English uses articles (`a',`an',`the') in places where other languages, particularly Eastern European languages, don't have them. (See Content and Typesetting.)
-\end{itemize}
+\section{Design}
+    Pypsmith consists of two core modules. The \emph{engine} manages I/O and the data flow,
+    defines the base classes from which an instrument module derives its own, and provides hooks
+    for custom processing steps; it is written purely in Python. The \emph{data reduction library}
+    is a collection of pure functions operating on pixel data: CPL and HDRL functions are used
+    directly, new functions are mostly written in NumPy, and available C~code can be wrapped.
+    Each instrument is a separate module that provides its data items, processing steps and
+    recipes as subclasses of the core classes, together with the instrument properties (detectors,
+    bands, masks) and any custom algorithms. Nothing in the engine knows about a particular
+    instrument. A few priorities guided the design:
 
-\section{Compiling}
-It is highly recommended that all figures be non-`eps' format, i.e., `png' or `jpg.'  For this case, compiling this article is done simply by using the command \texttt{pdflatex} at least twice on the command line from inside the same folder as the article LaTeX `.tex' file.  If there are references to `eps' image files, pdfLaTeX will not work, and the images should be converted to a non-`eps' type of image file format.
+    \begin{description}
+        \item[Use the abstractions.]
+            A naive line-by-line rewrite of C code into Python does more harm than good.
+            Actually using the abstractions provided by an object-oriented language save a lot of effort.
+        \item[Keep the cognitive load low.]
+            A recipe author need not care about the data flow and everything should be provided to them.
+            Defining the inputs, the outputs and the transformation between them is sufficient.
+            All pixel manipulation happens within a single method.
+        \item[Declarations first.]
+            All objects and their relationships are defined beforehand and
+            can be inspected without loading any data.
+            A missing part aborts the recipe early and with a detailed error message.
+        \item[Boilerplate is written and tested only once.]
+            Registration, parameter handling, header propagation,
+            error handling and cleanup are done by the engine, never by the recipe.
+            A typical 800-line C recipe shrinks to about 60 lines of Python.
+        \item[Variants by subclassing or parameters.]
+            Recipes with similar functionality should share one
+            definition and one base test suite as long as practical.
+            Real differences are handled by targeted overrides or parameters.
+    \end{description}
 
-\section{Text}
-Sometimes you just need to have different styles of fonts.  \emph{Sometimes you just need to have different styles of fonts.} \textbf{Sometimes you just need to have different styles of fonts.}
+\section{Declare, extend, parameterise}
+    Many recipes and data items differ only in a small set of parameters, such as the spectral
+    band, the detector or the target. Parameterisable parts are either specialised explicitly at
+    definition time with mixins if possible, or determined from the supplied data at run time.
+    Every data item has a mandatory schema and is validated against it at creation time.
 
-Sometimes you just need to have different sizes of fonts.  {\small Sometimes you just need to have different sizes of fonts.} {\footnotesize Sometimes you just need to have different sizes of fonts.}  It would be very rare to require larger fonts within an ASP volume.
+    Figure~\ref{fig:recipe} shows a complete, if minimal, recipe. Inputs, products and quality
+    control parameters are declared as nested classes. The engine builds the input set from the
+    frames it is given, validates it and promotes the products to the correct specialisations.
 
-Do \emph{not} reduce the size of the main text font to try to squeeze more content into the paper. It will be restored by the editors and the paper will be rejected as too long.
+    The only imperative part is the \texttt{process} method. Everything else, from input validation
+    and EDPS classification to the recipe card, the flowchart, the manual page and the association
+    maps, is derived automatically from the declarations.
 
-\section{Math}
-Sometimes authors include formulas inside the main text which should always be enclosed within \$ signs.  Look at the Pythagorean Formula $a^2 + b^2 = c^2$.
+\begin{figure}[!ht]{
+    \footnotesize
+    \begin{verbatim}
+    class MetisLmImgBasicReduceImpl(BandLmMixin, Detector2rgMixin,
+                                    DarkImageProcessor, MetisRecipeImpl):
+        class InputSet(DarkImageProcessor.InputSet):   # adds a master dark
+            class RawInput(RawInput):
+                Item = ImageRaw                        # LM_IMAGE_{target}_RAW
+            class MasterFlatInput(MasterFlatInput):
+                Item = MasterImgFlat                   # MASTER_IMG_FLAT_{source}_LM
+            raw: RawInput
+            master_flat: MasterFlatInput
 
-Sometimes authors include formulas on their own lines.  This example uses the \verb"displaymath" environment which does not include an equation number.  To include an equation number, use the \verb"equation" environment.
-\begin{displaymath}
-c = \sqrt{a^2 + b^2} \qquad \textrm{Pythagorean Theorem}
-\end{displaymath}
+        class ProductSet(PipelineProductSet):
+            BasicReduced = BasicReduced                # LM_{target}_BASIC_REDUCED
 
-\section{Lists}
-\label{ex_lists}
-There are a lot of ways to make lists including itemized lists with bullets, for which you use  (\verb"\begin{itemize}"), numbered lists (\verb"\begin{enumerate}"), and description lists (\verb"\begin{description}").  This is an example of an itemized list.
+        class Qc(QcParameterSet):
+            class Median(QcParameter):
+                _name_template = "QC LM IMG MEDIAN"
+                _type, _unit = float, "counts"
 
-\subsection{Itemized Lists}
-Here is an itemized list:
-\begin{itemize}
-\item Item 1
-\item Item 2
-\end{itemize}
+        def process(self) -> set[DataItem]:
+            images = self.inputset.raw.load_data('DET1.DATA')
+            images.subtract_image(self.inputset.master_dark.load_data('DET1.SCI'))
+            images.divide_image(self.inputset.master_flat.load_data('DET1.SCI'))
+            return {self.ProductSet.BasicReduced(header, Hdu(qc, image))
+                    for image in images}
+    \end{verbatim}
+    }
+    \caption{
+        A minimal recipe implementation. The mixins fix the band and the detector, the prefab
+        parent class contributes the master dark, and the entire imperative part is the
+        \texttt{process} method. A thin \texttt{Recipe} subclass (not shown) adds the name, synopsis,
+        and metadata required by PyEsoRex.
+    }
+    \label{fig:recipe}
+\end{figure}
 
+\section{Introspection}
+    Another advantage is the ability to generate documentation directly from the pipeline.
+    This way it cannot drift from the code and inconsistencies are much easier to spot.
+    The metadata of recipes and data items are rendered with Jinja2 templates and TikZ into recipe cards,
+    flowcharts (Figure~\ref{fig:flowchart}) and association maps.
+    Longer prose, such as algorithm descriptions, is kept externally and merged
+    in, and the whole is composed into a \LaTeX{} or Typst document.
 
-\section{Table}
-Here is an example table that has three colums with various justification and row spacing.
+    The association map of a single observing mode alone replaced 440 lines
+    of hand-written LaTeX, and 19 such figures are generated the same way.
+    The same structured data feed an audit script that compares the pipeline with its specification,
+    and are used to build the PyEsoRex manual pages.
+    Generating the EDPS workflows from the recipes is planned as well but not implemented yet.
 
-\begin{table}[!ht]
-\caption{Tables in \LaTeXe}
-\smallskip
-\begin{center}
-{\small
-\begin{tabular}{llc}  % l = left, c = centered
-\tableline
-\noalign{\smallskip}
-First Column & Second Column & Third Column:\\
-\noalign{\smallskip}
-\tableline
-\noalign{\smallskip}
-First Row, First Column & First Row, Second Column & First Row, Third Column \\
-Second Row, First Column & Second Row, Second Column & Second Row, Third Column \\
-Third Row, First Column & Third Row, Second Column & Third Row, Third Column \\
-\noalign{\smallskip}
-\tableline % Sometimes you just need a line between table rows
-\noalign{\smallskip}
-Fourth Row, First Column & ~ & Fourth Row, Third Column \\ % Sometimes you have empty cells
-\noalign{\smallskip} % Sometimes you just need space between table rows
-Fifth Row First Column & Fifth Row, Second Column & Fifth Row, Third Column\\ % No \\ if the last row
-\noalign{\smallskip}
-\tableline\
-\end{tabular}
+\articlefigure[width=\textwidth]{P605_f1.png}{fig:flowchart}{
+    The processing flow of the recipe in Figure~\ref{fig:recipe}, drawn from the code.
 }
-\end{center}
-\end{table}
-\noindent These tables can get a little messy, but this format is the most common.
 
-\section{Images}
-For some figures, see Figures \ref{ex_fig1}- \ref{ex_fig3}.
+\section{Testing and status}
+    The class hierarchy makes it straightforward to parameterise tests over recipes and data
+    items, for every specialisation. For METIS, full simulated data are provided by ScopeSim
+    \citep{leschinski2020}. The tests range from static assertions, e.g.\ that recipe metadata are
+    set, and simple dynamic ones, e.g.\ that each declared QC parameter is actually written,
+    through EDPS classification on mocked FITS headers without pixel data, to end-to-end runs on
+    simulated data through EDPS.
 
-These figures have been converted to the `png' image format.  Notice
-that the references to the figures do not need to include the file
-extension and that the pdfLaTeX compiler recognizes the non-`eps'
-image files.
+    The METIS pipeline is well past the skeleton stage and currently defines 45 recipes in
+    10 EDPS workflows. Adding further instruments is very welcome and would help
+    us cover more potential use cases. Pypsmith is released under
+    the GPLv3 along with all bundled pipelines and is currently published on GitHub as \texttt{METIS\_Pipeline}.
 
- 
-\articlefigure[width=0.65\textwidth]{example.jpg}{ex_fig1}{Welcome to 1365.  Size adjusted to be a little smaller than full.}
-% It is possible to reduce the size of a figure among other changes (see the instructions).  Here is an example:
-% \articlefigure[width=.5\textwidth]{example_image}{ex_fig1_reduced}{Welcome to 1953 a little smaller.}
+% \acknowledgements TODO: funding and people to thank (keep on the same line as the command).
 
-\articlefiguretwo{example}{example}{ex_fig2}{Now there are two of them.  \emph{Left:} An image from long ago.  \emph{Right:} The same exact thing.}
-% There is a figure command allowing for three figures:
-% \articlefigurethree{example.eps}{example.eps}{example.eps}{ex_fig1_triple}{Now there are three of them.}
-
-\articlefigurefour{example}{example}{example}{example}{ex_fig3}{Now four of them?}
-
-\clearpage % To force this stuff to happen by this point in the text, otherwise these will probably end up after the references.
-
-There are also the landscape versions \verb"\articlelandscapefigure" and \\
-\verb"\articlelandscapefiguretwo" which are further described in the instructions.
-
-\section{References}
-References must be provided in BibTeX format, in a .bib file, and should usually be referenced using \verb"\citet" or \verb"\citep". The file example.bib supplied with this template is taken from an ADASS 2015 paper, and includes references to previous ADASS proceedings 
-\citep[such as][]{1999ASPC..172..487P} and to papers in what was then the current 2015 proceedings (e.g.\ \citet{O11-4_adassxxv}). Note that the `TBD' entries that appear for papers in the current proceedings will be dealt with by the ADASS editors when the final volume is produced. The example .bib file has a large number of references unused by this template file; such unused references have been left in as an example, but should be removed before a paper is submitted.
-
-\section{Conference Photographs}
-
-At the end of this template you may find a commented line with the bookpartphoto where the editors could decided to add a conference photo,
-might there be enough room at the end of your paper. Leave this comment in, do not supply your own photos in this paper but contact the editors
-if you have some interesting shots.
-
-\acknowledgements The ASP would like to thank the dedicated researchers who are publishing with the ASP.  It will make things a lot easier if you keep this text on the same line as the \verb"\acknowledgements" command. Place it just before the bibliography. It's optional of course.
-
-
-\bibliography{P605}  % For BibTex
+\bibliography{P605}
 
 % if we have space left, we might add a conference photograph here. Leave commented for now.
 % \bookpartphoto[width=1.0\textwidth]{foobar.eps}{FooBar Photo (Photo: Any Photographer)}
