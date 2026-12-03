@@ -34,11 +34,11 @@
 % Use mixed case type for the shortened title
 % Ensure shortened title does not cause an overfull hbox LaTeX error
 % See ASPmanual2010.pdf 2.1.4  and ManuscriptInstructions.pdf for more details
-\markboth{Author1, Author2, and Author3}{Short Title}
+\markboth{Mantelet et al.}{How to cope with the rapidly increasing number of aggressive incoming requests?}
 
 \begin{document}
 
-\title{ADASS Author Template with Long Title}
+\title{How to cope with the rapidly increasing number of aggressive incoming requests?}
 
 % Note the position of the comma between the author name and the 
 % affiliation number.
@@ -49,14 +49,21 @@
 % authors share an affiliation this should be in a single \affil which can then
 % be referenced for several author names. If only one affiliation, no footnotes are needed.
 % See ManuscriptInstructions.pdf and ASP's manual2010.pdf 3.1.4 for more details
-\author{Sample~Author1,$^1$ Sample~Author2,$^2$ and Sample~Author3$^2$}
-\affil{$^1$Institution Name, Institution City, State/Province, Country; \email{AuthorEmail@email.edu}}
-\affil{$^2$Institution Name, Institution City, State/Province, Country}
+\author{Gr\'egory Mantelet,$^1$ Gilles Landais,$^1$ Pierre Fernique,$^1$ Ana\"is Oberto,$^1$ Christophe Arviset,$^2$ Silvia de Castro,$^2$ Arnaud Masson,$^2$, Simon O'Toole,$^3$ and Nuria Lorente$^3$}
+\affil{$^1$CDS, Strasbourg, Grand Est, France; \email{gregory.mantelet@astro.unistra.fr}}
+\affil{$^2$ESA, Madrid, Spain}
+\affil{$^3$Data Central, Sydney, New South Wales, Australia}
 
 % This section is for ADS Processing.  There must be one line per author. paperauthor has 9 arguments.
-\paperauthor{Sample~Author1}{Author1Email@email.edu}{ORCID_Or_Blank}{Author1 Institution}{Author1 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author2}{Author2Email@email.edu}{ORCID_Or_Blank}{Author2 Institution}{Author2 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author3}{Author3Email@email.edu}{ORCID_Or_Blank}{Author3 Institution}{Author3 Department}{City}{State/Province}{Postal Code}{Country}
+\paperauthor{Gr\'egory Mantelet}{gregory.mantelet@astro.unistra.fr}{0000-0003-0105-5348}{Observatoire astronomique de Strasbourg}{CDS}{Strasbourg}{Grand Est}{67000}{France}
+\paperauthor{Gilles Landais}{gilles.landais@astro.unistra.fr}{0000-0003-4868-5873}{Observatoire astronomique de Strasbourg}{CDS}{Strasbourg}{Grand Est}{67000}{France}
+\paperauthor{Pierre Fernique}{pierre.fernique@astro.unistra.fr}{0000-0002-3304-2923}{Observatoire astronomique de Strasbourg}{CDS}{Strasbourg}{Grand Est}{67000}{France}
+\paperauthor{Ana\"is Oberto}{anais.oberto@astro.unistra.fr}{0000-0001-7141-1542}{Observatoire astronomique de Strasbourg}{CDS}{Strasbourg}{Grand Est}{67000}{France}
+\paperauthor{Christophe Arviset}{}{0000-0002-2311-740X}{ESA}{}{Villanueva de la Canada}{Madrid}{28692}{Spain}
+\paperauthor{Silvia de Castro}{}{}{ESA}{}{Villanueva de la Canada}{Madrid}{28692}{Spain}
+\paperauthor{Arnaud Masson}{}{0000-0002-5602-1957}{ESA}{}{Villanueva de la Canada}{Madrid}{28692}{Spain}
+\paperauthor{Simon O'Toole}{}{0000-0003-2839-8527}{Macquarie University}{Data Central}{Sydney}{New South Wales}{}{Australia}
+\paperauthor{Nuria Lorente}{}{0000-0003-0450-4807}{Macquarie University}{Data Central}{Sydney}{New South Wales}{}{Australia}
 
 % There should be one \aindex line (commented out) for each author. These are used to
 % build up the author index for the Proceedings. The surname must come first, followed by
@@ -66,163 +73,205 @@
 % The Aindex.py command willl create them for you after you have constructed the \author
 % The first entry should be the first author, for bold-facing the author index page-reference
 
-%\aindex{FistAuthor1,~S.~A.}
-%\aindex{Author2,~S.~B.}
-%\aindex{Author3,~S.}
-
+%\aindex{Mantelet,~G.}
+%\aindex{Landais,~G.}
+%\aindex{Fernique,~P.}
+%\aindex{Oberto,~A.}
+%\aindex{Arviset,~C.}
+%\aindex{de Castro,~S.}
+%\aindex{Masson,~A.}
+%\aindex{O'Toole,~S.}
+%\aindex{Lorente,~N.}
 
 \begin{abstract}
-This is the ADASS 2025 author template file.  This is based on the
-Astronomical Society of the Pacific (ASP) 2021 template, but has been
-modified to reflect the specific ADASS requirements.
+For a few years now, some astronomical data centres have observed an increasing 
+number of incoming requests. This usually indicates that a service is becoming
+more popular and useful. However, the number and rate of these requests are so
+high that the services are becoming increasingly overwhelmed, leading to
+saturation and even sometimes complete unavailability. The most likely
+explanation is AI-driven web scraping.
+
+At this Birds of a Feather (BoF), CDS (France), ESAC (Spain), and
+Data Central (Australia) shared information, such as statistics, on the impact of
+this recent trend on their infrastructures and explored strategies to maintain
+the high availability and quality of their services while allowing AI to interact
+with them within acceptable limits.
 \end{abstract}
 
 % These lines show examples of subject index entries. At this stage these have to commented
 % out, and need to be on separate lines. Eventually, they will be automatically uncommented
 % and used to generate entries in the Subject Index at the end of the Proceedings volume.
-% Don't leave these in! - replace them with ones relevant to your paper.
-%\ssindex{FOOBAR!conference!ADASS 2019}
-%\ssindex{FOOBAR!organisations!ASP}
+%\ssindex{techniques!web scraping}
+%\ssindex{Artificial intelligence}
+%\ssindex{authentication and authorization}
 
 % These lines show examples of ASCL index entries. At this stage these have to commented
 % out, and need to be on separate lines. Eventually, they will be automatically uncommented
 % and used to generate entries in the ASCL Index at the end of the Proceedings volume.
 % The ascl.py command will scan your paper on possible code names.
-% Don't leave these in! - replace them with ones relevant to your paper.
-%\ooindex{FOOBAR, ascl:1101.010}
 
 
-\section{The Template}
-To fill in this template, make sure that you read and follow the ASPCS Instructions for Authors and Editors available for download online. Further hints and tips for including graphics, tables, citations, and other formatting helps are available there. With this template, you should have received a copy of the specific ADASS manuscript instructions, and you should also read these.
+\section{Scraping evolutions}
 
-\subsection{The Author Checklist}
-The following checklist should be followed when writing a submission to a conference proceedings to be published by the ASP for ADASS. The references are to sections in the ADASS manuscript instructions.\footnote{Most URLs should be in a footnote like this one.  In this case, you can download the online material from \url{http://www.adass.org}.} 
+Web scraping is a process that extracts data from websites.
+It typically involves two steps:\footnote{\url{https://www.scraperapi.com/web-scraping/}}
+
+\begin{enumerate}
+    \item Website discovery: a bot, called a \textit{web crawler}, collects
+          basic data about websites and pages (e.g. name, URL, author). It
+          then follows all found links to discover more resources.
+    \item Data extraction: a bot, called a \textit{web scraper}, searches for
+          specific data within the discovered pages.
+\end{enumerate}
+
+The goal of web scraping is to collect data for indexing (e.g. search engines),
+analysis (e.g. monitoring financial prices, evaluating market usage, comparing
+with competitors), and automation. Today, thanks to the emergence of AI and
+particularly LLMs, such data is also used to train language models.
+
+As reported in \citet{Enhancing_Web_Scraping}, the integration of AI introduces
+significant changes to traditional web scraping by copying with challenges
+such as dynamic websites (e.g. JavaScript usage) and anti-scraping
+measures (e.g. CAPTCHA, JavaScript challenge, WAFs, behaviour analysis, browser
+fingerprinting, traffic pattern analysis). AI techniques enhance the accuracy,
+efficiency, and scalability of data extraction. Furthermore, reinforcement
+learning algorithms can adapt scraping strategies in response to anti-scraping
+mechanisms (e.g. self-healing, IP rotation, fingerprinting bypass), ensuring
+data retrieval while minimising the risk of detection.
+
+In addition to these counter-measures, web scrapers use not only one IP address
+but many: the more IP addresses they can use, the more data they can
+collect, and the faster the process. However, IP ranges associated with cloud
+infrastructure are well known and quickly banned. To avoid this, scrapers use
+residential proxies
+\footnote{\href{https://dev.to/anna_6c67c00f5c3f53660978/when-web-scraping-meets-ai-how-residential-proxies-empower-machine-learning-data-supply-3b54}
+          {dev.to: \textit{When web scraping meets AI: how residential proxies empower machine-learning data supply}}},
+which route requests through IP addresses with no reputation, spread
+across different locations worldwide. This way, scrapers remain anonymous and
+are more likely to collect the desired data.
+
+\section{Impact on services}
+
+Last year, at ADASS XXXV, \citet{P243_adassxxxv} reported an unusual and
+concerning practice: scraper usage multiplied the number of unique IP addresses
+per month on the SIMBAD service by a factor of 10.
+
+This year, this number increased in an exponential way, as illustrated in
+Figure \ref{fig1}. Four distinct phases are clearly visible. Before the
+appearance of modern scrapers, SIMBAD counted about 154k unique IP addresses per
+month. In January 2025, there were even more aggressive scrapers; on average,
+1.8M unique IP addresses visited SIMBAD. Nine months later, this number had
+reached 5.2M. Finally, by September 2026, about 11.4M IP addresses were
+accessing SIMBAD per month.
+
+SIMBAD is not the only affected service. VizieR, another CDS service, is also
+flooded with requests, as reported in the poster \citet{P503_adassxxxvi}
+presented at ADASS XXXVI. All the other CDS services are also impacted, but
+at different degrees depending on the number and complexity of the exposed
+resources.
+
+Other data centres worldwide are also impacted, as shared by BoF participants:
 
 \begin{itemize}
-\checklistitemize
-
-\item References must all use BibTeX entries in a .bib file. No use of \verb"\bibitem"! (Even though some older ASP templates have them.) (See References.)
-\item All references must be cited in the text, usually using \verb"\citet" or \verb"\citep".  Do not use \verb"\cite". (See References.)
-\item No LaTeX warnings. Particularly, no overfull hboxes or unresolved references. (See LaTeX warnings and errors.)
-\item No use of \verb"\usepackage" except for \verb"\usepackage{asp2023}". (See LaTeX packages and commands.)
-\item No use of \verb"\renewcommand" or \verb"\renewenvironment". (See LaTeX packages and commands.)
-\item Arguments to \verb"\citep" etc., should use ADS type references where possible, fall back on <author><year> or something suitably unique if not. (See References.)
-\item References in the text are all generated automatically (using \verb"\citep" etc), not put in explicitly as ordinary text that just looks like a generated reference. (See References.)
-\item Definitely no LaTeX errors. (See LaTeX warnings and errors.)
-\item Paper is the right length. References don't spill over into one more page. (See Length of Paper.)
-\item Paper has an abstract. (See Length of Paper.)
-\item References are to things that actually exist and can be expected to continue to exist. Not papers ``in preparation'' or URLs for blog items. (See References.)
-\item Graphics files have to be .eps encapsulated Postscript format. Yes they do! Sorry, but they do. (See Figures.)
-\item Name all the files properly:- figures are <paper>\_f<n>.eps, eg O1-3\_f1.eps. Paper names use dashes not periods, O1-3.tex not O1.3.tex. Posters now use the same naming convention as oral papers, e.g.\ X3-21. (See File names and Paper IDs.)
-\item Figure captions should make sense if the figure is printed in monochrome - because it will be! (See Figures.)
-\item Figures are legible at the size ADASS Proceedings volumes are printed, which is quite small. (See Figures.)
-\item Copyright forms signed and filled out - don't use electronic signatures. (See Miscellany.)
-\item Author lists follow the correct format: comma separated, with an `and' for the final author. (See Authors and Affiliations.)
-\item The first author of the paper must be the person who presented the paper at the conference. (See Authors and Affiliations.)
-\item No repetition of affiliations - list each organisation once, with multiple e-mail addresses if you really must. (See Authors and Affiliations.)
-\item Running heads should fit in the same horizontal space as the text does, not pushing the page numbers over to the right. (See LaTeX warnings and errors.)
-\item Run through a spelling checker. (I know that can be tricky with LaTeX.) (See Content and Typesetting.)
-\item Proofread, or have the text proofread, to check for proper English usage. In particular, note that ``allows to'' is not conventional English, and English uses articles (`a',`an',`the') in places where other languages, particularly Eastern European languages, don't have them. (See Content and Typesetting.)
+      \item SIMBAD: 60M requests/month in 2026 (in 2024: 12M)
+      \item Global CDS traffic: 300-450M requests/month in 2026
+            (<100M before 2024)
+      \item DataCentral (Australia): ~35k requests/hour
+      \item ESAC (Spain): between 100k and 1M unique IPs/month
+      \item NED (USA): 6.95M unique IPs/month in February 2025,
+            48M in October 2026
 \end{itemize}
 
-\section{Compiling}
-It is highly recommended that all figures be non-`eps' format, i.e., `png' or `jpg.'  For this case, compiling this article is done simply by using the command \texttt{pdflatex} at least twice on the command line from inside the same folder as the article LaTeX `.tex' file.  If there are references to `eps' image files, pdfLaTeX will not work, and the images should be converted to a non-`eps' type of image file format.
+\articlefigure{B101_f1}{fig1}{\textbf{SIMBAD audience} Number of unique IP
+addresses each month since September 2019. It is increasing nearly
+exponentially.}
 
-\section{Text}
-Sometimes you just need to have different styles of fonts.  \emph{Sometimes you just need to have different styles of fonts.} \textbf{Sometimes you just need to have different styles of fonts.}
+Although the impact on each data centre is not exactly the same, it can be
+concluded that scraping activity is clearly visible and continues to intensify.
 
-Sometimes you just need to have different sizes of fonts.  {\small Sometimes you just need to have different sizes of fonts.} {\footnotesize Sometimes you just need to have different sizes of fonts.}  It would be very rare to require larger fonts within an ASP volume.
+\section{Implications}
 
-Do \emph{not} reduce the size of the main text font to try to squeeze more content into the paper. It will be restored by the editors and the paper will be rejected as too long.
+Such intense and increasing traffic has, of course, significant consequences.
 
-\section{Math}
-Sometimes authors include formulas inside the main text which should always be enclosed within \$ signs.  Look at the Pythagorean Formula $a^2 + b^2 = c^2$.
+On the one hand, web servers must be able to absorb this volume of
+traffic in order to allow non-scraping users to keep accessing the services
+under acceptable conditions. Sometimes the traffic is so high that human users
+cannot access a web resource quickly (or at all). In more extreme cases, the
+web servers crash outright, and frequent restarts are required. During this BoF,
+participants were invited to complete an online survey to share more details.
+Among the 15 survey participants, all reported facing this traffic. For 33\% of
+them, services are frequently taken down; for 60\%, this happens occasionally.
+One participant also reported that the processing of bots' large-scale requests
+is degrading database performance, leading to backlogs in data updates. In short,
+both user and maintainer experience are degraded, compromising the high
+availability of our services.
 
-Sometimes authors include formulas on their own lines.  This example uses the \verb"displaymath" environment which does not include an equation number.  To include an equation number, use the \verb"equation" environment.
-\begin{displaymath}
-c = \sqrt{a^2 + b^2} \qquad \textrm{Pythagorean Theorem}
-\end{displaymath}
+On the other hand, as highlighted by ESAC, access logs have become increasingly
+difficult to use. The scraping activity is now so prevalent that it is very
+difficult to distinguish from human activity. Usage statistics are, however,
+essential for service providers for three reasons: (1)~protection (to trace and
+ban suspect activity), (2)~improvement (to enhance the efficiency of web servers
+and services), (3)~decision-making (to produce activity reports for management
+or policy decisions).
 
-\section{Lists}
-\label{ex_lists}
-There are a lot of ways to make lists including itemized lists with bullets, for which you use  (\verb"\begin{itemize}"), numbered lists (\verb"\begin{enumerate}"), and description lists (\verb"\begin{description}").  This is an example of an itemized list.
+\section{Solutions}
 
-\subsection{Itemized Lists}
-Here is an itemized list:
+No silver bullet has yet been found. This BoF, however, provided a valuable
+opportunity to share experiences and identify practical solutions. The following
+practices emerged from the online survey and the discussions:
+
 \begin{itemize}
-\item Item 1
-\item Item 2
+    \item \textbf{Adapt the web server configuration (41\%)} like the number of
+          workers and threads, the timeouts, request limits per IP, well-known
+          clouds' IP ranges banning, etc. Finding a satisfactory configuration
+          takes time, and constant monitoring may occasionally lead to further
+          tuning. In all cases, the total volume of incoming requests remains
+          the same; the server will simply be able to sustain a higher load for
+          a longer period before saturation.
+    \item \textbf{Authentication (30\%)}. To access protected resources, any
+          user would need an account with a login, a password and optionally
+          a two-factor authentication mechanism. However, all bots will
+          then try to authenticate, either by brute force or, for the most
+          sophisticated ones, by creating an account and using it. Besides, the
+          authentication layer will become a bottleneck, as it becomes the
+          single point of entry for all website resources. This layer will
+          need to be secure and robust (e.g. with multiple synchronised
+          instances).
+    \item \textbf{Cloudflare (7\%)} is the best-known WAF and has proven to be
+          an efficient proxy. A notable feature is its traffic-analysis
+          capability. However, it is a paid external dependency that plays a
+          critical role in the health of our infrastructures. 
+    \item \textbf{Other solutions (4\%)} such as alternative WAFs (e.g. Anubis
+          proxy), traditional IP banning (e.g. fail2ban), etc. Some methods are
+          sufficient for moderate traffic levels. Others are less effective
+          against modern scraping techniques. Bots use many IP addresses with
+          no reputation, rendering IP banning and rate limiting ineffective.
+          Moreover, scrapers are now more sophisticated (especially when
+          AI-enhanced), making behaviour identification and CAPTCHA unreliable.
 \end{itemize}
 
+Apart from individual solutions or combinations of them, a significant
+restructuring of the infrastructure may also help service access for a
+privileged set of users. As reported in \citet{P503_adassxxxvi}, VizieR plans to
+duplicate the frontend layer. One will be dedicated to a limited set of users
+(identified by IP address, authentication credentials, etc.) while the other
+will be for anonymous human users and all bots.
 
-\section{Table}
-Here is an example table that has three colums with various justification and row spacing.
+Finally, to improve the quality of usage logs, a first approach is to filter the
+raw access logs coming directly from the web servers. For instance, ESAC has
+decided to filter out some IP addresses known as belonging to well-known cloud
+providers, anonymous FTP requests and IPs coming from some countries. Such
+filters can be adapted at any time in response to the evolution of both
+scientific and scraping communities. While not ideal, this enables more
+realistic statistics.
 
-\begin{table}[!ht]
-\caption{Tables in \LaTeXe}
-\smallskip
-\begin{center}
-{\small
-\begin{tabular}{llc}  % l = left, c = centered
-\tableline
-\noalign{\smallskip}
-First Column & Second Column & Third Column:\\
-\noalign{\smallskip}
-\tableline
-\noalign{\smallskip}
-First Row, First Column & First Row, Second Column & First Row, Third Column \\
-Second Row, First Column & Second Row, Second Column & Second Row, Third Column \\
-Third Row, First Column & Third Row, Second Column & Third Row, Third Column \\
-\noalign{\smallskip}
-\tableline % Sometimes you just need a line between table rows
-\noalign{\smallskip}
-Fourth Row, First Column & ~ & Fourth Row, Third Column \\ % Sometimes you have empty cells
-\noalign{\smallskip} % Sometimes you just need space between table rows
-Fifth Row First Column & Fifth Row, Second Column & Fifth Row, Third Column\\ % No \\ if the last row
-\noalign{\smallskip}
-\tableline\
-\end{tabular}
-}
-\end{center}
-\end{table}
-\noindent These tables can get a little messy, but this format is the most common.
+In summary, while no single solution is sufficient, a layered combination of
+technical measures and policy updates can keep our services available and
+reliable. Some participants also discussed the possibility of organising a
+short follow-up session at least once a year, during ADASS or the IVOA meeting,
+to share progress made by each institution.
 
-\section{Images}
-For some figures, see Figures \ref{ex_fig1}- \ref{ex_fig3}.
-
-These figures have been converted to the `png' image format.  Notice
-that the references to the figures do not need to include the file
-extension and that the pdfLaTeX compiler recognizes the non-`eps'
-image files.
-
- 
-\articlefigure[width=0.65\textwidth]{example.jpg}{ex_fig1}{Welcome to 1365.  Size adjusted to be a little smaller than full.}
-% It is possible to reduce the size of a figure among other changes (see the instructions).  Here is an example:
-% \articlefigure[width=.5\textwidth]{example_image}{ex_fig1_reduced}{Welcome to 1953 a little smaller.}
-
-\articlefiguretwo{example}{example}{ex_fig2}{Now there are two of them.  \emph{Left:} An image from long ago.  \emph{Right:} The same exact thing.}
-% There is a figure command allowing for three figures:
-% \articlefigurethree{example.eps}{example.eps}{example.eps}{ex_fig1_triple}{Now there are three of them.}
-
-\articlefigurefour{example}{example}{example}{example}{ex_fig3}{Now four of them?}
-
-\clearpage % To force this stuff to happen by this point in the text, otherwise these will probably end up after the references.
-
-There are also the landscape versions \verb"\articlelandscapefigure" and \\
-\verb"\articlelandscapefiguretwo" which are further described in the instructions.
-
-\section{References}
-References must be provided in BibTeX format, in a .bib file, and should usually be referenced using \verb"\citet" or \verb"\citep". The file example.bib supplied with this template is taken from an ADASS 2015 paper, and includes references to previous ADASS proceedings 
-\citep[such as][]{1999ASPC..172..487P} and to papers in what was then the current 2015 proceedings (e.g.\ \citet{O11-4_adassxxv}). Note that the `TBD' entries that appear for papers in the current proceedings will be dealt with by the ADASS editors when the final volume is produced. The example .bib file has a large number of references unused by this template file; such unused references have been left in as an example, but should be removed before a paper is submitted.
-
-\section{Conference Photographs}
-
-At the end of this template you may find a commented line with the bookpartphoto where the editors could decided to add a conference photo,
-might there be enough room at the end of your paper. Leave this comment in, do not supply your own photos in this paper but contact the editors
-if you have some interesting shots.
-
-\acknowledgements The ASP would like to thank the dedicated researchers who are publishing with the ASP.  It will make things a lot easier if you keep this text on the same line as the \verb"\acknowledgements" command. Place it just before the bibliography. It's optional of course.
-
+\acknowledgements The ASP would like to thank the dedicated researchers who are publishing with the ASP.
 
 \bibliography{B101}  % For BibTex
 
