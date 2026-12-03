@@ -54,7 +54,7 @@ The Compton Spectrometer and Imager (COSI) is a NASA Small Explorer mission desi
 \section{Introduction}
 
 The Compton Spectrometer and Imager (COSI) is a wide-field gamma-ray telescope designed to observe the 0.2--5 MeV sky
-\citep{Tomsick2023}. We use simulated data from the COSI Germanium Compton Telescope (GCT) to study its background. 
+\citep{Tomsick2024}. We use simulated data from the COSI Germanium Compton Telescope (GCT) to study its background. 
 Our goal is to predict the background light curve using supervised machine learning. We use spacecraft pointing and orbital information as inputs and simulated background counts as training targets. We compare Poisson regression and Gaussian Mixture Regression (GMR) to estimate the expected background count rate. These predictions can support future gamma-ray burst (GRB) searches by comparing observed counts with the expected background. We evaluate the models for one HEALPix sky direction as a first step
 toward blind GRB searches.
 
@@ -82,7 +82,7 @@ Here, $\mathcal{N}$ is a multivariate Gaussian density, $k$ indexes the componen
 We evaluate both models on the random 30\% evaluation set described in Section~2, containing 1,800,308 one-second bins. Poisson regression gives a mean Poisson deviance of 1.0550, a bias of $-4.9\times10^{-4}$ counts\,s$^{-1}$, and a Pearson-residual standard deviation of 1.000. GMR gives 1.0553, $-0.0534$ counts\,s$^{-1}$, and 0.994, respectively (Table~1). We select Poisson regression as the reference model because it directly models photon counts and has a lower absolute bias. Figure~1 shows a representative background light curve from reserved orbits 699--700. SAA intervals divide the light curve into three valid segments. The upper panel shows the illustrative time-dependent $3\sigma$ threshold, $\lambda_t+3\sqrt{\lambda_t}$, computed for each 1-s bin.
 
 
-\articlefigure[width=0.81\textwidth]{P210_f1.png}{fig:calib}{Background prediction for held-out orbits 699--700. Upper panel: observed 1-s counts (gray), 60-s moving average (blue), Poisson prediction (red), and illustrative $3\sigma$ anomaly threshold (green dashed), $\lambda_t+3\sqrt{\lambda_t}$, computed per 1-s bin. Gray bands mark SAA intervals. Lower panel: Pearson residuals and their 60-s moving average.}
+\articlefigure[width=0.9\textwidth]{P210_f1.png}{fig:calib}{Background prediction for held-out orbits 699--700. Upper panel: observed 1-s counts (gray), 60-s moving average (blue), Poisson prediction (red), and illustrative $3\sigma$ anomaly threshold (green dashed), $\lambda_t+3\sqrt{\lambda_t}$, computed per 1-s bin. Gray bands mark SAA intervals. Lower panel: Pearson residuals and their 60-s moving average.}
 
 
 
@@ -106,8 +106,12 @@ GMR & 1,800,308 & $-0.0534$ & 1.0553 & 0.994 \\
 On the random 30\% evaluation set, Poisson regression achieves a mean Poisson deviance of 1.0550, a bias of $-4.9\times10^{-4}$ counts\,s$^{-1}$, and a Pearson-residual standard deviation of 1.000. GMR gives a deviance of 1.0553, a bias of $-0.0534$ counts\,s$^{-1}$, and a residual standard deviation of 0.994. Both models show comparable predictive performance, with Pearson-residual standard deviations close to one at 1 s.  We select Poisson regression as the reference model because it directly models photon counts and has a lower absolute bias. Although GMR offers a more flexible probabilistic representation, it shows no clear improvement in the reported metrics. These results support the use of a regression model for predicting the simulated background from spacecraft pointing and orbital information. This study is limited to one HEALPix direction and background-only simulations. The random evaluation split does not establish generalization to independent observing periods, and GRB detection has not yet been tested. Future work will add simulated GRB counts to background light curves and test transient detection by comparing observed counts with model predictions. We will then extend the analysis to other sky directions within the COSI field of view.
 
 
+
+
 \acknowledgments
-COSI is a NASA Small Explorer mission supported under NASA contract 80GSFC21C0059. This work is partially supported by the Italian Space Agency under contract ASI/INAF No.~2024-11-HH.0.
+The Compton Spectrometer and Imager is a NASA Explorer project led by the University of California, Berkeley with funding from NASA under contract 80GSFC21C0059. This work is partially supported by the Italian Space Agency under contract ASI/INAF No.~2024-11-HH.0.
+
+
 
 \bibliography{P210}
 
