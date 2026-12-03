@@ -58,28 +58,24 @@ Wolfgang Kausch,$^5$ Jessica Pilling,$^5$ Patrick Aschenbrenner,$^5$ and Thomas 
 %\aindex{Marquart,~T.}
 
 \begin{abstract}
-    In 2023, ESO approved the use of Python in instrument software packages, enabling developers to work
-    at a higher level of abstraction than is possible with legacy C code. This can substantially
-    improve code reuse and allow greater modularity through declarative and object-oriented programming.
+    In 2023, ESO approved the use of Python in instrument software packages,
+    enabling developers to work at a higher level of abstraction than legacy C code allows.
+    This can substantially improve code reuse and allow greater modularity
+    through declarative and object-oriented programming.
 
-    Object-oriented design offers several notable advantages for pipeline development.
-    Data items, their relationships and processing steps can be declared, reused, and extended with minimal effort.
-    Human-readable descriptions of data items and algorithms remain closely integrated with the code,
-    reducing the need to maintain separate documentation. Through use of introspection, automated
-    testing for compliance with the specification can also be integrated into the development process,
-    helping prevent inconsistencies. Most importantly, this approach enables us to decouple the
-    general principles of data-reduction pipelines from the scientific objectives of individual instruments.
-    Pipeline developers can therefore focus on instrument-specific requirements without the
-    necessity to pay attention to the complexities of managing the data flow.
+    This approach enables us to decouple the generic mechanisms
+    of data reduction pipelines from the scientific objectives of individual instruments.
+    Data items, their relationships and processing steps can be easily defined, reused and extended.
+    Human-readable descriptions remain closely integrated with the code,
+    reducing the need to maintain separate documentation. Through the use of introspection, automated
+    testing for compliance with the specification is integrated into the development process.
 
-    We present a generic Python framework for building data-processing pipelines,
-    developed collaboratively by A* software group at the University of Vienna and
-    Academia Sinica Institute of Astronomy and Astrophysics in Taipei, Taiwan.
+    We present Pypsmith, a Python framework for building data reduction pipelines.
     The framework is fully compatible with the existing ESO software stack
-    (EDPS, pyesorex) while keeping dependencies to minimum in order to allow independent use.
-    At the same time, it is already being employed to implement the data-reduction pipeline for METIS,
-    one of the first-generation instruments of the Extremely Large Telescope, potentially paving the way for
-    broader adoption across future instruments.
+    (EDPS, PyEsoRex) while keeping dependencies to a minimum.
+    Pypsmith is already used to implement the data reduction pipeline for METIS,
+    one of the first-generation instruments of the Extremely Large Telescope,
+    potentially paving the way for broader adoption across future instruments.
 \end{abstract}
 
 % Subject index entries, one per line; uncommented by the editors.
@@ -96,27 +92,26 @@ Wolfgang Kausch,$^5$ Jessica Pilling,$^5$ Patrick Aschenbrenner,$^5$ and Thomas 
 \section{Python and the ESO software stack}
     ESO pipelines have traditionally been written in C on top of the Common Pipeline Library
     (CPL) and the High-level Data Reduction Library (HDRL), and executed by EsoRex
-    or ESO Data Processing System \citep[EDPS;][]{freudling2024}.
-    Since 2023, Python is an officially supported alternative.
+    or the ESO Data Processing System \citep[EDPS;][]{freudling2024}.
+    Since 2023, Python has been an officially supported alternative.
     New pipelines can be built on the Python bindings, PyCPL and PyHDRL \citep{deshpande2024, horton2024},
-    and run under PyEsoRex \citep{pyesorex}. For the pipeline author, this is an opportunity to work at a considerably
+    and run under PyEsoRex \citep{pyesorex}. For a pipeline author, this is an opportunity to work at a considerably
     higher level of abstraction and to eliminate most of the boilerplate that dominates a typical C recipe.
 
     METIS \citep{brandl2021} is among the first instruments to take advantage of this.
     Instead of delivering a standalone pipeline in Python, our team decided to abstract away all the reusable
     components (data flow, I/O, base classes for recipes and data items),
-    and only then implement the METIS pipeline as a module on top of those.
-    A simple interface for adding more instruments is preserved.
+    and only then implement the METIS pipeline as a module on top of them.
 
     The result is a framework named \emph{Pypsmith}.\footnote{\url{https://github.com/AstarVienna/METIS_Pipeline}}
-    It stays fully compatible with the ESO ecosystem: the built pipelines run under EDPS and PyEsoRex
+    It stays fully compatible with the ESO ecosystem: the pipelines built with it run under EDPS and PyEsoRex
     without any adaptation on the ESO side, and PyCPL and PyHDRL functions are used wherever they
     provide the required functionality.
 
     Python is a good fit wherever flexibility, conciseness and deeper abstraction outweigh its
     lower raw performance. Managing the data flow, dealing with I/O and processing metadata all
     benefit greatly, while intensive computations are offloaded. Algorithms can be integrated
-    at whichever level suits them: pure Python for prototyping algorithms,
+    at whichever level suits them: pure Python for prototyping,
     NumPy where detector data vectorise naturally (typically 10--100 times faster than pure Python),
     PyCPL and PyHDRL wherever the functionality exists, and finally C
     where NumPy is still too slow or where existing C code can be reused.
@@ -135,32 +130,31 @@ Wolfgang Kausch,$^5$ Jessica Pilling,$^5$ Patrick Aschenbrenner,$^5$ and Thomas 
     \begin{description}
         \item[Use the abstractions.]
             A naive line-by-line rewrite of C code into Python does more harm than good.
-            Actually using the abstractions provided by an object-oriented language save a lot of effort.
+            Using the abstractions provided by an object-oriented language saves a lot of effort.
         \item[Keep the cognitive load low.]
-            A recipe author need not care about the data flow and everything should be provided to them.
+            A recipe author need not care about the data flow.
             Defining the inputs, the outputs and the transformation between them is sufficient.
-            All pixel manipulation happens within a single method.
         \item[Declarations first.]
             All objects and their relationships are defined beforehand and
             can be inspected without loading any data.
-            A missing part aborts the recipe early and with a detailed error message.
-        \item[Boilerplate is written and tested only once.]
-            Registration, parameter handling, header propagation,
-            error handling and cleanup are done by the engine, never by the recipe.
+            A missing part aborts the recipe early.
+        \item[Boilerplate is written only once.]
+            Registration, parameter hand\-ling, header propagation,
+            error handling and cleanup are done by the engine, not by the recipe.
             A typical 800-line C recipe shrinks to about 60 lines of Python.
         \item[Variants by subclassing or parameters.]
-            Recipes with similar functionality should share one
-            definition and one base test suite as long as practical.
-            Real differences are handled by targeted overrides or parameters.
+            Recipes with similar functionality share one
+            definition and one base test suite wherever practical.
+            Differences are handled by targeted overrides or parameters.
     \end{description}
 
 \section{Declare, extend, parameterise}
     Many recipes and data items differ only in a small set of parameters, such as the spectral
     band, the detector or the target. Parameterisable parts are either specialised explicitly at
-    definition time with mixins if possible, or determined from the supplied data at run time.
+    definition time with mixins, or determined from the supplied data at run time.
     Every data item has a mandatory schema and is validated against it at creation time.
 
-    Figure~\ref{fig:recipe} shows a complete, if minimal, recipe. Inputs, products and quality
+    Figure~\ref{fig:recipe} shows a complete minimal recipe. Inputs, products and quality
     control parameters are declared as nested classes. The engine builds the input set from the
     frames it is given, validates it and promotes the products to the correct specialisations.
 
@@ -171,66 +165,63 @@ Wolfgang Kausch,$^5$ Jessica Pilling,$^5$ Patrick Aschenbrenner,$^5$ and Thomas 
 \begin{figure}[!ht]{
     \footnotesize
     \begin{verbatim}
-    class MetisLmImgBasicReduceImpl(BandLmMixin, Detector2rgMixin,
-                                    DarkImageProcessor, MetisRecipeImpl):
-        class InputSet(DarkImageProcessor.InputSet):   # adds a master dark
-            class RawInput(RawInput):
-                Item = ImageRaw                        # LM_IMAGE_{target}_RAW
-            class MasterFlatInput(MasterFlatInput):
-                Item = MasterImgFlat                   # MASTER_IMG_FLAT_{source}_LM
-            raw: RawInput
-            master_flat: MasterFlatInput
+class MetisLmImgBasicReduceImpl(BandLmMixin, Detector2rgMixin,
+                                DarkImageProcessor, MetisRecipeImpl):
+    class InputSet(DarkImageProcessor.InputSet):   # adds a master dark
+        class RawInput(RawInput):
+            Item = ImageRaw                        # LM_IMAGE_{target}_RAW
+        class MasterFlatInput(MasterFlatInput):
+            Item = MasterImgFlat                   # MASTER_IMG_FLAT_{source}_LM
+        raw: RawInput
+        master_flat: MasterFlatInput
 
-        class ProductSet(PipelineProductSet):
-            BasicReduced = BasicReduced                # LM_{target}_BASIC_REDUCED
+    class ProductSet(PipelineProductSet):
+        BasicReduced = BasicReduced                # LM_{target}_BASIC_REDUCED
 
-        class Qc(QcParameterSet):
-            class Median(QcParameter):
-                _name_template = "QC LM IMG MEDIAN"
-                _type, _unit = float, "counts"
+    class Qc(QcParameterSet):
+        class Median(QcParameter):
+            _name_template = "QC LM IMG MEDIAN"
+            _type, _unit = float, "counts"
 
-        def process(self) -> set[DataItem]:
-            images = self.inputset.raw.load_data('DET1.DATA')
-            images.subtract_image(self.inputset.master_dark.load_data('DET1.SCI'))
-            images.divide_image(self.inputset.master_flat.load_data('DET1.SCI'))
-            return {self.ProductSet.BasicReduced(header, Hdu(qc, image))
-                    for image in images}
-    \end{verbatim}
+    def process(self) -> set[DataItem]:
+        images = self.inputset.raw.load_data('DET1.DATA')
+        images.subtract_image(self.inputset.master_dark.load_data('DET1.SCI'))
+        images.divide_image(self.inputset.master_flat.load_data('DET1.SCI'))
+        return {self.ProductSet.BasicReduced(header, Hdu(qc, image))
+                for image in images}
+\end{verbatim}
     }
     \caption{
         A minimal recipe implementation. The mixins fix the band and the detector, the prefab
         parent class contributes the master dark, and the entire imperative part is the
-        \texttt{process} method. A thin \texttt{Recipe} subclass (not shown) adds the name, synopsis,
-        and metadata required by PyEsoRex.
+        \texttt{process} method. A thin wrapper (not shown) adds the name, synopsis
+        and other metadata required by PyEsoRex.
     }
     \label{fig:recipe}
 \end{figure}
 
 \section{Introspection}
-    Another advantage is the ability to generate documentation directly from the pipeline.
-    This way it cannot drift from the code and inconsistencies are much easier to spot.
+    Another advantage of the declarative approach is the ability to generate documentation directly from code.
+    This way, it cannot drift from the code and inconsistencies are easier to spot.
     The metadata of recipes and data items are rendered with Jinja2 templates and TikZ into recipe cards,
     flowcharts (Figure~\ref{fig:flowchart}) and association maps.
-    Longer prose, such as algorithm descriptions, is kept externally and merged
-    in, and the whole is composed into a \LaTeX{} or Typst document.
-
-    The association map of a single observing mode alone replaced 440 lines
-    of hand-written LaTeX, and 19 such figures are generated the same way.
+    Longer prose, such as algorithm descriptions, is kept externally,
+    and the whole is composed into a \LaTeX{} or Typst document.
     The same structured data feed an audit script that compares the pipeline with its specification,
     and are used to build the PyEsoRex manual pages.
-    Generating the EDPS workflows from the recipes is planned as well but not implemented yet.
+    Generating the EDPS workflows from the recipes is planned as well.
 
-\articlefigure[width=\textwidth]{P605_f1.png}{fig:flowchart}{
-    The processing flow of the recipe in Figure~\ref{fig:recipe}, drawn from the code.
-}
+    \articlefigure[width=\textwidth]{P605_f1.eps}{fig:flowchart}{
+        The processing flow of the recipe in Figure~\ref{fig:recipe}, drawn from the code.
+    }
 
 \section{Testing and status}
     The class hierarchy makes it straightforward to parameterise tests over recipes and data
-    items, for every specialisation. For METIS, full simulated data are provided by ScopeSim
-    \citep{leschinski2020}. The tests range from static assertions, e.g.\ that recipe metadata are
-    set, and simple dynamic ones, e.g.\ that each declared QC parameter is actually written,
-    through EDPS classification on mocked FITS headers without pixel data, to end-to-end runs on
-    simulated data through EDPS.
+    items, for every specialisation. For METIS, full simulated data are provided by ScopeSim \citep{leschinski2020}.
+    The tests cover static assertions, e.g.\ that recipe metadata are set;
+    simple dynamic ones, e.g.\ that each declared QC parameter is actually written;
+    EDPS classification on mocked FITS headers without pixel data;
+    and finally end-to-end runs on simulated data through EDPS.
 
     The METIS pipeline is well past the skeleton stage and currently defines 45 recipes in
     10 EDPS workflows. Adding further instruments is very welcome and would help
