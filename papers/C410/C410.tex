@@ -66,6 +66,10 @@
 % \paperauthor{Sample~Author1}{Author1Email@email.edu}{ORCID_Or_Blank}{Author1 Institution}{Author1 Department}{City}{State/Province}{Postal Code}{Country}
 % \paperauthor{Sample~Author2}{Author2Email@email.edu}{ORCID_Or_Blank}{Author2 Institution}{Author2 Department}{City}{State/Province}{Postal Code}{Country}
 % \paperauthor{Sample~Author3}{Author3Email@email.edu}{ORCID_Or_Blank}{Author3 Institution}{Author3 Department}{City}{State/Province}{Postal Code}{Country}
+\paperauthor{Marcin~Sokolowski}{marcin.sokolowski@uwa.edu.au}{0000-0001-5772-338X}{Australian SKA Regional Centre}{Curtin University}{Perth}{WA}{}{Australia}
+\paperauthor{Jordan~Collier}{}{}{Australian SKA Regional Centre}{Curtin University}{Perth}{WA}{}{Australia}
+\paperauthor{Adrianna~Pi\'nska}{}{}{The Inter-University Institute for Data Intensive Astronomy}{University of Cape Town}{Cape Town}{Rondebosch}{}{South Africa}
+\paperauthor{Angus~Comrie}{}{}{The Inter-University Institute for Data Intensive Astronomy}{University of Cape Town}{Cape Town}{Rondebosch}{}{South Africa}
 
 % There should be one \aindex line (commented out) for each author. These are used to
 % build up the author index for the Proceedings. The surname must come first, followed by
@@ -111,15 +115,15 @@ The software automatically selects the optimal conversion algorithm and its para
 % TODO: example FITS viewers
 Advances in technology enable the development of new astronomical facilities, which produce ever-increasing data volumes.
 The images are typically stored as multi-dimensional cubes in FITS format \citep{Wells1981}. Visual inspection of such large images becomes increasingly challenging
-as they can reach TB scales and are expected to reach even hundred TBs as the new generation of astronomical telescopes comes online. 
+as they can reach TB scales and are expected to reach even hundreds of TBs as the new generation of astronomical telescopes comes online. 
 Traditionally, astronomers would copy final images to their local computers, and inspect data in locally executed FITS viewers. 
 However, this approach is no longer applicable to TB-scale images, and instead of ``bringing the data to the users'', a new paradigm of ``bringing the users to the data'' is being widely adopted.
 Additionally, visualisation of such large image cubes with older-generation FITS viewers typically requires much more memory than available on desktop or laptop computers.
 
 The Cube Analysis and Rendering Tool for Astronomy \citep[CARTA;][]{2026PASP..138b4506W} was developed to overcome these limitations, and enable remote visualisation of arbitrarily large image cubes without copying them to local storage.
-CARTA's client/server architecture enables scientists to remotely inspect massive datasets in situ, with a memory footprint far smaller the image size.
+CARTA's client/server architecture enables scientists to remotely inspect massive datasets in situ, with a memory footprint far smaller than the image size.
 The CARTA server (backend) reads small portions of data (``tiles'') requested by the CARTA client (frontend) based on what is being inspected. These tiles are compressed and sent to the CARTA frontend running in a web browser.
-This solves two main problems with visualisation of TB-scale images: (i) the data can be visualised in situ without transfering them anywhere, (ii) the required memory required is significantly smaller than the image cube sizes.
+This solves two main problems with visualisation of TB-scale images: (i) the data can be visualised in situ without transferring them anywhere, and (ii) the required memory is significantly smaller than the cube sizes.
 
 % [!t] = top of a page only; the "!" lets a large figure ignore LaTeX's top-fraction limit.
 \begin{figure}[!t]
@@ -133,7 +137,7 @@ This solves two main problems with visualisation of TB-scale images: (i) the dat
 
 Nevertheless, certain science-case-specific visualisations of large image cubes stored in FITS format may still be challenging. 
 The physical size of data saved in FITS format as 32-bit floats is $P \times F \times Y \times X \times 4$ bytes, where $P$ is the number of polarisations (1 if absent), $F$ the number of frequency channels and $(X,Y)$ are the spatial dimensions of the image.
-Data are stored contiguously along the spatial dimension $X$, while polarisation (P) is grouped at the highest level.
+Data are stored contiguously along the spatial dimension $X$, while polarisation ($P$) is grouped at the highest level.
 Channel images are stored as subsequent blocks of $N_{\rm chimg} = Y \times X \times 4$ bytes.
 Therefore, visualisation of the spectral profile of a single pixel requires reading of $F$ values per pixel, which is $F$ seek and $F$ read operations.
 This is further multiplied by the number of pixels in a region if a spectral profile averaged over multiple pixels is requested.
@@ -143,24 +147,24 @@ For instance, for the $3842 \times 8847 \times 10371$ image cube of $\sim$1.4\,T
 
 Our solution to this is to save the data in a different layout, with the fastest-changing index along the frequency axis, followed by spatial dimensions and polarisation.
 Such a layout enables reading of the entire spectrum in a single seek/read transaction, as the values for all frequency channels form a single block of $F \times 4$ bytes.
-This motivated development of IDIA\footnote{The Inter-University Institute for Data Intensive Astronomy (\url{https://www.idia.ac.za/}).} HDF5 schema, accompanied by the \textsc{fits2idia} C++ converter software \citep{2020A&C....3200389C}, which calculates several precomputed datasets and saves then to an HDF5 file to improve the user experience.
+This motivated the development of the IDIA\footnote{The Inter-University Institute for Data Intensive Astronomy (\url{https://www.idia.ac.za/}).} HDF5 schema, accompanied by the \textsc{fits2idia} C++ converter software \citep{2020A&C....3200389C}, which calculates several precomputed datasets and saves them to an HDF5 file to improve the user experience.
 Besides the dataset in the original orientation, there is also a so-called ``rotated dataset'' with the fastest-changing index along the frequency axis.
 Additionally, the HDF5 file stores down-sampled maps (mipmaps), histograms of individual channels and the entire image cube along with other pre-computed statistics for efficient image loading.
-The CARTA backend reads such an HDF5 file and uses the pre-computed datasets, which significantly improves certain aspects of visualisation (e.g. spectral profiles, adjusting color scale etc.) in comparison to using the original FITS files.
+The CARTA backend reads such an HDF5 file and uses the pre-computed datasets, which significantly improves certain aspects of visualisation (e.g. spectral profiles, adjusting colour scale etc.) in comparison to using the original FITS files.
 
 This, however, comes at the cost of an HDF5 file $\sim$2.5 times larger than the input and processing time of the conversion. 
-The initially developed converter program \textsc{fits2idia} turned out to be relatively slow. Especially when applied to TB-scale files, which do not fit into memory and have to be processed one channel image at a time.
+The initially developed converter program \textsc{fits2idia} turned out to be relatively slow, especially when applied to TB-scale files, which do not fit into memory and have to be processed one channel image at a time.
 Therefore, it was recently re-designed to enable fast conversion of large FITS files of various dimensions, optimised according to the available resources (memory etc.).
 
 \section{Upgraded \textsc{fits2idia} converter}
 
-The review and testing of the originally developed converter revealed that a single conversion algorithm cannot be optimal for wide range of data sizes, dimensions and available resources. 
+The review and testing of the originally developed converter revealed that a single conversion algorithm cannot be optimal for a wide range of data sizes, dimensions and available resources. 
 Therefore, the converter was re-designed and currently implements four different conversion algorithms as different C++ classes:
 
 \begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
-\item \textbf{SmartFastTwoPass}: optimised for cubes with large number of channels, performs two passes over data and parallelises over channels.
-\item \textbf{MicroMemory}: for systems with very small amount of memory (insufficient to read a single channel image). It reads small portions of data at a time ($\ge$1 image rows), and parallelises over groups of image columns.
-\item \textbf{FastMemoryLimited}: for systems with very large amount of memory or small image cubes (i.e. the entire cube fits into memory). It parallelises over channels.
+\item \textbf{SmartFastTwoPass}: optimised for cubes with a large number of channels, performs two passes over data and parallelises over channels.
+\item \textbf{MicroMemory}: for systems with a very small amount of memory (insufficient to read a single channel image). It reads small portions of data at a time ($\ge$1 image row), and parallelises over groups of image columns.
+\item \textbf{FastMemoryLimited}: for systems with a very large amount of memory or small image cubes (i.e. the entire cube fits into memory). It parallelises over channels.
 \item \textbf{SmartConverter}: designed for spatially large images with few channels and parallelised over spatial regions. Because testing has shown no convincing benefits, it is being considered for removal.
 \end{itemize}
 
@@ -179,8 +183,8 @@ The conversion process is I/O bound. Hence, the execution time can be estimated 
 Also, the main principle of the new implementation was to limit the number of I/O operations.
 In particular, the original converter algorithm performed three passes over the input FITS file resulting in reading the entire file three times for calculation/saving of the original dataset, rotated dataset and 3D histogram. 
 In the new version of the converter, the number of passes has been limited to two in SmartConverter, SmartFastTwoPass, and MicroMemory converters.
-Typically, in the first pass per-channel statistics and mipmaps are calculated and saved to the HDF5 file along with the orignal dataset, while the second pass calculates and saves the rotated dataset and the histogram of the entire cube.
-Example benchmarks of the algorithms are summarised in Tables~\ref{tab_exec_times} and ~\ref{tab_io_times}.
+Typically, in the first pass per-channel statistics and mipmaps are calculated and saved to the HDF5 file along with the original dataset, while the second pass calculates and saves the rotated dataset and the histogram of the entire cube.
+Example benchmarks of the algorithms are summarised in Tables~\ref{tab_exec_times} and~\ref{tab_io_times}.
 
 % Although it is possible to limit the process to a single pass, it requires calculation of an approximate 3D cube histogram from the channel histograms, and this possibilty has been delegated to the future versions of the backend.
 % Furthermore, saving the rotated dataset is much slower in a single-pass version of the algorithm.
@@ -249,7 +253,8 @@ It automatically selects the optimal conversion algorithm and its parameters bas
 memory), and can be executed even on computers with very small amounts of memory ($\sim$few GB). Once the ongoing refactoring, extensive testing, and benchmarking are complete, the new version will be released as the recommended final step in workflows producing large FITS files for visualisation.
 
 \acknowledgements
-{\small This work was supported by the Australian SKA Regional Centre (AusSRC), Australia’s portion of the international SKA Regional Centre Network (SRCNet), funded by the Australian Government through the Department of Industry, Science, and Resources (DISR; grant SKARC000001). AusSRC is an equal collaboration between CSIRO – Australia’s national science agency, Curtin University, the Pawsey Supercomputing Research Centre, and the University of Western Australia. \par}
+{\small This work was supported by the Australian SKA Regional Centre (AusSRC), Australia's portion of the international SKA Regional Centre Network (SRCNet), funded by the Australian Government through the Department of Industry, Science, and Resources (DISR; grant SKARC000001). AusSRC is an equal collaboration between CSIRO -- Australia's national science agency, Curtin University, the Pawsey Supercomputing Research Centre, and the University of Western Australia. This work was further supported by resources provided by the Pawsey Supercomputing Research Centre with funding from the Australian Government and the Government of Western Australia.\par}
+% This work was further supported by resources provided by the Pawsey Supercomputing Research Centre with funding from the Australian Government and the Government of Western Australia
 
 \bibliography{C410}  % For BibTex
 
