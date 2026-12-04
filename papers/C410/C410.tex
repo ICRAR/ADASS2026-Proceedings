@@ -55,9 +55,12 @@
 % authors share an affiliation this should be in a single \affil which can then
 % be referenced for several author names. If only one affiliation, no footnotes are needed.
 % See ManuscriptInstructions.pdf and ASP's manual2010.pdf 3.1.4 for more details
-\author{Marcin Sokolowski$^1$ and Jordan Collier$^2$} % % Sample~Author3$^4$
-\affil{$^1$Australian SKA Regional Centre (AusSRC), University of Western Australia, Crawley, Western Australia, Australia; \email{marcin.sokolowski@uwa.edu.au}}
-\affil{$^2$Australian SKA Regional Centre (AusSRC), International Centre for Radio Astronomy Research (ICRAR), Bentley, Western Australia, Australia.}
+\author{Marcin Sokolowski$^1$, Jordan Collier$^{2,3,4}$, Adrianna Pi\'nska$^2$ and Angus Comrie$^2$} % % Sample~Author3$^4$
+% \affil{$^1$Australian SKA Regional Centre (AusSRC), University of Western Australia, Crawley, Western Australia, Australia; \email{marcin.sokolowski@uwa.edu.au}}
+\affil{$^1$Australian SKA Regional Centre (AusSRC), University of Western Australia, 35 Stirling Hwy, Crawley, WA 6009, Australia; \email{marcin.sokolowski@uwa.edu.au}}
+\affil{$^2$Australian SKA Regional Centre (AusSRC), Curtin University, Kent Street, Bentley, WA 6102, Australia}
+\affil{$^3$The Inter-University Institute for Data Intensive Astronomy (IDIA), Department of Astronomy, University of Cape Town, Private Bag X3, Rondebosch, 7701, South Africa}
+\affil{$^4$School of Science, Western Sydney University, Locked Bag 1797, Penrith, NSW 2751, Australia}
 
 % This section is for ADS Processing.  There must be one line per author. paperauthor has 9 arguments.
 % \paperauthor{Sample~Author1}{Author1Email@email.edu}{ORCID_Or_Blank}{Author1 Institution}{Author1 Department}{City}{State/Province}{Postal Code}{Country}
@@ -107,10 +110,10 @@ The software automatically selects the optimal conversion algorithm and its para
 
 % TODO: example FITS viewers
 Advances in technology enable the development of new astronomical facilities, which produce ever-increasing data volumes.
-The images, typically stored as multi-dimensional cubes in FITS format \citep{Wells1981}. Visual inspection of such large images becomes increasingly challenging
-as they can reach TB scales and are expected to reach even hundred TBs as the new generation of astronomical telescopes comes online.
-Visual inspection of such large images becomes increasingly challenging. Traditionally, astronomers used to copy final images to their local computers, and inspect data in locally executed FITS viewers. 
-However, this approach is no longer applicable to TB-scale images which often cannot be transferred from their original locations.
+The images are typically stored as multi-dimensional cubes in FITS format \citep{Wells1981}. Visual inspection of such large images becomes increasingly challenging
+as they can reach TB scales and are expected to reach even hundred TBs as the new generation of astronomical telescopes comes online. 
+Traditionally, astronomers would copy final images to their local computers, and inspect data in locally executed FITS viewers. 
+However, this approach is no longer applicable to TB-scale images, and instead of ``bringing the data to the users'', a new paradigm of ``bringing the users to the data'' is being widely adopted.
 Additionally, visualisation of such large image cubes with older-generation FITS viewers typically requires much more memory than available on desktop or laptop computers.
 
 The Cube Analysis and Rendering Tool for Astronomy \citep[CARTA;][]{2026PASP..138b4506W} was developed to overcome these limitations, and enable remote visualisation of arbitrarily large image cubes without copying them to local storage.
@@ -130,22 +133,23 @@ This solves two main problems with visualisation of TB-scale images: (i) the dat
 
 Nevertheless, certain science-case-specific visualisations of large image cubes stored in FITS format may still be challenging. 
 The physical size of data saved in FITS format as 32-bit floats is $P \times F \times Y \times X \times 4$ bytes, where $P$ is the number of polarisations (1 if absent), $F$ the number of frequency channels and $(X,Y)$ are the spatial dimensions of the image.
-The slowest-changing index is polarisation ($P$), while the fastest-changing index is the spatial dimension $X$. Channel images are stored as subsequent blocks of $N_{\rm chimg} = Y \times X \times 4$ bytes.
-Therefore, visualisation of the spectral profile of a single pixel requires reading of $F$ flux densities per pixel, which is $F$ seek and $F$ read operations.
+Data are stored contiguously along the spatial dimension $X$, while polarisation (P) is grouped at the highest level.
+Channel images are stored as subsequent blocks of $N_{\rm chimg} = Y \times X \times 4$ bytes.
+Therefore, visualisation of the spectral profile of a single pixel requires reading of $F$ values per pixel, which is $F$ seek and $F$ read operations.
 This is further multiplied by the number of pixels in a region if a spectral profile averaged over multiple pixels is requested.
-For instance, for the $3842 \times 8847 \times 10371$ image cube of $\approx$1.4\,TB, this leads to very slow rendering of spectral profiles as the CARTA server performs $2 \times 3842$ seek/read operations to assemble the spectrum of a single pixel.
+For instance, for the $3842 \times 8847 \times 10371$ image cube of $\sim$1.4\,TB, this leads to very slow rendering of spectral profiles as the CARTA server performs $2 \times 3842$ seek/read operations to assemble the spectrum of a single pixel.
 
 \subsection{Preparing data for visualisation}
 
-The solution to this is to save the data in a different layout, with the fastest-changing index along the frequency axis, followed by spatial dimensions and polarisation.
+Our solution to this is to save the data in a different layout, with the fastest-changing index along the frequency axis, followed by spatial dimensions and polarisation.
 Such a layout enables reading of the entire spectrum in a single seek/read transaction, as the values for all frequency channels form a single block of $F \times 4$ bytes.
-This motivated development of IDIA HDF5 schema accompanied by the \textsc{fits2idia} C++ converter software \citep{2020A&C....3200389C} which calculates several precomputed datasets and saves to HDF5 file to improve user experience.
+This motivated development of IDIA\footnote{The Inter-University Institute for Data Intensive Astronomy (\url{https://www.idia.ac.za/}).} HDF5 schema, accompanied by the \textsc{fits2idia} C++ converter software \citep{2020A&C....3200389C}, which calculates several precomputed datasets and saves then to an HDF5 file to improve the user experience.
 Besides the dataset in the original orientation, there is also a so-called ``rotated dataset'' with the fastest-changing index along the frequency axis.
-Additionally, the HDF5 file stores lower-resolution maps (mipmaps), histograms of individual channels and the entire image cube along with other statistics.
-The CARTA backend reads such an HDF5 file and uses the precomputed datasets, which significantly improves certain aspects of visualisation (e.g. spectral profiles, adjusting color scale etc.) in comparison to using the original FITS files.
+Additionally, the HDF5 file stores down-sampled maps (mipmaps), histograms of individual channels and the entire image cube along with other pre-computed statistics for efficient image loading.
+The CARTA backend reads such an HDF5 file and uses the pre-computed datasets, which significantly improves certain aspects of visualisation (e.g. spectral profiles, adjusting color scale etc.) in comparison to using the original FITS files.
 
-This, however, comes at the cost of an HDF5 file $\approx$2.5 times larger than the input and processing time of the conversion. 
-The initially developed converter program \textsc{fits2idia} turned out to be relatively slow, especially when applied to TB-scale files. 
+This, however, comes at the cost of an HDF5 file $\sim$2.5 times larger than the input and processing time of the conversion. 
+The initially developed converter program \textsc{fits2idia} turned out to be relatively slow. Especially when applied to TB-scale files, which do not fit into memory and have to be processed one channel image at a time.
 Therefore, it was recently re-designed to enable fast conversion of large FITS files of various dimensions, optimised according to the available resources (memory etc.).
 
 \section{Upgraded \textsc{fits2idia} converter}
@@ -156,46 +160,44 @@ Therefore, the converter was re-designed and currently implements four different
 \begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
 \item \textbf{SmartFastTwoPass}: optimised for cubes with large number of channels, performs two passes over data and parallelises over channels.
 \item \textbf{MicroMemory}: for systems with very small amount of memory (insufficient to read a single channel image). It reads small portions of data at a time ($\ge$1 image rows), and parallelises over groups of image columns.
-\item \textbf{FastMemoryLimited}: for systems with very large amount of memory, which is sufficient to read an entire cube into memory. It parallelises over channels.
-\item \textbf{SmartConverter}: designed for spatially large images with a small number of channels, and parallelised over spatial regions. So far not convicing benefits have been observed in testing, and it is considered for removal.
+\item \textbf{FastMemoryLimited}: for systems with very large amount of memory or small image cubes (i.e. the entire cube fits into memory). It parallelises over channels.
+\item \textbf{SmartConverter}: designed for spatially large images with few channels and parallelised over spatial regions. Because testing has shown no convincing benefits, it is being considered for removal.
 \end{itemize}
 
 The selection of the algorithm can be either manual (via the \texttt{-T} option) or automatic, based on the predicted execution time for different algorithms.
-Each converter algorithm class implements several virtual functions overriding the implementation in the base class, especially:
+Each converter class overrides four key virtual functions from the base class: CalculateMemoryUsage (estimates memory needed), ReduceMemoryUsage (tunes parameters to fit the memory limit), EstimateIO (estimates I/O cost from storage benchmarks), and copyAndCalculate (executes the conversion).
+% Each converter algorithm class implements several virtual functions overriding the implementation in the base class, especially:
+% \begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+% \item \textbf{CalculateMemoryUsage}: estimates the required amount of memory
+% \item \textbf{ReduceMemoryUsage}: finds algorithm parameters to perform the conversion within the specified memory limit
+% \item \textbf{EstimateIO}: estimates I/O cost using I/O benchmarks of the storage system.
+% \item \textbf{copyAndCalculate}: executes the specific algorithm implemented by this class.
+% \end{itemize}
 
-\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
-\item \textbf{CalculateMemoryUsage}: estimates the required amount of memory
-\item \textbf{ReduceMemoryUsage}: finds algorithm parameters to perform the conversion within the specified memory limit
-\item \textbf{EstimateIO}: estimates I/O cost using I/O benchmarks of the storage system.
-\item \textbf{copyAndCalculate}: executes the specific algorithm implemented by this class.
-\end{itemize}
-
-A high-level diagram of the \textsc{fits2idia} converter is shown in Fig.~\ref{fig_converter_high_level}. 
+A high-level diagram of the \textsc{fits2idia} converter\footnote{In the branch \url{github.com/CARTAvis/fits2idia/tree/msok/smartconverter_clean}} is shown in Fig.~\ref{fig_converter_high_level}. 
 The conversion process is I/O bound. Hence, the execution time can be estimated from the number of I/O operations, and used to automatically select the optimal conversion algorithm and its parameters.
 Also, the main principle of the new implementation was to limit the number of I/O operations.
 In particular, the original converter algorithm performed three passes over the input FITS file resulting in reading the entire file three times for calculation/saving of the original dataset, rotated dataset and 3D histogram. 
-In the new version of the converter the number of passes has been limited to two in SmartConverter, SmartFastTwoPass, and MicroMemory converters.
+In the new version of the converter, the number of passes has been limited to two in SmartConverter, SmartFastTwoPass, and MicroMemory converters.
 Typically, in the first pass per-channel statistics and mipmaps are calculated and saved to the HDF5 file along with the orignal dataset, while the second pass calculates and saves the rotated dataset and the histogram of the entire cube.
+Example benchmarks of the algorithms are summarised in Tables~\ref{tab_exec_times} and ~\ref{tab_io_times}.
 
-Although it is possible to limit the process to a single pass, it requires calculation of an approximate 3D cube histogram from the channel histograms, as the global minimum and maximum values are not known until the first pass is completed.
-Given that one of the main principles of the conversion is to avoid any approximations, the use of approximate histogram for purely visualisation purposes is considered for future versions of the CARTA backend. 
-Furthermore, saving the rotated dataset is much slower in a single-pass version of the algorithm, making it a less attractive alternative. 
-In the FastMemoryLimited converter the entire input FITS file is read into memory. Hence, the number of passes over the input data is not as critical as in the other converters.
-However, this algorithm can only be used if the available memory is greater than the size of the input file.
+% Although it is possible to limit the process to a single pass, it requires calculation of an approximate 3D cube histogram from the channel histograms, and this possibilty has been delegated to the future versions of the backend.
+% Furthermore, saving the rotated dataset is much slower in a single-pass version of the algorithm.
 
-\section{Summary}
-% \enlargethispage{2\baselineskip}
-
-The new version of the FITS-to-HDF5 converter enables faster conversion of large FITS image cubes to the IDIA HDF5 schema.
-It automatically selects the optimal conversion algorithm and its parameters based on the dimensions of the input data and available resources (mainly
-memory), and can be executed even on computers with very small amounts of memory ($\sim$few GB). The final refactoring, extensive testing and benchmarking is currently on-going (Tables~\ref{tab_exec_times} and ~\ref{tab_io_times}). 
-Once, completed the new version will be released with and recommended to be used at the end of pipelines producing large FITS files indended for visualisation. Similar solutions are also considered for future extensions of CARTA (e.g. the time axis).
+% Although it is possible to limit the process to a single pass, it requires calculation of an approximate 3D cube histogram from the channel histograms, as the global minimum and maximum values are not known until the first pass is completed.
+% Given that one of the main principles of the conversion is to avoid any approximations, the use of approximate histogram for purely visualisation purposes is considered for future versions of the CARTA backend. 
+% Furthermore, saving the rotated dataset is much slower in a single-pass version of the algorithm, making it a less attractive alternative. 
+% In the FastMemoryLimited converter the entire input FITS file is read into memory. Hence, the number of passes over the input data is not as critical as in the other converters.
+% However, this algorithm can only be used if the available memory is greater than the size of the input file.
 
 % Both tables in one float: saves the float spacing between them.
 \begin{table}[!ht]
 \centering
-\caption{Execution times for different conversion algorithms for the $3842 \times 8847 \times 10371$ ($\approx$1.4\,TB) image cube on the SSD partition of the Setonix supercomputer at the Pawsey Supercomputing Research Centre, and for $5120 \times 512 \times 512$ and $8 \times 12800 \times 12800$ ($\approx$5\,GB) on an ASUS laptop with 16\,GB RAM and 20 cores.
-FastMemoryLimited converter is the fastest whenever there is enough memory for it, while SmartConverter is the least efficient and considered for removal.} % in comparison to all but MicroMemory one
+% \caption{Execution times for different conversion algorithms for the $3842 \times 8847 \times 10371$ ($\sim$1.4\,TB) image cube on the SSD partition of the Setonix supercomputer at the Pawsey Supercomputing Research Centre, and for $5120 \times 512 \times 512$ and $8 \times 12800 \times 12800$ ($\sim$5\,GB) on an ASUS laptop with 16\,GB RAM and 20 cores.
+% FastMemoryLimited converter is the fastest whenever there is enough memory for it, while SmartConverter is the least efficient and considered for removal.} % in comparison to all but MicroMemory one
+\caption{Execution times for the $\sim$1.4\,TB cube$^a$ on the Setonix SSD partition (Pawsey Supercomputing Research Centre) and the two $\sim$5\,GB cubes$^b$ on an ASUS laptop (16\,GB RAM, 20 cores). 
+FastMemoryLimited is the fastest when memory permits, while SmartConverter provides no meaningful benefit over SmartFastTwoPass and MicroMemory, making it a candidate for removal.}
 \vspace{3pt}
 {\small
 \begin{tabular}{ccccc}  % l = left, c = centered
@@ -205,18 +207,18 @@ FastMemoryLimited converter is the fastest whenever there is enough memory for i
                     & \textbf{TwoPass}    & \textbf{Memory} & \textbf{Limited}     & \textbf{Converter} \\
 \tableline
 \noalign{\smallskip}
-$3842 \times 8847 \times 10371$ & 7.6 [h]   & 7.6 [h]   & N/A       & 12.9 [h]  \\
-$5120 \times 512 \times 512$ & 8.5 [min] & 9.0 [min] & 6.7 [min] & 8.2 [min] \\
-$8 \times 12800 \times 12800$ & 7.7 [min] & 7.7 [min] & 4.3 [min] & 7.6 [min] \\
+$3842 \times 8847 \times 10371^a$ & 7.6 [h]   & 7.6 [h]   & N/A       & 12.9 [h]  \\
+$5120 \times 512 \times 512^b$    & 8.5 [min] & 9.0 [min] & 6.7 [min] & 8.2 [min] \\
+$8 \times 12800 \times 12800^b$   & 7.7 [min] & 7.7 [min] & 4.3 [min] & 7.6 [min] \\
 \tableline
 \end{tabular}
 }
 \label{tab_exec_times}
-\end{table}
 
-\begin{table}[!ht]
+\vspace{8pt}
 % \smallskip
-\caption{Measured / predicted I/O times for the $3842 \times 8847 \times 10371$ ($\approx$1.4\,TB) image cube on the SSD partition of Setonix, and for $5120 \times 512 \times 512$ and $8 \times 12800 \times 12800$ ($\approx$5\,GB) on an external HDD connected to the same ASUS laptop.}
+% \caption{Measured / predicted I/O times for the $3842 \times 8847 \times 10371$ ($\sim$1.4\,TB) image cube on the SSD partition of Setonix, and for $5120 \times 512 \times 512$ and $8 \times 12800 \times 12800$ ($\sim$5\,GB) on an external HDD connected to the same ASUS laptop.}
+\caption{Measured / predicted I/O times for the $\sim$1.4\,TB cube$^a$ on Setonix SSD and the two $\sim$5\,GB cubes$^b$ on an external HDD connected to the same laptop.}
 \vspace{3pt}
 {\small
 \begin{tabular}{ccccc}  % l = left, c = centered
@@ -226,9 +228,12 @@ $8 \times 12800 \times 12800$ & 7.7 [min] & 7.7 [min] & 4.3 [min] & 7.6 [min] \\
                     & \textbf{TwoPass}    & \textbf{Memory} & \textbf{Limited}     & \textbf{Converter} \\
 \tableline
 \noalign{\smallskip}
-$3842 \times 8847 \times 10371$ & 7.4 / 2.4 [h]   & 3.7 / 2.2 [h]   & N/A         & 4.8 / 2.2 [h]  \\
-$5120 \times 512 \times 512$ & 498 / 251 [s] & 493 / 270 [s] & 393 / 192 [s] & 470 / 271 [s] \\
-$8 \times 12800 \times 12800$ & 440 / 333 [s] & 427 / 351 [s] & 238 / 231 [s] & 431 / 351 [s] \\
+$3842 \times 8847 \times 10371^a$ & 7.4 / 2.4 [h]   & 3.7 / 2.2 [h]   & N/A             & 4.8 / 2.2 [h]   \\
+$5120 \times 512 \times 512^b$    & 8.3 / 4.2 [min] & 8.2 / 4.5 [min] & 6.6 / 3.2 [min] & 7.8 / 4.5 [min] \\
+$8 \times 12800 \times 12800^b$   & 7.3 / 5.6 [min] & 7.1 / 5.9 [min] & 4.0 / 3.9 [min] & 7.2 / 5.9 [min] \\
+% seconds:
+% $5120 \times 512 \times 512$ & 498 / 251 [s] & 493 / 270 [s] & 393 / 192 [s] & 470 / 271 [s] \\
+% $8 \times 12800 \times 12800$ & 440 / 333 [s] & 427 / 351 [s] & 238 / 231 [s] & 431 / 351 [s] \\
 \tableline
 \end{tabular}
 }
@@ -236,8 +241,15 @@ $8 \times 12800 \times 12800$ & 440 / 333 [s] & 427 / 351 [s] & 238 / 231 [s] & 
 \end{table}
 
 
-% \acknowledgements The ASP would like to thank the dedicated researchers who are publishing with the ASP.  It will make things a lot easier if you keep this text on the same line as the \verb"\acknowledgements" command. Place it just before the bibliography. It's optional of course.
+\section{Summary}
+% \enlargethispage{2\baselineskip}
 
+The new version of the FITS-to-HDF5 converter enables faster conversion of large FITS image cubes to the IDIA HDF5 schema.
+It automatically selects the optimal conversion algorithm and its parameters based on the dimensions of the input data and available resources (mainly
+memory), and can be executed even on computers with very small amounts of memory ($\sim$few GB). Once the ongoing refactoring, extensive testing, and benchmarking are complete, the new version will be released as the recommended final step in workflows producing large FITS files for visualisation.
+
+\acknowledgements
+{\small This work was supported by the Australian SKA Regional Centre (AusSRC), Australia’s portion of the international SKA Regional Centre Network (SRCNet), funded by the Australian Government through the Department of Industry, Science, and Resources (DISR; grant SKARC000001). AusSRC is an equal collaboration between CSIRO – Australia’s national science agency, Curtin University, the Pawsey Supercomputing Research Centre, and the University of Western Australia. \par}
 
 \bibliography{C410}  % For BibTex
 
