@@ -87,17 +87,17 @@ Spectroscopic data require accurate wavelength solutions to fully unlock their s
 
 \section{Introduction}
 \verb|solar-wavelength-calibration| is a python package designed to match observed solar spectra to a reference solar atlas in order to produce a mapping from raw pixel index to absolute wavelength value (the ``wavelength solution'').
-While there are already many software options for computing wavelength solutions (e.g., XXX) there are none that are focused on the specific challenges and considerations posed by solar spectra.
+While there are already many software options for computing wavelength solutions (e.g., \citet{spectroflat}, \citet{specreduce}, and \citet{astropy_tutorial}) there are none that are focused on the specific challenges and considerations posed by solar spectra.
 In particular, because solar telescopes can easily record spectra of the Sun, \verb|solar-wavelength-calibration| uses a full solar atlas as its reference spectrum (in contrast to arc lamp line lists commonly used in nighttime astronomy).
 Furthermore, this package explicitly fits the presence of telluric lines in the input spectrum and has parameters to vary their strength and relative Doppler offset.
 
 In addition to capabilities more tailored to solar spectrum \verb|solar-wavelength-calibration| has unique features that make it a useful wavelength-fitter in any context.
-Most importantly is the parametrization of the wavelength solution using the FITS formalism of \citet{Greisen06}.
-By using this parametrization the complete wavelength solution can be simply encoded into a FITS header that can be understood natively by common FITS libraries (e.g., YYY) with the \verb|AWAV-GRA| spectral type.
+Most importantly is the parametrization of the wavelength solution using the FITS formalism of \citet{greisen}.
+By using this parametrization the complete wavelength solution can be simply encoded into a FITS header that can be understood natively by common FITS libraries (e.g., \citet{astropy} or \citet{wcslib}) with the \verb|AWAV-GRA| spectral type.
 As a result, non-linear wavelength solutions do \emph{not} require interpolating data onto a linear grid so they can be described with the simple, linear FITS WCS keys.
 A welcome side-effect of this parmetrization is that all of the parameters in the fit correspond to real physical properties of the observing spectrograph, which allows users to turn their knowledge of the instrument into tighter fit constraints and more accurate solutions.
 
-Further capabilities that improve fit solutions are: the ability to match the reference spectrum's resolution to that of the input spectrum; a fit parameter for estimating stray light in the input spectrum; the enforcement of \verb|astropy.units| throughout to eliminate mistakes caused by incorrect unit assumptions; and a fitter built on top of \verb|scipy.optimize| and \verb|lmfit| that allows the user to easily change which parameters are fit, their bounds, and the core fitting algorithm used.
+Further capabilities that improve fit solutions are: the ability to match the reference spectrum's resolution to that of the input spectrum; a fit parameter for estimating stray light in the input spectrum; the enforcement of \verb|astropy.units| throughout to eliminate mistakes caused by incorrect unit assumptions; and a fitter built on top of \verb|scipy.optimize| \citep{scipy} and \verb|lmfit| \citep{lmfit} that allows the user to easily change which parameters are fit, their bounds, and the core fitting algorithm used.
 
 \verb|solar-wavelength-calibration| is available for download from \verb|pypi| and full documentation (including examples) can be found at \url{https://docs.dkist.nso.edu/projects/solar-wavelength-calibration}.
 
@@ -114,7 +114,7 @@ To ease the usage of this library \verb|solar-wavelength-calibration| provides t
 \begin{description}
 \item [\texttt{Atlas}] The default atlas.
 This atlas type downloads solar and telluric transmission spectra from the internet.
-It has a sensible default (XXXX), but can easily retreive any set of objects with a DOI.
+It has a sensible default \citep{default_atlas}, but can easily retreive any set of objects with a DOI.
 \item [\texttt{LocalAtlas}] This atlas type simply exposes the required properties as arguments to \verb|__init__|, which allows a user with in-memory arrays to easily convert them into the format expected by \verb|solar-wavelength-calibration|.
 \end{description}
 
@@ -204,9 +204,10 @@ Simple changes to the reference spectrum and, perhaps, the fit parameters can al
 \verb|solar-wavelength-calibration| is a simple, yet powerful, tool for fitting wavelength solutions to spectral data.
 It is unique for its use of the FITS WCS parametrization and, while it is designed for solar data, its high extensibility potential makes it a viable tool for any type of spectral data.
 
-\acknowledgements ADE would like to thank the team at the Daniel K. Inouye Solar Telescope (DKIST) who were instrumental in co-writing \verb|solar-wavelength-calibration|.
-In particular F. Watson, K. Larson, A. Derks, and T. Schad.
-DKIST is supported by NSF grant XXXX.
+\acknowledgements ADE would like to thank the team at the US National Science Foundation (NSF) Daniel K. Inouye Solar Telescope (DKIST) who were instrumental in co-writing \verb|solar-wavelength-calibration|, in particular A. Derks, K. Larson, T. Schad, and F. Watson.
+The DKIST was built and operated by the NSF National Solar Observatory, which is managed by the Association of Universities for Research in Astronomy, Inc., and funded under a cooperative agreement with the NSF.
+
+\bibliography{C805}
 
 %% \section{The Template}
 %% To fill in this template, make sure that you read and follow the ASPCS Instructions for Authors and Editors available for download online. Further hints and tips for including graphics, tables, citations, and other formatting helps are available there. With this template, you should have received a copy of the specific ADASS manuscript instructions, and you should also read these.
@@ -339,8 +340,6 @@ DKIST is supported by NSF grant XXXX.
 
 %% \acknowledgements The ASP would like to thank the dedicated researchers who are publishing with the ASP.  It will make things a lot easier if you keep this text on the same line as the \verb"\acknowledgements" command. Place it just before the bibliography. It's optional of course.
 
-
-%% \bibliography{C805}  % For BibTex
 
 % if we have space left, we might add a conference photograph here. Leave commented for now.
 % \bookpartphoto[width=1.0\textwidth]{foobar.eps}{FooBar Photo (Photo: Any Photographer)}
