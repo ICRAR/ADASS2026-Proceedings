@@ -166,6 +166,7 @@ For example, a specific fitting algorithm can be set via the \verb|method| argum
 
 The result of a fit contains useful by-products of the fit and, most importantly, a method that prints out the full set of WCS keys needed to parametrize the fit according to the FITS standard.
 An example usage is show below where \verb|params| is an instance of \WCP{} and \verb|atlas| is an instance of \verb|Atlas|:
+{\footnotesize
 \begin{verbatim}
 >>> fitter = WavelengthCalibrationFitter(
       input_parameters=params,
@@ -190,6 +191,7 @@ An example usage is show below where \verb|params| is an instance of \WCP{} and 
  'PV2_1': 34,
  'PV2_2': 36.1524}
 \end{verbatim}
+}
 
 \section{Extensibility}
 Great care has been made to allow a user to modify the core mechanisms of \swc{} to suit any peculiarities of their specific problem.
