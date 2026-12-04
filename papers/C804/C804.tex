@@ -1,232 +1,236 @@
-% This is the ADASS_template.tex LaTeX file, 24 Oct 2025.
-% It is based on the ASP general author template file, but modified to reflect the specific
-% requirements of the ADASS proceedings.
-
-% This is the aspauthor.tex LaTeX file
-% Copyright 2021, Astronomical Society of the Pacific Conference Series
-% Revision:  29 November 2021
-
-% To compile, at the command line positioned at this folder, type:
-% pdflatex ADASS_template
-% pdflatex ADASS_template
-% This will create a file called ADASS_template.pdf
-
 \documentclass[11pt,twoside]{article}
-
-% Do NOT use ANY packages other than asp2023. 
+% Do NOT use packages other than asp2023.
 \usepackage{asp2023}
-
 \aspSuppressVolSlug
 \resetcounters
 
-% References must all use BibTeX entries in a .bibfile.
-% References must be cited in the text using \citet{} or \citep{}.
-% Do not use \cite{}.
-% See ManuscriptInstructions.pdf for more details
 \bibliographystyle{asp2021}
-
-% The ``markboth'' line sets up the running heads for the paper.
-% 1 author: "Surname"
-% 2 authors: "Surname1 and Surname2"
-% 3 authors: "Surname1, Surname2, and Surname3"
-% >3 authors: "Surname1 et al."
-% Replace ``Short Title'' with the actual paper title, shortened if necessary.
-% Use mixed case type for the shortened title
-% Ensure shortened title does not cause an overfull hbox LaTeX error
-% See ASPmanual2010.pdf 2.1.4  and ManuscriptInstructions.pdf for more details
-\markboth{Author1, Author2, and Author3}{Short Title}
+\markboth{Gianotto}{Engineering Aegis for Evolving Requirements}
 
 \begin{document}
 
-\title{ADASS Author Template with Long Title}
+\title{Engineering for Requirements: The Evolution of the Aegis Asteroid Impact Monitoring System at ESA}
 
-% Note the position of the comma between the author name and the 
-% affiliation number.
-% Authors surnames should come after first names or initials, eg John Smith, or J. Smith.
-% Author names should be separated by commas.
-% The final author should be preceded by "and".
-% Affiliations should not be repeated across multiple \affil commands. If several
-% authors share an affiliation this should be in a single \affil which can then
-% be referenced for several author names. If only one affiliation, no footnotes are needed.
-% See ManuscriptInstructions.pdf and ASP's manual2010.pdf 3.1.4 for more details
-\author{Sample~Author1,$^1$ Sample~Author2,$^2$ and Sample~Author3$^2$}
-\affil{$^1$Institution Name, Institution City, State/Province, Country; \email{AuthorEmail@email.edu}}
-\affil{$^2$Institution Name, Institution City, State/Province, Country}
+\author{Francesco~Gianotto}
+\affil{European Space Agency, NEO Coordination Centre, ESRIN, Frascati, Italy;
+  \email{francesco.gianotto@ext.esa.int}}
 
-% This section is for ADS Processing.  There must be one line per author. paperauthor has 9 arguments.
-\paperauthor{Sample~Author1}{Author1Email@email.edu}{ORCID_Or_Blank}{Author1 Institution}{Author1 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author2}{Author2Email@email.edu}{ORCID_Or_Blank}{Author2 Institution}{Author2 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author3}{Author3Email@email.edu}{ORCID_Or_Blank}{Author3 Institution}{Author3 Department}{City}{State/Province}{Postal Code}{Country}
+% ADS metadata: one line per author.
+\paperauthor{Francesco~Gianotto}{francesco.gianotto@ext.esa.int}{}{European Space Agency}{NEO Coordination Centre}{Frascati}{}{}{Italy}
 
-% There should be one \aindex line (commented out) for each author. These are used to
-% build up the author index for the Proceedings. The surname must come first, followed by
-% initials. Note the use of ~ before each initial to control spacing.
-% The \author entries (see above) have surname last. These \aindex entries have
-% surname first.
-% The Aindex.py command willl create them for you after you have constructed the \author
-% The first entry should be the first author, for bold-facing the author index page-reference
-
-%\aindex{FistAuthor1,~S.~A.}
-%\aindex{Author2,~S.~B.}
-%\aindex{Author3,~S.}
-
+%\aindex{Gianotto,~F.}
 
 \begin{abstract}
-This is the ADASS 2025 author template file.  This is based on the
-Astronomical Society of the Pacific (ASP) 2021 template, but has been
-modified to reflect the specific ADASS requirements.
+The Aegis system supports the operational orbit determination and impact
+monitoring activities of the ESA Near-Earth Object Coordination Centre
+(NEOCC). During its lifetime, Aegis evolved from a scientific application
+running on a single large host into a distributed service deployed on ESA
+cloud infrastructure. This paper describes that evolution from an engineering
+perspective. Rather than replacing a mature and validated scientific core,
+successive versions introduced the capabilities required at each stage:
+version control, maintainable workflow management, automated tests,
+containerisation, service interfaces, orchestration, distributed execution,
+and stronger deployment controls. The current system combines established
+Fortran numerical components with Python services, REST interfaces, Redis
+queues, Docker-based workers, and shared storage. The experience shows that a
+long-lived operational scientific system can obtain substantial improvements
+in portability, maintainability, and robustness through incremental
+modernisation. The resulting architecture is deliberately appropriate to the
+actual workload and reliability requirements rather than maximally complex.
 \end{abstract}
 
-% These lines show examples of subject index entries. At this stage these have to commented
-% out, and need to be on separate lines. Eventually, they will be automatically uncommented
-% and used to generate entries in the Subject Index at the end of the Proceedings volume.
-% Don't leave these in! - replace them with ones relevant to your paper.
-%\ssindex{FOOBAR!conference!ADASS 2019}
-%\ssindex{FOOBAR!organisations!ASP}
+%\ssindex{astronomy!asteroids}
+%\ssindex{astronomy!Near Earth Objects (NEO)}
+%\ssindex{computing!architecture!REST}
+%\ssindex{computing!cloud}
+%\ssindex{computing!cluster!Docker Swarm}
+%\ssindex{computing!high-performance computing (HPC)}
+%\ssindex{computing!scalability}
+%\ssindex{computer languages!Fortran}
+%\ssindex{computer languages!Python}
+%\ssindex{databases!Redis}
+%\ssindex{packages!Docker}
+%\ssindex{software!architecture}
+%\ssindex{software!containers}
+%\ssindex{software!development!DevOps}
+%\ssindex{software!infrastructure}
+%\ssindex{software!portability}
+%\ssindex{software!testing}
+%\ssindex{software!virtualisation}
+%\ssindex{software!workflows}
 
-% These lines show examples of ASCL index entries. At this stage these have to commented
-% out, and need to be on separate lines. Eventually, they will be automatically uncommented
-% and used to generate entries in the ASCL Index at the end of the Proceedings volume.
-% The ascl.py command will scan your paper on possible code names.
-% Don't leave these in! - replace them with ones relevant to your paper.
-%\ooindex{FOOBAR, ascl:1101.010}
+\section{Operational context}
 
+The Near-Earth Object Coordination Centre (NEOCC) is the operational centre
+of the ESA Planetary Defence Office. Its activities include asteroid discovery
+and follow-up, orbit determination and impact monitoring, and support to
+mitigation activities. Aegis is the software system used at the NEOCC to turn
+astrometric observations into orbital solutions, close-approach analyses,
+impact-monitoring results, and services for the astronomical community
+\citep{Fenucci2024Aegis}. Results are published through the NEOCC web
+portal\footnote{\url{https://neo.ssa.esa.int/}} and through interfaces intended
+for computer access.\footnote{\url{https://neo.ssa.esa.int/computer-access}}
 
-\section{The Template}
-To fill in this template, make sure that you read and follow the ASPCS Instructions for Authors and Editors available for download online. Further hints and tips for including graphics, tables, citations, and other formatting helps are available there. With this template, you should have received a copy of the specific ADASS manuscript instructions, and you should also read these.
+Aegis is developed by an industrial contractor under ESA responsibility, with
+ESA operating the system and coordinating its evolution; this arrangement is
+one of the practical constraints on the engineering approach described below.
+The operational scale is significant but bounded. At the time of writing the
+underlying observation collection contains approximately 550 million
+measurements, including about four million observations of near-Earth
+objects. The catalogue contains roughly 1.5 million asteroids and about
+43,000 NEOs. A complete orbit-determination cycle over the asteroid
+population takes approximately 12--24 hours, while a complete
+impact-monitoring cycle for the relevant risk population requires three to
+four weeks. These workloads require substantial computing resources and
+dependable automation, but they do not require unlimited elasticity.
 
-\subsection{The Author Checklist}
-The following checklist should be followed when writing a submission to a conference proceedings to be published by the ASP for ADASS. The references are to sections in the ADASS manuscript instructions.\footnote{Most URLs should be in a footnote like this one.  In this case, you can download the online material from \url{http://www.adass.org}.} 
+Aegis also carries a less visible constraint common to operational scientific
+software: its numerical behaviour has been validated over many years. A full
+rewrite would therefore incur scientific as well as software risk. The
+engineering objective was not to replace working numerical algorithms, but to
+make them easier to test, deploy, operate, and scale sufficiently for emerging
+requirements.
 
-\begin{itemize}
-\checklistitemize
+\section{Evolution driven by requirements}
 
-\item References must all use BibTeX entries in a .bib file. No use of \verb"\bibitem"! (Even though some older ASP templates have them.) (See References.)
-\item All references must be cited in the text, usually using \verb"\citet" or \verb"\citep".  Do not use \verb"\cite". (See References.)
-\item No LaTeX warnings. Particularly, no overfull hboxes or unresolved references. (See LaTeX warnings and errors.)
-\item No use of \verb"\usepackage" except for \verb"\usepackage{asp2023}". (See LaTeX packages and commands.)
-\item No use of \verb"\renewcommand" or \verb"\renewenvironment". (See LaTeX packages and commands.)
-\item Arguments to \verb"\citep" etc., should use ADS type references where possible, fall back on <author><year> or something suitably unique if not. (See References.)
-\item References in the text are all generated automatically (using \verb"\citep" etc), not put in explicitly as ordinary text that just looks like a generated reference. (See References.)
-\item Definitely no LaTeX errors. (See LaTeX warnings and errors.)
-\item Paper is the right length. References don't spill over into one more page. (See Length of Paper.)
-\item Paper has an abstract. (See Length of Paper.)
-\item References are to things that actually exist and can be expected to continue to exist. Not papers ``in preparation'' or URLs for blog items. (See References.)
-\item Graphics files have to be .eps encapsulated Postscript format. Yes they do! Sorry, but they do. (See Figures.)
-\item Name all the files properly:- figures are <paper>\_f<n>.eps, eg O1-3\_f1.eps. Paper names use dashes not periods, O1-3.tex not O1.3.tex. Posters now use the same naming convention as oral papers, e.g.\ X3-21. (See File names and Paper IDs.)
-\item Figure captions should make sense if the figure is printed in monochrome - because it will be! (See Figures.)
-\item Figures are legible at the size ADASS Proceedings volumes are printed, which is quite small. (See Figures.)
-\item Copyright forms signed and filled out - don't use electronic signatures. (See Miscellany.)
-\item Author lists follow the correct format: comma separated, with an `and' for the final author. (See Authors and Affiliations.)
-\item The first author of the paper must be the person who presented the paper at the conference. (See Authors and Affiliations.)
-\item No repetition of affiliations - list each organisation once, with multiple e-mail addresses if you really must. (See Authors and Affiliations.)
-\item Running heads should fit in the same horizontal space as the text does, not pushing the page numbers over to the right. (See LaTeX warnings and errors.)
-\item Run through a spelling checker. (I know that can be tricky with LaTeX.) (See Content and Typesetting.)
-\item Proofread, or have the text proofread, to check for proper English usage. In particular, note that ``allows to'' is not conventional English, and English uses articles (`a',`an',`the') in places where other languages, particularly Eastern European languages, don't have them. (See Content and Typesetting.)
-\end{itemize}
-
-\section{Compiling}
-It is highly recommended that all figures be non-`eps' format, i.e., `png' or `jpg.'  For this case, compiling this article is done simply by using the command \texttt{pdflatex} at least twice on the command line from inside the same folder as the article LaTeX `.tex' file.  If there are references to `eps' image files, pdfLaTeX will not work, and the images should be converted to a non-`eps' type of image file format.
-
-\section{Text}
-Sometimes you just need to have different styles of fonts.  \emph{Sometimes you just need to have different styles of fonts.} \textbf{Sometimes you just need to have different styles of fonts.}
-
-Sometimes you just need to have different sizes of fonts.  {\small Sometimes you just need to have different sizes of fonts.} {\footnotesize Sometimes you just need to have different sizes of fonts.}  It would be very rare to require larger fonts within an ASP volume.
-
-Do \emph{not} reduce the size of the main text font to try to squeeze more content into the paper. It will be restored by the editors and the paper will be rejected as too long.
-
-\section{Math}
-Sometimes authors include formulas inside the main text which should always be enclosed within \$ signs.  Look at the Pythagorean Formula $a^2 + b^2 = c^2$.
-
-Sometimes authors include formulas on their own lines.  This example uses the \verb"displaymath" environment which does not include an equation number.  To include an equation number, use the \verb"equation" environment.
-\begin{displaymath}
-c = \sqrt{a^2 + b^2} \qquad \textrm{Pythagorean Theorem}
-\end{displaymath}
-
-\section{Lists}
-\label{ex_lists}
-There are a lot of ways to make lists including itemized lists with bullets, for which you use  (\verb"\begin{itemize}"), numbered lists (\verb"\begin{enumerate}"), and description lists (\verb"\begin{description}").  This is an example of an itemized list.
-
-\subsection{Itemized Lists}
-Here is an itemized list:
-\begin{itemize}
-\item Item 1
-\item Item 2
-\end{itemize}
-
-
-\section{Table}
-Here is an example table that has three colums with various justification and row spacing.
+The development history can be read as a sequence of requirements and targeted
+responses. The boundaries between versions represent engineering stages rather
+than complete replacements: functionality that remained adequate was normally
+preserved.
 
 \begin{table}[!ht]
-\caption{Tables in \LaTeXe}
+\caption{Requirements-driven evolution of Aegis. Dates indicate the main
+engineering phase; deployment and operational transition could follow later.}
 \smallskip
 \begin{center}
-{\small
-\begin{tabular}{llc}  % l = left, c = centered
+{\footnotesize
+\begin{tabular}{p{0.10\textwidth}p{0.25\textwidth}p{0.52\textwidth}}
 \tableline
 \noalign{\smallskip}
-First Column & Second Column & Third Column:\\
+Stage & Requirement & Main engineering response\\
 \noalign{\smallskip}
 \tableline
 \noalign{\smallskip}
-First Row, First Column & First Row, Second Column & First Row, Third Column \\
-Second Row, First Column & Second Row, Second Column & Second Row, Third Column \\
-Third Row, First Column & Third Row, Second Column & Third Row, Third Column \\
+V1 & Initial operational capability & Fortran scientific core and Perl
+workflow management on one large host (140 CPUs); extensive file-system
+exchange and RPM delivery. Orbit determination entered operations first.\\
+V2 & Maintainability and impact monitoring & GitLab version control and early
+CI/CD pipelines; Python replaced Perl for workflow management; operation
+expanded across two large hosts (120 CPUs each). Impact monitoring became
+operational in November 2020.\\
+V3 & Automated verification and portability & Regression tests in the
+pipeline, static analysis with SonarQube, and Docker containers. This was a
+transition stage and did not become an independent operational version.\\
+V4 & Orchestration and service interfaces & Docker Swarm on a small cluster
+(2--3 large nodes), REST services, and asynchronous processes. The system was
+orchestrated across nodes, although scientific execution was not yet fully
+distributed.\\
+V5 & Cloud operation and resource utilisation & Distributed Docker workers,
+Redis queues, multiple 32-CPU nodes, and integration tests in addition to
+regression tests. The resulting system was deployed operationally on ESA
+cloud infrastructure.\\
 \noalign{\smallskip}
-\tableline % Sometimes you just need a line between table rows
-\noalign{\smallskip}
-Fourth Row, First Column & ~ & Fourth Row, Third Column \\ % Sometimes you have empty cells
-\noalign{\smallskip} % Sometimes you just need space between table rows
-Fifth Row First Column & Fifth Row, Second Column & Fifth Row, Third Column\\ % No \\ if the last row
-\noalign{\smallskip}
-\tableline\
+\tableline
 \end{tabular}
 }
 \end{center}
 \end{table}
-\noindent These tables can get a little messy, but this format is the most common.
 
-\section{Images}
-For some figures, see Figures \ref{ex_fig1}- \ref{ex_fig3}.
+This progression illustrates an important distinction between modernising a
+system and redesigning it. Version control and Python workflow management
+addressed maintainability without changing the orbit-determination
+implementation. Containers addressed reproducibility and portability before a
+cloud deployment was required. Service interfaces and queues were introduced
+when orchestration and distribution became operational needs. Each change
+therefore had a direct requirement and a measurable operational purpose.
 
-These figures have been converted to the `png' image format.  Notice
-that the references to the figures do not need to include the file
-extension and that the pdfLaTeX compiler recognizes the non-`eps'
-image files.
+\section{Current architecture and delivery process}
 
- 
-\articlefigure[width=0.65\textwidth]{example.jpg}{ex_fig1}{Welcome to 1365.  Size adjusted to be a little smaller than full.}
-% It is possible to reduce the size of a figure among other changes (see the instructions).  Here is an example:
-% \articlefigure[width=.5\textwidth]{example_image}{ex_fig1_reduced}{Welcome to 1953 a little smaller.}
+Figure~\ref{fig:architecture} summarises the present deployment. Python
+services coordinate the workflow and expose REST interfaces. Jobs are
+distributed through Redis queues to Docker workers, where the established
+Fortran components perform the principal scientific calculations. Workers
+exchange input, intermediate products, and results through a shared NFS
+volume. The deployment has used five worker nodes with an aggregate capacity
+of approximately 200 virtual CPUs and 2~TB of memory.
 
-\articlefiguretwo{example}{example}{ex_fig2}{Now there are two of them.  \emph{Left:} An image from long ago.  \emph{Right:} The same exact thing.}
-% There is a figure command allowing for three figures:
-% \articlefigurethree{example.eps}{example.eps}{example.eps}{ex_fig1_triple}{Now there are three of them.}
+\articlefigure[width=0.60\textwidth]{C804_f1.png}{fig:architecture}{
+Schematic of the operational Aegis architecture. Python services expose REST
+interfaces and coordinate work; Redis queues distribute tasks to Docker
+workers containing the validated Fortran scientific core. A shared NFS volume
+supports data exchange, while results are delivered to NEOCC services. The
+diagram is logical: it does not prescribe one process per physical node.}
 
-\articlefigurefour{example}{example}{example}{example}{ex_fig3}{Now four of them?}
+The software workflow follows the operational data flow: observations are
+retrieved from Minor Planet Center data services, orbit determination is
+performed, selected objects enter impact-monitoring processing, and validated
+products are published through the portal and APIs. The architecture allows
+the computationally expensive stages to be scheduled independently while
+keeping the numerical components close to their historically validated
+execution model.
 
-\clearpage % To force this stuff to happen by this point in the text, otherwise these will probably end up after the references.
+Software delivery is controlled by a GitLab pipeline. A candidate release is
+subjected to static analysis, packaged into Docker images, and exercised
+through regression and integration tests before deployment to
+pre-operational and operational environments. This pipeline is as important
+as the distributed runtime architecture: reproducible delivery and automated
+comparison against validated results reduce the risk of changing an
+operational scientific service.
 
-There are also the landscape versions \verb"\articlelandscapefigure" and \\
-\verb"\articlelandscapefiguretwo" which are further described in the instructions.
+\section{Deliberate non-changes}
 
-\section{References}
-References must be provided in BibTeX format, in a .bib file, and should usually be referenced using \verb"\citet" or \verb"\citep". The file example.bib supplied with this template is taken from an ADASS 2015 paper, and includes references to previous ADASS proceedings 
-\citep[such as][]{1999ASPC..172..487P} and to papers in what was then the current 2015 proceedings (e.g.\ \citet{O11-4_adassxxv}). Note that the `TBD' entries that appear for papers in the current proceedings will be dealt with by the ADASS editors when the final volume is produced. The example .bib file has a large number of references unused by this template file; such unused references have been left in as an example, but should be removed before a paper is submitted.
+Several architecture patterns commonly associated with cloud systems were not
+adopted. Aegis was not rewritten as a fully cloud-native application,
+autoscaling was not introduced, the shared file-system dependency was not
+removed completely, and the Fortran scientific core was not replaced. These
+were deliberate decisions rather than omissions.
 
-\section{Conference Photographs}
+First, the validated scientific core already met the numerical requirements.
+Replacing it would have created a large verification burden without directly
+improving the operational service. Second, the workload is large but
+predictable: the existing distributed deployment provides the capacity
+required by the current processing cycles. Third, the shared file system,
+although not ideal for every future use case, remains adequate for the present
+data volumes and allows legacy numerical components to operate without
+invasive changes. Additional architectural complexity would therefore have
+increased maintenance cost without solving an immediate requirement.
 
-At the end of this template you may find a commented line with the bookpartphoto where the editors could decided to add a conference photo,
-might there be enough room at the end of your paper. Leave this comment in, do not supply your own photos in this paper but contact the editors
-if you have some interesting shots.
+This does not imply that the architecture is static. Planned work includes
+more centralised management of structured data through a database, reduction
+of selected file-system dependencies, and asynchronous notification of
+completed products through a message bus. Aegis has also been adapted to ESA
+high-performance-computing environments. That work required targeted
+infrastructure changes but no fundamental modification of the scientific
+algorithms, demonstrating that the incremental approach also supports
+portability beyond the operational cloud.
 
-\acknowledgements The ASP would like to thank the dedicated researchers who are publishing with the ASP.  It will make things a lot easier if you keep this text on the same line as the \verb"\acknowledgements" command. Place it just before the bibliography. It's optional of course.
+\section{Lessons learned}
 
+The evolution of Aegis suggests three general lessons for long-lived
+scientific operational systems.
 
-\bibliography{C804}  % For BibTex
+\begin{enumerate}
+\item \textit{Preserve what is already validated.} Scientific software is not
+only source code; it also embodies tested numerical behaviour and operational
+experience. Changes to that behaviour require a stronger justification than
+changes to deployment or workflow infrastructure.
+\item \textit{Modernise in response to real requirements.} Version control,
+tests, containers, orchestration, queues, and service interfaces were valuable
+because each addressed an identified maintenance, reliability, portability,
+or capacity need.
+\item \textit{Architecture should be appropriate, not maximal.} A simpler
+architecture that meets processing and reliability objectives can be more
+sustainable than a theoretically more scalable design with higher operational
+cost.
+\end{enumerate}
 
-% if we have space left, we might add a conference photograph here. Leave commented for now.
-% \bookpartphoto[width=1.0\textwidth]{foobar.eps}{FooBar Photo (Photo: Any Photographer)}
+Aegis did not move from a monolith to a distributed service through a single
+redesign. It changed through a sequence of bounded engineering decisions,
+while the scientific service remained continuously recognisable. This
+approach enabled cloud operation, improved deployment confidence, and provided
+a practical route towards future data-management and HPC requirements without
+discarding a mature code base.
+
+\bibliography{C804}
 
 \end{document}
