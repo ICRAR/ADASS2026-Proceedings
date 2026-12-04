@@ -131,11 +131,12 @@ These parameters contain both the core WCS parameters that define the wavelength
 
 \begin{table}[ht]
   \begin{center}
+    {\small
     \caption{Full list of physical model parameters}
     \label{tab:params}
     \begin{tabular}{l|l|l}
       \tableline
-      \textbf{variable name} & \textbf{description} & \textbf{WCS key name}\\
+      \textbf{variable name} & \textbf{description} & \textbf{WCS key}\\
       \tableline
       \verb|crval| & Reference wavelength & \verb|CRVALn|\\
       \verb|dispersion| & Spectral dispersion & \verb|CDELTn|\\
@@ -143,12 +144,13 @@ These parameters contain both the core WCS parameters that define the wavelength
       \verb|order| & Spectral order & \verb|PVn_1|\\
       \verb|incident_light_angle| & Incident light angle ($\alpha$) & \verb|PVn_2|\\
       \verb|doppler_velocity| & Relative velocity b/t Sun and observer & -\\
-      \verb|continuum_level| & Overall continuum scaling of input spectrum & -\\
+      \verb|continuum_level| & Overall scaling of input spectrum & -\\
       \verb|resolving_power| & Spectrgraph resolving power & -\\
       \verb|opacity_factor| & Scaling factor for telluric opacity & -\\
       \verb|straylight_fraction| & Fractional additive stray light & -\\
       \hline
     \end{tabular}
+    }
   \end{center}
 \end{table}
 
