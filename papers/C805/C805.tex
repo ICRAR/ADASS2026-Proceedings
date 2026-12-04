@@ -193,9 +193,9 @@ An example usage is show below where \verb|params| is an instance of \WCP{} and 
 
 \section{Extensibility}
 Great care has been made to allow a user to modify the core mechanisms of \swc{} to suit any peculiarities of their specific problem.
-The classes that define fitting priors (\WCP{} and \verb|AtlasBase|) can be easily subclassed to add additional priors or modify behavior; all that's required is adherence to interfaces expected by \texttt{Wavelength\allowbreak Calibration\allowbreak Fitter}.
+The classes that define fitting priors (\WCP{} and \texttt{Atlas\allowbreak Base}) can be easily subclassed to add additional priors or modify behavior; all that's required is adherence to interfaces expected by \texttt{Wavelength\allowbreak Calibration\allowbreak Fitter}.
 
-In an example used in the wild, a custom continuum function can be fit simultaneously with the wavelength fit with some small modifications to \WCP{}.
+For example, \WCP{} can be modified to allow a custom continuum function to be fit simultaneously with the wavelength fit.
 This can be extremely useful for data with a non-flat continuum (perhaps caused by a poor illumination correction) and a high density of spectral lines; a simple fit to the continuum could be affected by the specral lines, but simultaneous fit of the lines and continuum can easily disentangle these two signals.
 A full example of this modification can be found in the online documentation (\url{https://docs.dkist.nso.edu/projects/solar-wavelength-calibration}).
 
