@@ -97,7 +97,7 @@ University of Stuttgart, Germany; \email{benjamin.greiner@irs.uni-stuttgart.de}}
 
 
 \begin{abstract}
-The Stratospheric Observatory for Infrared Astronomy (SOFIA) concluded flight operations in 2022, but preserving and expanding its scientific legacy also requires continued development of software, data products, and services. This part of the effort at the SOFIA Data Center (SDC), has evolved into a collaborative software engineering project that combines the expertise of astronomers, former SOFIA developers and newly onboarded engineers, ensuring continuity while introducing modern development practices and new capabilities.
+The Stratospheric Observatory for Infrared Astronomy (SOFIA) concluded flight operations in 2022, but preserving and expanding its scientific legacy requires continued development of software, data products, and services. This part of the effort at the SOFIA Data Center (SDC), has evolved into a collaborative software engineering project that combines the expertise of astronomers, former SOFIA developers and newly onboarded engineers, ensuring continuity while introducing modern development practices and new capabilities.
 \end{abstract}
 
 % These lines show examples of subject index entries. At this stage these have to commented
@@ -117,8 +117,7 @@ The Stratospheric Observatory for Infrared Astronomy (SOFIA) concluded flight op
 %\ssindex{computer languages!Python}
 %\ssindex{libraries!Astropy}
 %\ssindex{libraries!numpy}
-%\ssindex{libraries!scipy}
-%\ssindex{packages!pandas}
+
 
 % These lines show examples of ASCL index entries. At this stage these have to commented
 % out, and need to be on separate lines. Eventually, they will be automatically uncommented
@@ -135,59 +134,71 @@ Over time, this effort has evolved into a collaborative software engineering pro
 
 \section{SOFIA Redux}
 
-SOFIA Redux is the data reduction suite for five SOFIA science instruments. It originates from the pipelines that were developed during the mission, which were unified behind a common interface \citep{37356_adassxxiv}. The SDC continues the development of this legacy code base, and a first overview of this work was presented at ADASS 2025 \citep{greiner_adassxxxv}.
+SOFIA Redux is the data reduction suite for five SOFIA science instruments. It originates from the pipelines that were developed during the mission, which were unified behind a common interface \citep{37356_adassxxiv}. The SDC continues the development of this legacy code base, and a first overview of this work was presented at ADASS 2025 \citep{greiner_adassxxxv}. For recent enhancements of the FIFI-LS reduction, see \citet{30_adassxxxv}.
 
-Instrument-specific developments continue as well, e.g.\ for FIFI-LS \citep{30_adassxxxv}. The code is publicly available in a repository on GitHub\footnote{\url{https://github.com/SOFIA-Data-Center/sofia_redux}} and is released with a persistent identifier \citep{redux_152}. The current version, sofia-redux v1.5.2, can be installed from the Python Package Index (PyPI), and the documentation is hosted at \url{https://redux.sofiadatacenter.de}. Complementing the software, the SDC has set up an updated repository of calibration reference files on DaRUS, the research data repository of the University of Stuttgart, an instance of Dataverse \footnote{\url{https://darus.uni-stuttgart.de/dataverse/irs-sofia-ad}}.
+The code is publicly available in a repository on GitHub\footnote{\url{https://github.com/SOFIA-Data-Center/sofia_redux}} and is released with a persistent identifier \citep{redux_152}.
+
+Complementing the software, the SDC has set up an updated repository of calibration reference files on DaRUS, the research data repository of the University of Stuttgart, an instance of Dataverse \footnote{\url{https://darus.uni-stuttgart.de/dataverse/irs-sofia-ad}}.
 This provides persistent, citable access to the files that are needed to reproduce the reduction of SOFIA data.
 
-Maintaining Redux poses two main challenges. First, the code was not written by the current team, and it is a large legacy code base. Second, it depends on community libraries such as NumPy \citep{numpy}, SciPy \citep{2020SciPy-NMeth}, pandas \citep{pandas_18328522}, and Astropy \citep{astropy:2013,astropy:2018,astropy:2022}, whose application programming interfaces (APIs) evolve over time. Without active maintenance, this ``software drift'' gradually breaks a pipeline, even if its own code does not change.
+Maintaining Redux poses two main challenges. First, the code was not written by the current team, and it is a large legacy code base. Second, it depends on community libraries such as NumPy \citep{numpy} and Astropy \citep{astropy:2013,astropy:2018,astropy:2022}, whose application programming interfaces (APIs) evolve over time. Without active maintenance, this ``software drift'' gradually breaks a pipeline, even if its own code does not change.
 
 We address both problems with established software engineering practices. A continuous integration and deployment (CI/CD) system runs a large unit test suite based on pytest, so that the effect of an updated dependency or a code change becomes visible immediately. Changes follow a common Git-based workflow with reviews. In addition, individual reduction modules have designated science instrument experts, who can judge whether a change in the output is a regression or an intended improvement. Together, these measures allow engineers to modernise the code without changing the scientific results unnoticed.
 
 \section{SOFIA Imager Pipeline}
 
-In addition to the science instruments, SOFIA operated three tracking cameras, which recorded images of the sky in the field of the telescope. These images were saved in a proprietary \texttt{.ark} format. The SOFIA Imager Pipeline, which is a new software component that was not part of the original mission, extracts all images to FITS format and adds relevant housekeeping data to the headers, including a world coordinate system (WCS), observatory status information, and observing parameters such as the chop beam geometry.
+SOFIA operated three tracking cameras, which recorded images of the sky in the field of the telescope. These images were saved in a proprietary \texttt{.ark} format. The SOFIA Imager Pipeline, which is a new software component that was not part of the original mission, extracts all images to FITS format and adds relevant housekeeping data to the headers, including a world coordinate system (WCS), observatory status information, and observing parameters such as the chop beam geometry.
 
-Where possible, the pipeline also performs a plate solve on the images in order to verify and, if necessary, correct the pointing information of the telescope. The SDC makes all imager data available to the community in FITS format, and these products will be integrated into the public SOFIA archive.
+Where possible, the pipeline also performs a plate solve on the images in order to improve or, if necessary, correct the pointing information of the telescope. The SDC makes all imager data available to the community in FITS format, and these products will be integrated into the public SOFIA archive.
 
-The pipeline was initially written by telescope and camera experts rather than by software engineers. Here, the collaborative model is particularly visible: code reviews and guidance by experienced software engineers improve the structure and robustness of the software, while the domain experts remain the owners of the scientific methods. We use the same Git workflows as in the Redux project, and we found that the developers are motivated to dive into areas outside of their original expertise. A visible product of this effort is the RE:Flight tool, a GUI to show SOFIA Imager pictures with sophisticated timeframe selection and metadata visualization (Figure \ref{P604_f1}).
-
-\articlefigure[width=0.7\textwidth]{P604_f1}{P604_f1}{Screenshot of SOFIA Imager preview tool RE:flight}
+The pipeline is primarily developed by telescope and camera experts rather than by software engineers. Here, the collaborative model is particularly visible: code reviews and guidance by experienced software engineers improve the structure and robustness of the software, while the domain experts remain the owners of the scientific methods. We use the same Git workflows as in the Redux project, and we found that the developers are motivated to dive into areas outside of their original expertise. A visible product of this effort is the RE:Flight tool, a GUI to show SOFIA Imager pictures with sophisticated timeframe selection and metadata visualization (Figure \ref{P604_f1}).
+\articlefigure[width=0.7\textwidth]{P604_f1}{P604_f1}{Screenshot of SOFIA RE:Flight FITS browser for imager data}
 
 
 \section{ATRAN\_WEB for ATRAN\_SDC}
 
-ATRAN\_WEB (Figure \ref{P604_f2} is a web application for the calculation of atmospheric transmission spectra, available at \url{https://atran.sofiadatacenter.de}. It replaces the discontinued NASA ATRAN web interface and ensures continued access to atmospheric transmission calculations for infrared astronomy, for airborne as well as ground-based observations. IT uses ATRAN\_SDC as backend, a modified version of Steve Lord's original ATRAN. A detailed description is given in the companion contribution by A.~Bryant \citep{P809_adassxxxv}.
+ATRAN\_WEB is a web application for the calculation of atmospheric transmission spectra, available at \url{https://atran.sofiadatacenter.de}. It replaces the discontinued NASA ATRAN web interface and ensures continued access to atmospheric transmission calculations for infrared astronomy, for airborne as well as ground-based observations. IT uses ATRAN\_SDC as backend, a modified version of Steve Lord's original ATRAN. A detailed description is given in the companion ADASS 2026 contribution by A.~\citet{P809_adassxxxv}.
+%\articlefigure[width=0.6\textwidth]{P604_f2}{P604_f2}{Screenshot of ATRAN\_WEB}
 
-\articlefigure[width=0.7\textwidth]{P604_f2}{P604_f2}{Screenshot of ATRAN\_WEB}
-
-The development of this service illustrates two challenges. First, the initial version of the web application was created with the help of AI-assisted (``vibe'') coding. It worked as a prototype, but it was not fit to be used as a public-facing web service. Second, requests from users with niche requirements led to feature creep. We responded with manual code and security reviews of the whole application, and we moved feature requests into isolated discussions in GitHub issues and pull requests. This makes the decisions transparent and allows us to weigh the benefit for the community against the maintenance burden of each new feature.
+The development of this service illustrates two challenges. First, the initial version of the web application was created with the help of AI-assisted (``vibe'') coding, which did not meet requirements to be used as a public-facing web service. Second, requests from users with niche applications led to feature creep. We responded with manual code and security reviews of the code.  Feature requests are discussed in in GitHub issues and pull requests. This makes the decisions transparent and allows us to weigh the benefit for the community against the maintenance burden of each new feature.
 
 
 \section{SDC Virtual Observatory}
 
 The SDC aims to host all SOFIA data in a searchable archive that complies with the standards of the International Virtual Observatory Alliance (IVOA). This will enable the discovery and use of SOFIA data together with data from other astronomical archives. We use the GAVO Data Center Helper Suite (DaCHS)
 \citep{36239_adassxxiii}
-as the server software. The host is online at \url{https://vo.sofiadatacenter.de}, but no public services are offered yet.
+as the server software. The host is online\footnote{\url{https://vo.sofiadatacenter.de}}, but the public services are still rudimentary.
 
-The main challenges are the large and heterogeneous source dataset, the complex relations and metadata structure of SOFIA observations, and the complex setup of the resource descriptors that are needed for the data ingestion. To meet them, dedicated science instrument experts work together with software engineers, who have the tools to automate and test the ingestion. In addition, we receive direct support from the upstream software provider, the Astronomisches Rechen-Institut (ARI) in Heidelberg.
+The main challenges are the large and heterogeneous source dataset, the complex relations and metadata structure of SOFIA observations, and the complex setup of the resource descriptors that are needed for the data ingestion. To meet them, dedicated science instrument experts work together with software engineers. In addition, we receive direct support from the upstream software provider, the Astronomisches Rechen-Institut (ARI) in Heidelberg.
 
-\section{Collaborative Practices}
-
-Although the four projects differ in size and purpose, the challenges are similar: the software was written for a different purpose or by a different group of people, it depends on a changing ecosystem, and the knowledge about instruments and data is spread over several people. The following practices have been useful across all projects.
-
-\begin{itemize}
-\item \textbf{Shared workflows.} All projects use Git-based development with issues, pull requests, and code reviews, which makes decisions traceable and lowers the barrier for new team members.
-\item \textbf{Automated testing.} CI/CD with a large unit test suite protects the scientific results against changes in the code and in its dependencies.
-\item \textbf{Pairing of expertise.} Instrument and science experts are paired with software engineers, and each side learns about the field of the other.
-\item \textbf{Critical review of generated code.} Where AI-assisted coding was used, manual code and security reviews are required before a tool is made public.
-\item \textbf{Persistent and open products.} Open repositories, documentation, and citable publication of calibration files and data products through DaRUS and the VO make the results reproducible for the community.
-\end{itemize}
 
 \section{Summary and Outlook}
 
-The SDC combines collaborative team building, open software development, reproducible data publication, and community-oriented services to preserve the legacy of SOFIA. The practices described here allow software and expertise from an operational observatory to evolve into a sustainable infrastructure that serves the astronomical community well beyond the lifetime of the original mission. The next steps are the integration of the imager products into the public SOFIA archive and the opening of the SDC Virtual Observatory for public services.
+Although these four presented projects differ in size and purpose, the challenges are similar: the software was written for a different purpose or by a different group of people, it depends on a changing ecosystem, and the knowledge about instruments and data is spread over several people.
 
+%\begin{itemize}
+%\item \textbf{Shared workflows.}
+All projects use Git-based development with issues, pull requests, and code reviews, which makes decisions traceable and lowers the barrier for new team members.
+%\item \textbf{Automated testing.}
+CI/CD with a unit test suite protects the scientific results against changes in the code and in its dependencies.
+%\item \textbf{Pairing of expertise.}
+Instrument and science experts are paired with software engineers, and each side learns about the field of the other.
+%\item \textbf{Critical review of generated code.}
+Where AI-assisted coding was used, manual code and security reviews are required before a tool is made public.
+%\item \textbf{Persistent and open products.}
+Open repositories, documentation, and citable publication of calibration files and data products through DaRUS and the VO make the results reproducible for the community.
+%\end{itemize}
+
+The practices described here allow software and expertise from an operational observatory to evolve into a sustainable infrastructure that serves the astronomical community well beyond the lifetime of the original mission. The next steps are the integration of the science instrument and imager products into the public SOFIA archive and the opening of the SDC Virtual Observatory for public services.
+
+
+
+\acknowledgements The SDC is funded by the DLR Space Administration
+under grant number FKZ 50OK2404. The SDC would like to thank the
+dedicated members of the SOFIA team as well as all the science
+instrument teams for creating an excellent data and software
+foundation.
+Anthropic Claude 5.5 Sonnet was used to assist with language editing and structuring of this paper. All content originates from the authors, who take full responsibility for the paper.
 
 \bibliography{P604}  % For BibTex
 
