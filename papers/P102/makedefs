@@ -2,6 +2,6 @@
 P = P102
 V = 1
 A = McCormick
-E = you@example.edu
+E = kmccor23@jh.edu
 # your figures, named P102_f1.eps, P102_f2.png, ...
 FIGS = $(filter-out P102_inc.tex,$(wildcard P102_*))
