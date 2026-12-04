@@ -100,19 +100,19 @@ Wolfgang Kausch,$^5$ Jessica Pilling,$^5$ Patrick Aschenbrenner,$^5$ and Thomas 
 
     METIS \citep{brandl2021} is among the first instruments to take advantage of this.
     Instead of delivering a standalone pipeline in Python, our team decided to abstract away all the reusable
-    components (data flow, I/O, base classes for recipes and data items),
-    and only then implement the METIS pipeline as a module on top of them.
+    components (data flow, I/O, base classes for recipes and data items) into a software framework,
+    and then implement the METIS pipeline as a module.
 
-    The result is a framework named \emph{Pypsmith}.\footnote{\url{https://github.com/AstarVienna/METIS_Pipeline}}
+    The framework is named \emph{Pypsmith}.
     It stays fully compatible with the ESO ecosystem: the pipelines built with it run under EDPS and PyEsoRex
-    without any adaptation on the ESO side, and PyCPL and PyHDRL functions are used wherever they
+    without any adaptation on the ESO side, and PyCPL and PyHDRL functions can be used wherever they
     provide the required functionality.
 
-    Python is a good fit wherever flexibility, conciseness and deeper abstraction outweigh its
+    Python is preferred where flexibility, conciseness and deeper abstraction outweigh its
     lower raw performance. Managing the data flow, dealing with I/O and processing metadata all
-    benefit greatly, while intensive computations are offloaded. Algorithms can be integrated
-    at whichever level suits them: pure Python for prototyping,
-    NumPy where detector data vectorise naturally (typically 10--100 times faster than pure Python),
+    benefit greatly, while intensive computations are offloaded.
+    Algorithms can be integrated at whichever level suits them: pure Python for prototyping,
+    NumPy where data vectorise naturally (typically 10--100 times faster than pure Python loops),
     PyCPL and PyHDRL wherever the functionality exists, and finally C
     where NumPy is still too slow or where existing C code can be reused.
 
@@ -192,7 +192,7 @@ class MetisLmImgBasicReduceImpl(BandLmMixin, Detector2rgMixin,
 \end{verbatim}
     }
     \caption{
-        A minimal recipe implementation. The mixins fix the band and the detector, the prefab
+        A minimal recipe implementation. The mixins determine the band and the detector, the prefab
         parent class contributes the master dark, and the entire imperative part is the
         \texttt{process} method. A thin wrapper (not shown) adds the name, synopsis
         and other metadata required by PyEsoRex.
@@ -201,7 +201,7 @@ class MetisLmImgBasicReduceImpl(BandLmMixin, Detector2rgMixin,
 \end{figure}
 
 \section{Introspection}
-    Another advantage of the declarative approach is the ability to generate documentation directly from code.
+    Another advantage of the declarative approach is the ability to generate documentation directly from source.
     This way, it cannot drift from the code and inconsistencies are easier to spot.
     The metadata of recipes and data items are rendered with Jinja2 templates and TikZ into recipe cards,
     flowcharts (Figure~\ref{fig:flowchart}) and association maps.
@@ -226,7 +226,8 @@ class MetisLmImgBasicReduceImpl(BandLmMixin, Detector2rgMixin,
     The METIS pipeline is well past the skeleton stage and currently defines 45 recipes in
     10 EDPS workflows. Adding further instruments is very welcome and would help
     us cover more potential use cases. Pypsmith is released under
-    the GPLv3 along with all bundled pipelines and is currently published on GitHub as \texttt{METIS\_Pipeline}.
+    the GPLv3 along with all bundled pipelines and is currently published on GitHub
+    as \texttt{METIS\_Pipeline}.\footnote{\url{https://github.com/AstarVienna/METIS_Pipeline}}
 
 % \acknowledgements TODO: funding and people to thank (keep on the same line as the command).
 
