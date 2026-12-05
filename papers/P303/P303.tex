@@ -36,6 +36,7 @@
 % See ASPmanual2010.pdf 2.1.4  and ManuscriptInstructions.pdf for more details
 \markboth{Stenborg}{BIAS (Bias Images As Syntax): An AI Co-designed Esolang}
 
+\raggedbottom
 \begin{document}
 
 \title{BIAS (Bias Images As Syntax): An AI Co-designed Esolang with Python and TypeScript Interpreters}
@@ -68,7 +69,7 @@
 
 
 \begin{abstract}
-BIAS (Bias Images As Syntax) is a novel visual programming language that encodes executable logic within astronomical CCD bias frames stored as FITS images. Inspired by visual and esoteric programming languages, BIAS repurposes the structure and appearance of calibration data as a programming medium, allowing valid astronomical image files to function as programs. Instructions are represented by pixel regions occupying reserved intensity bands, while execution semantics are derived from geometric relationships between opcode and operand regions. The language supports scalar and array data structures, floating-point arithmetic, flow control, and external data supplied through FITS headers and binary-table extensions.
+BIAS (Bias Images As Syntax) is a novel visual programming language that encodes executable logic within astronomical CCD bias frames stored as FITS images. Inspired by visual and esoteric programming languages, BIAS repurposes astronomical calibration data as a programming medium. That allows valid astronomical image files to function as programs, while remaining compatible with existing FITS tools. Instructions are represented by pixel regions occupying reserved intensity bands, while execution semantics are derived from geometric relationships between opcode and operand regions. The language supports scalar, array and table data structures, floating-point arithmetic, flow control, and external data supplied through FITS headers and binary-table extensions.
 
 BIAS was developed as an exploratory project investigating both unconventional programming and the practical capabilities of contemporary AI-assisted software engineering workflows. The language design, interpreter implementation, and supporting tooling were co-developed through conversational interaction with Microsoft Copilot, providing an opportunity to evaluate the effectiveness of widely accessible consumer AI systems in the creation of a novel programming language. Beyond its value as an esoteric language, BIAS may provide a useful benchmark for assessing AI reasoning on unfamiliar programming abstractions, where successful program generation requires understanding newly defined computational rules rather than relying on established programming patterns. The work demonstrates how widely-used astronomical data formats can be repurposed for creative computing while also serving as a case study in human-AI collaborative software development.
 \end{abstract}
@@ -77,33 +78,36 @@ BIAS was developed as an exploratory project investigating both unconventional p
 % out, and need to be on separate lines. Eventually, they will be automatically uncommented
 % and used to generate entries in the Subject Index at the end of the Proceedings volume.
 % Don't leave these in! - replace them with ones relevant to your paper.
-%\ssindex{FOOBAR!conference!ADASS 2019}
-%\ssindex{FOOBAR!organisations!ASP}
+%\ssindex{Artificial intelligence}
+%\ssindex{calibration!bias frames}
+%\ssindex{computer languages}
+%\ssindex{data formats!FITS}
 
 % These lines show examples of ASCL index entries. At this stage these have to commented
 % out, and need to be on separate lines. Eventually, they will be automatically uncommented
 % and used to generate entries in the ASCL Index at the end of the Proceedings volume.
 % The ascl.py command will scan your paper on possible code names.
 % Don't leave these in! - replace them with ones relevant to your paper.
-%\ooindex{FOOBAR, ascl:1101.010}
-
 
 \section{Introduction}
-BIAS (Bias Images As Syntax) is a new programming language that encodes logic as CCD bias frames. Inspired by Piet \citep{2024MinMa..34.S139B}, BIAS was created as an exercise in experimental visual programming. It can be used for general-purpose programming, but is classified here as an esoteric programming language (esolang) due to its unconventional visual syntax. The language was developed with assistance from Microsoft Copilot.
+BIAS (Bias Images As Syntax) is a new programming language that encodes logic as CCD bias frames. Partly inspired by Piet \citep{2024MinMa..34.S139B}, BIAS emerged from a spontaneous synthesis of interests in astronomy, visual programming and programming language implementation. It can be used for general-purpose programming, but is classified here as an esoteric programming language (esolang) due to its unconventional visual syntax. The language was developed with assistance from Microsoft Copilot.
 
-BIAS was not intended to be a parody (e.g., \textsc{INTERCAL}), a work of software art (e.g., Piet), or a deliberate obfuscation (e.g., MALBOLGE) \citep{2005DAC..conf..144M, 2012CPCA.book..235M, 2020SIHIRbook..691D}. Any aesthetic appeal was intended to be conceptual, in the creatively novel combination of visual programming and optical astronomy calibration.
+BIAS was not intended to be a parody (e.g., \textsc{INTERCAL}), a work of visual software art (e.g., Piet), or a deliberate obfuscation (e.g., MALBOLGE) \citep{2005DAC..conf..144M, 2012CPCA.book..235M, 2020SIHIRbook..691D}. Any aesthetic appeal was intended to be conceptual, in the creatively novel combination of visual programming and optical astronomy calibration. It is acknowledged that such conceptuality could be itself considered an artistic mode \citep{2021EPDAPbook...62T}.
 
-More practically, BIAS was a low-stakes project for testing the capabilities of 2026-era AI tools for software engineering. In particular, it tested the capabilites of a pre-configured, \textit{free} AI tool, Microsoft Copilot. That class of AI tool needs no investment of time or money before use, in contrast to locally-trained large language models or fee-based services.
+More practically, BIAS was a low-stakes project for testing the capabilities of 2026-era AI tools for software engineering. In particular, it tested the capabilities of a pre-configured, \textit{free} AI tool, Microsoft Copilot. Such tools are readily accessible to a broad user community and require little setup prior to use.
 
 \section{Methods}
 \subsection{Program Structure}
-BIAS runs on FITS files with a 16-bit ($0\textrm{--}65\,535$) intensity range. Reserved bands in the intensity range are treated as BIAS syntax. Other pixels are ignored as background data. BIAS instructions comprise pixel regions of common mean pixel intensity.
+BIAS runs on FITS files with a 16-bit ($0\textrm{--}65\,535$) intensity range. Reserved bands in the intensity range are treated as BIAS syntax. Other pixels are ignored as background data. BIAS instructions are reconstructed from pixel regions whose mean intensities encode opcode and operand values.
 
-An example BIAS program is shown in Figure \ref{bias-fig-1}. BIAS programs are intended to resemble, and store information, like CCD bias frames. BIAS programs are even valid astronomical FITS files, compatible with tools like SAOImageDS9 and fv.
+An example BIAS program is shown in Figure \ref{bias-fig-1}. BIAS programs are intended to resemble CCD bias frames, while simultaneously storing executable information. BIAS programs are even valid astronomical FITS files, compatible with tools like SAOImageDS9 and fv.
 
-BIAS supports scalar and array data structures. Its instruction set facilitates flow control, and arithemtic and vector operations with native floating-point support. Floating-point support exists in some visual esolangs (e.g., Floater), but not all (e.g., Piet).
+BIAS supports scalar, array and table data structures. Its instruction set facilitates flow control, arithmetic and vector operations with native floating-point support. Floating-point support exists in some visual esolangs (e.g., Floater), but not all (e.g., Piet).
 
-\articlefigure[width=0.6\textwidth]{P303_f1.eps}{bias-fig-1}{BIAS program that reads two floating point values from a data sidecar and sums them. The floating point addition performed is $100.0 + 17.0 = 117.0$.}
+% Figure 1, EPS version.
+\articlefigure[width=0.6\textwidth]{P303_f1.eps}{bias-fig-1}{In BIAS, programs are images. This $30\times15$ greyscale image reads two floating-point values from a data sidecar, and computes $100.0 + 17.0 = 117.0$.}
+% Figure 1, alternate PNG version, if desired.
+%\articlefigure[width=0.6\textwidth]{P303_f1.png}{bias-fig-1}{In BIAS, programs are images. This $30\times15$ greyscale image reads two floating-point values from a data sidecar, and computes $100.0 + 17.0 = 117.0$.}
 
 \subsubsection{Hybrid Data Sidecar}
 BIAS programs support two data sidecars. FITS ASCII headers provide simple key-value data and metadata. A \textit{BIASDATA} BINTABLE extension provides bulk numerical input such as constants, arrays and tables.
@@ -114,32 +118,38 @@ Opcodes specify operations. Operands provide instruction parameters. BIAS progra
 \subsection{Program Execution}
 
 \subsubsection{Region Detection}
-BIAS scans FITS images top-to-bottom and left-to-right. Background pixels are skipped. A 4-connectivity flood fill bounds each instruction region. Region extent and centroid are calculated, and the region classified as an opcode or operand. Scanning continues until all instruction regions have been identified.
+BIAS scans FITS images top-to-bottom, left-to-right. Background pixels are skipped. A 4-connectivity flood fill bounds each instruction region. Region extent and centroid are calculated, and the region classified as an opcode or operand. Scanning continues until all instruction regions have been identified.
 
 \subsubsection{Instruction Construction}
 Each BIAS opcode and operand has a dedicated mean region intensity band. Opcode regions may have associated operand regions. E.g., $100 + 17$ may use an ADD opcode and two operand regions.
 
-Associating operands to opcodes is done by adjacency. A one-pixel gap associates an operand with an opcode. To avoid ambiguity, regions may not directly abut one another.
+Associating operands with opcodes is performed using stride-2 4-connectivity. These connectivity relationships form a region graph from which instructions are reconstructed. To avoid ambiguity, regions may not directly abut one another.
 
-Operands are positional parameters for opcodes. Ordering is determined geometrically. Operands are ordered by the clockwise angular displacement of their centroids, measured from the positive x-axis centred on the opcode centroid.
+Operands are positional parameters for opcodes. Ordering is determined geometrically. Operands are ordered by the clockwise angular displacement of their centroids, measured from the positive x-axis centred on the opcode centroid. Figure \ref{bias-fig-2} demonstrates this graphically.
 
 Opcodes and their ordered operands are then saved as BIAS Instructions.
+
+% Figure 2, EPS version.
+\articlefigure[width=0.6\textwidth]{P303_f2.eps}{bias-fig-2}{An opcode appears as a central pixel region encircled by satellite operand regions. The operands are ordered clockwise, using angular offsets measured from the positive x-axis of a Cartesian plane whose origin lies at the opcode centroid.}
+% Figure 2, alternate PNG version, if desired.
+%\articlefigure[width=0.6\textwidth]{P303_f2.png}{bias-fig-2}{An opcode appears as a central pixel region encircled by satellite operand regions. The operands are ordered clockwise, using angular offsets measured from the positive x-axis of a Cartesian plane whose origin lies at the opcode centroid.}
 
 \subsubsection{Execution Pointer}
 BIAS maintains an execution pointer that traverses program pixels. Pointer state includes the current pixel, active region and traversal direction.
 
-The entry opcode is the region whose centroid is nearest the image's top-left corner. Ties are resolved using the operand-ordering geometry.
+The entry opcode is selected as the opcode region nearest the image's top-left corner. Ties are resolved using the same geometric ordering rules applied to operand regions.
 
-After executing the entry instruction, the execution pointer traverses the image. Instructions execute when opcode regions are encountered. Flow may be altered by traversal-direction changes or JUMP instructions. Execution halts at the image boundary.
+After executing the entry instruction, the execution pointer traverses the image. Instructions execute when opcode regions are encountered. Flow may be altered by JUMP and CJUMP instructions. Execution halts at the image boundary.
 
 \section{AI Co-design}
-BIAS was conceived by the author and developed with assistance from the Microsoft Copilot desktop application. Conversational engineering was used to develop architectural elements and associated source code. Microsoft Copilot is freely available to anyone with a Microsoft account.
+BIAS was conceived by the author and developed with conversationally engineered assistance from the Microsoft Copilot desktop application. Copilot contributed to architectural exploration, implementation planning, code generation, refactoring, documentation drafting and test design. Microsoft Copilot is freely available to anyone with a Microsoft account.
 
 \section{Discussion and Conclusion}
-AI systems can struggle to generate working esolang programs \citep{2025Onwrdconf..213S}. Performance on BIAS programgeneration
-tasks may help distinguish between AI systems capable of reasoning about novel programming scenarios and those that rely on memorised patterns or retrieval-augmented generation.
+Esolangs can have novel semantics, to which AI systems have little or no exposure during training. AI systems can therefore struggle to generate working esolang programs \citep{2025Onwrdconf..213S}. Performance on BIAS program generation tasks may help distinguish between AI systems capable of reasoning about novel programming scenarios and those that rely on memorised patterns or retrieval-augmented generation. Because BIAS is new, successful program generation requires acquisition and application of language rules that are unlikely to have appeared in AI model training data.
 
-BIAS is available at \url{github.com/tstenborg/bias-images-as-syntax}.
+Whether BIAS is best understood as an esolang, a conceptual artifact, an AI-aided software engineering case study, or some combination thereof, is left to the reader. BIAS is available at:
+
+\url{https://github.com/tstenborg/bias-images-as-syntax}
 
 %\acknowledgements The ASP would like to thank the dedicated researchers who are publishing with the ASP.  It will make things a lot easier if you keep this text on the same line as the \verb"\acknowledgements" command. Place it just before the bibliography. It's optional of course.
 
