@@ -133,7 +133,7 @@ BIAS maintains an execution pointer that traverses program pixels. Pointer state
 
 The entry opcode is selected as the opcode region nearest the image's top-left corner. Ties are resolved using the same geometric ordering rules applied to operand regions.
 
-After executing the entry instruction, the execution pointer traverses the image. Instructions execute when opcode regions are encountered. Flow may be altered by JUMP and CJUMP instructions. Execution halts at the image boundary.
+After executing the entry instruction, the pointer advances pixel-by-pixel along its current direction, executing instructions upon entering new opcode regions. Flow may be altered by JUMP and CJUMP instructions. Execution halts at the image boundary.
 
 \section{AI Co-design}
 BIAS was conceived by the author and developed with conversationally engineered assistance from the Microsoft Copilot desktop application. Copilot contributed to architectural exploration, implementation planning, code generation, refactoring, documentation drafting and test design. Microsoft Copilot is freely available to anyone with a Microsoft account.
@@ -143,7 +143,7 @@ Esolangs can have novel semantics, to which AI systems have little or no exposur
 
 Whether BIAS is best understood as an esolang, a conceptual artifact, an AI-aided software engineering case study, or some combination thereof, is left to the reader.
 
-BIAS and supporting documentation (language specification, execution model, file format) are available from GitHub at:
+BIAS and supporting documentation, including the formal language specification, execution model and file format specification, are available from GitHub at:
 
 \url{https://github.com/tstenborg/bias-images-as-syntax}
 
