@@ -134,7 +134,7 @@ Over time, this effort has evolved into a collaborative software engineering pro
 
 \section{SOFIA Redux}
 
-SOFIA Redux is the data reduction suite for five SOFIA science instruments. It originates from the pipelines that were developed during the mission, which were unified behind a common interface \citep{37356_adassxxiv}. The SDC continues the development of this legacy code base, and a first overview of this work was presented at ADASS 2025 \citep{greiner_adassxxxv}. For recent enhancements of the FIFI-LS reduction, see \citet{30_adassxxxv}.
+SOFIA Redux is the data reduction suite for five SOFIA science instruments. It originates from the pipelines that were developed during the mission, which were unified behind a common interface \citep{37356_adassxxiv}. The SDC continues the development of this legacy code base, and a first overview of this work was presented at ADASS XXXV \citep{greiner_adassxxxv}. For recent enhancements of the FIFI-LS reduction, see \citet{30_adassxxxv}.
 
 The code is publicly available in a repository on GitHub\footnote{\url{https://github.com/SOFIA-Data-Center/sofia_redux}} and is released with a persistent identifier \citep{redux_152}.
 
@@ -143,7 +143,7 @@ This provides persistent, citable access to the files that are needed to reprodu
 
 Maintaining Redux poses two main challenges. First, the code was not written by the current team, and it is a large legacy code base. Second, it depends on community libraries such as NumPy \citep{numpy} and Astropy \citep{astropy:2013,astropy:2018,astropy:2022}, whose application programming interfaces (APIs) evolve over time. Without active maintenance, this ``software drift'' gradually breaks a pipeline, even if its own code does not change.
 
-We address both problems with established software engineering practices. A continuous integration and deployment (CI/CD) system runs a large unit test suite based on pytest, so that the effect of an updated dependency or a code change becomes visible immediately. Changes follow a common Git-based workflow with reviews. In addition, individual reduction modules have designated science instrument experts, who can judge whether a change in the output is a regression or an intended improvement. Together, these measures allow engineers to modernise the code without changing the scientific results unnoticed.
+We address both problems with established software engineering practices. A continuous integration and deployment (CI/CD) system runs a large unit test suite based on pytest, so that the effect of an updated dependency or a code change becomes visible immediately. Changes follow a common Git-based workflow with reviews. In addition, individual reduction modules have designated science instrument experts, who can judge whether a change in the output is a regression or an intended improvement. Together, these measures allow engineers to modernise the code without negatively impacting the quality of the scientific results.
 
 \section{SOFIA Imager Pipeline}
 
@@ -157,10 +157,10 @@ The pipeline is primarily developed by telescope and camera experts rather than 
 
 \section{ATRAN\_WEB for ATRAN\_SDC}
 
-ATRAN\_WEB is a web application for the calculation of atmospheric transmission spectra, available at \url{https://atran.sofiadatacenter.de}. It replaces the discontinued NASA ATRAN web interface and ensures continued access to atmospheric transmission calculations for infrared astronomy, for airborne as well as ground-based observations. IT uses ATRAN\_SDC as backend, a modified version of Steve Lord's original ATRAN. A detailed description is given in the companion ADASS 2026 contribution by A.~\citet{P809_adassxxxv}.
+ATRAN\_WEB is a web application for the calculation of atmospheric transmission spectra, available at \url{https://atran.sofiadatacenter.de}. It replaces the discontinued NASA ATRAN web interface and ensures continued access to atmospheric transmission calculations for infrared astronomy, for airborne as well as ground-based observations. It uses ATRAN\_SDC as backend, a modified version of Steve Lord's original ATRAN. A detailed description is given in the companion ADASS 2026 contribution by A.~\citet{P809_adassxxxv}.
 %\articlefigure[width=0.6\textwidth]{P604_f2}{P604_f2}{Screenshot of ATRAN\_WEB}
 
-The development of this service illustrates two challenges. First, the initial version of the web application was created with the help of AI-assisted (``vibe'') coding, which did not meet requirements to be used as a public-facing web service. Second, requests from users with niche applications led to feature creep. We responded with manual code and security reviews of the code.  Feature requests are discussed in in GitHub issues and pull requests. This makes the decisions transparent and allows us to weigh the benefit for the community against the maintenance burden of each new feature.
+The development of this service illustrates two challenges. First, the initial version of the web application was created with the help of AI-assisted coding, which did not meet requirements to be used as a public-facing web service. Second, requests from users with niche applications led to feature creep. We responded with manual code and security reviews of the code.  Feature requests are discussed in GitHub issues and pull requests. This makes the decisions transparent and allows us to weigh the benefit for the community against the maintenance burden of each new feature.
 
 
 \section{SDC Virtual Observatory}
@@ -174,7 +174,7 @@ The main challenges are the large and heterogeneous source dataset, the complex 
 
 \section{Summary and Outlook}
 
-Although these four presented projects differ in size and purpose, the challenges are similar: the software was written for a different purpose or by a different group of people, it depends on a changing ecosystem, and the knowledge about instruments and data is spread over several people.
+Although these four presented projects differ in size and purpose, the challenges are similar: the software is written by a diverse group of former and current teams, it depends on a changing ecosystem, and the knowledge about instruments and data is spread over several people.
 
 %\begin{itemize}
 %\item \textbf{Shared workflows.}
