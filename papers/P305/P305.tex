@@ -16,22 +16,66 @@
 %\aindex{Mosheva,~T.}
 
 \begin{abstract}
-The ground system for NASA's NEO Surveyor mission at Caltech/IPAC uses a heavily partitioned PostgreSQL database and Python tooling. This poster describes practical experience using large language models for code review, library migrations, schema and query design, and moving application database access to a stored-procedure API. The engineer defines the task, selects relevant context, and verifies each proposal. Controlled tests showed that AI can detect problems in application code but can also produce incorrect results when important context is missing. The poster presents a workflow in which AI drafts solutions, tests provide evidence, and the engineer decides what to implement.
+The survey data system for NASA’s NEO Surveyor mission at Caltech/IPAC uses PostgreSQL with partitioned tables and Python tooling. We describe practical experience using large language models for code review, library migrations, schema and query design, and preparing changes to move application database access to a stored-procedure API. The engineer defines the task, selects relevant context, and verifies each proposal. Our experience showed that AI can detect problems in application code but can also produce incorrect results when important context is missing. We present a workflow in which AI drafts solutions, tests provide evidence, and the engineer decides what to implement.
 \end{abstract}
 
 %\ssindex{Artificial intelligence}
 %\ssindex{databases}
 
 \section{Engineering Context}
-TBD
+The Near-Earth Object (NEO) Surveyor mission is a NASA Observatory designed to discover and characterize asteroids and comets. Its primary goal is to detect most near-Earth objects larger than 140 m in diameter during its five-year infrared survey. The survey is also expected to detect smaller objects, including some as small as about 10 m \citep{mainzer2023neosurveyor}.
+
+The mission's survey data system at Caltech/IPAC uses a transactional PostgreSQL database to manage survey data. Approximately one million new rows are expected to be added across its tables each day. We chose to partition large tables to maintain query performance as the volume of survey data grows.
+
+We used large language models (LLMs) to analyze code, assist with library migration, and review database schemas and queries. We also used LLMs to prepare the changes required to move one application’s database access to a stored-procedure API. The API is intended to give different applications a common, secure way to access PostgreSQL. It also aims to simplify maintenance by keeping database access logic in one place.
 
 \section{From Proposal to Verified Change}
-TBD
+
+We defined each task and selected the relevant context, including application code, database schemas, constraints, and examples of expected results. We primarily used Anthropic’s Claude Code with Claude Sonnet (versions 3–5) and Claude Opus (versions 4–5). The context depended on the task and was refined when the model’s assumptions revealed missing information.
+
+We developed a step-by-step plan with the model and asked it to record
+its actions and findings in a work log. Checkpoints provided
+opportunities to review intermediate results and clarify requirements.
+The log documented the actions and findings leading to each proposal.
+
+We asked the model to state its assumptions and identify missing
+information alongside each proposed query, patch, or review finding.
+Figure~\ref{fig:workflow} illustrates why exact schema definitions matter.
+A model may suggest \texttt{objectid} for a column defined as
+\texttt{\char34{}ObjectID\char34{}}. PostgreSQL treats these as different
+identifiers, so the proposed query fails. We used the actual schema,
+specifications, and implementation to resolve questions about names
+and intended behavior. Ambiguity and missing information are also
+documented challenges in text-to-SQL research
+\citep{dong-etal-2025-practiq}.
+
+\articlefigure{P305_f1.png}{fig:workflow}{Engineer-controlled workflow for
+LLM-assisted database changes. The inset illustrates a mismatch between
+a proposed column name and the actual schema. Adapted from the
+ADASS XXXVI conference poster.}
+
+Sandbox testing provided evidence for evaluating the proposals. The checks depended on the task: comparing query results with expected values, inspecting query plans when performance mattered, and testing proposed procedures and wrappers. For partitioned tables, query plans can show which partitions PostgreSQL scans for a given interval. Representative API calls can check returned values, result structure, and boundary cases. We used the available evidence to decide whether a proposal needed revision or further testing. In our experience, LLM assistance reduced the time spent searching documentation and checking syntax and API usage. Similar uses of AI programming assistants have been reported by citet{liang2024assistants}. These benefits were apparent in day-to-day work, although their effect on overall productivity was difficult to measure objectively.
+
 
 \section{Examples and Observations}
-TBD
+
+The reviewed queries came from several applications and accessed both partitioned and non-partitioned tables, including joins across multiple tables. The review focused on query structure, unnecessary full table scans, and opportunities to improve performance.
+
+The model analyzed the application code alongside a previously prepared inventory of queries and example results. Based on this analysis, it proposed stored procedures and wrappers for calling them from the applications. We reviewed and tested the proposed procedures and wrappers. Integration has begun across several components of the mission’s ground data processing system, with substantial work still remaining.
+
+Based on sandbox tests with only a few partitions, the model concluded that partitioning did not require special consideration. These tests did not establish how the queries would perform at the expected database scale. We therefore made the requirement to account for partitioning explicit in the prompt. The model then added filters on the partition keys to its proposed queries so that PostgreSQL could exclude irrelevant partitions from the scans.
 
 \section{Conclusion}
-TBD
+LLMs helped us analyze application code, review database queries, and prepare stored procedures and application wrappers. We reviewed and tested these proposals, and integration has begun across several components of the mission’s ground data processing system. In our experience, LLM assistance reduced the time spent searching documentation and checking syntax and API usage. The work highlighted the importance of accurate schema context, explicit requirements, and interpreting sandbox results in light of the expected database scale. Engineering judgment remained essential in assessing proposals and deciding what required revision or further testing.
+
+
+
+
+\section{AI Assistance Disclosure}
+This manuscript was prepared with the assistance of ChatGPT (OpenAI), a large language model, for drafting technical descriptions based on author-provided information and improving language clarity and readability. The author is responsible for the content and conclusions.
+
+
+\bibliographystyle{asp2021}
+\bibliography{P305}
 
 \end{document}
