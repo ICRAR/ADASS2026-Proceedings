@@ -97,7 +97,7 @@ While there are already many software options for computing wavelength solutions
 In particular, because solar telescopes can easily record spectra of the Sun, \swc{} uses a full solar atlas as its reference spectrum (in contrast to arc lamp line lists commonly used in nighttime astronomy).
 Furthermore, this package explicitly fits the presence of telluric lines in the input spectrum and has parameters to vary their strength and relative Doppler offset.
 
-In addition to capabilities tailored to solar spectra, \swc{} has unique features that make it a useful wavelength-fitter in any context.
+In addition to capabilities more tailored to solar spectra, \swc{} has unique features that make it a useful wavelength-fitter in any context.
 Most importantly is the parametrization of the wavelength solution using the FITS formalism of \citet{greisen}.
 By using this parametrization, the complete wavelength solution can be simply encoded into a FITS header that can be understood natively by common FITS libraries that understand the \verb|AWAV-GRA| spectral type, such as \verb|gWCS| \citep{gwcs} or \verb|wcslib| \citep{wcslib}.
 As a result, non-linear wavelength solutions do \emph{not} require interpolating data onto a linear grid so they can be described with the simpler, linear FITS WCS keys.
