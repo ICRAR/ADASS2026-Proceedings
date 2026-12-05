@@ -37,77 +37,164 @@
 \markboth{Riedel, Taylor, and Polsterer}{Towards Plug-and-Play Machine Learning in Astronomy}
 
 \begin{document}
-
-\title{Towards Plug-and-Play Machine Learning in Astronomy}
-
-% Note the position of the comma between the author name and the 
-% affiliation number.
-% Authors surnames should come after first names or initials, eg John Smith, or J. Smith.
-% Author names should be separated by commas.
-% The final author should be preceded by "and".
-% Affiliations should not be repeated across multiple \affil commands. If several
-% authors share an affiliation this should be in a single \affil which can then
-% be referenced for several author names. If only one affiliation, no footnotes are needed.
-% See ManuscriptInstructions.pdf and ASP's manual2010.pdf 3.1.4 for more details
-\author{Johanna Riedel,$^1$ Mark Taylor,$^2$ and Kai Polsterer$^1$}
-\affil{$^1$HITS gGmbH, Heidelberg, Germany; \email{johanna.riedel@h-its.org}, \email{kai.polsterer@h-its.org}}
-\affil{$^2$University of Bristol, Bristol, United Kingdom; \email{m.b.taylor@bristol.ac.uk}}
-
-% This section is for ADS Processing.  There must be one line per author. paperauthor has 9 arguments.
-\paperauthor{Johanna Riedel}{johanna.riedel@h-its.org}{0009-0009-8504-3037
-}{HITS gGmbH}{Astroinformatics}{Heidelberg}{Baden-W\"{u}rttemberg}{69118}{Germany}
-\paperauthor{Mark Taylor}{m.b.taylor@bristol.ac.uk}{0000-0002-4209-1479}{University of Bristol}{School of Physics}{Bristol}{England}{BS8 1QU}{United Kingdom}
-\paperauthor{Kai Polsterer}{kai.polsterer@h-its.org}{0000-0002-3435-1912}{HITS gGmbH}{Astroinformatics}{Heidelberg}{Baden-W\"{u}rttemberg}{69118}{Germany}
-
-% There should be one \aindex line (commented out) for each author. These are used to
-% build up the author index for the Proceedings. The surname must come first, followed by
-% initials. Note the use of ~ before each initial to control spacing.
-% The \author entries (see above) have surname last. These \aindex entries have
-% surname first.
-% The Aindex.py command willl create them for you after you have constructed the \author
-% The first entry should be the first author, for bold-facing the author index page-reference
-
-%\aindex{Riedel,~J.}
-%\aindex{Taylor,~M.}
-%\aindex{Polsterer,~K.}
-
-
-\begin{abstract}
-As in many other disciplines, also in astronomy Machine Learning (ML) is becoming more and more important. Current workflows often force researchers to repeatedly extract and preprocess data in specific formats for using them in their individual ML tools. We present a concept that extends the International Virtual Observatory Alliance (IVOA) vision of interoperability to ML models. Our goal is to enable an easy integration of ML models into existing astronomical tools. By using standardized model representations such as ONNX \citep{onnxruntime}, our approach enables models to be tested on diverse datasets without significant additional effort. This standardization makes models interchangeable, allows fair comparisons, accelerates iterative development, and simplifies the extension of tools with individual functionalities. Finally, we demonstrate a prototype that integrates various custom-built ML models into the TOPCAT \citep{TOPCAT} software, showcasing practical applications such as automatic classification or redshift estimation.
-\end{abstract}
-
-% These lines show examples of subject index entries. At this stage these have to commented
-% out, and need to be on separate lines. Eventually, they will be automatically uncommented
-% and used to generate entries in the Subject Index at the end of the Proceedings volume.
-% Don't leave these in! - replace them with ones relevant to your paper.
-%\ssindex{FOOBAR!conference!ADASS 2019}
-%\ssindex{FOOBAR!organisations!ASP}
-
-% These lines show examples of ASCL index entries. At this stage these have to commented
-% out, and need to be on separate lines. Eventually, they will be automatically uncommented
-% and used to generate entries in the ASCL Index at the end of the Proceedings volume.
-% The ascl.py command will scan your paper on possible code names.
-% Don't leave these in! - replace them with ones relevant to your paper.
-%\ooindex{FOOBAR, ascl:1101.010}
-
-
-\section{The Template}
-Actual content will follow soon
-
-\newpage
-
-\section{Template Section 2}
-
-\newpage
-
-\section{Template Section 3}
-
-\newpage
-
-
-\bibliography{P218}  % For BibTex
-
-% if we have space left, we might add a conference photograph here. Leave commented for now.
-% \bookpartphoto[width=1.0\textwidth]{foobar.eps}{FooBar Photo (Photo: Any Photographer)}
-
+	
+	\title{Towards Plug-and-Play Machine Learning in Astronomy}
+	
+	% Note the position of the comma between the author name and the 
+	% affiliation number.
+	% Authors surnames should come after first Kontaktnames or initials, eg John Smith, or J. Smith.
+	% Author names should be separated by commas.
+	% The final author should be preceded by "and".
+	% Affiliations should not be repeated across multiple \affil commands. If several
+	% authors share an affiliation this should be in a single \affil which can then
+	% be referenced for several author names. If only one affiliation, no footnotes are needed.
+	% See ManuscriptInstructions.pdf and ASP's manual2010.pdf 3.1.4 for more details
+	\author{Johanna Riedel,$^1$ Mark Taylor,$^2$ and Kai Polsterer$^1$}
+	\affil{$^1$HITS gGmbH, Heidelberg, Germany; \email{johanna.riedel@h-its.org}, \email{kai.polsterer@h-its.org}}
+	\affil{$^2$University of Bristol, Bristol, United Kingdom; \email{m.b.taylor@bristol.ac.uk}}
+	
+	% This section is for ADS Processing.  There must be one line per author. paperauthor has 9 arguments.
+	\paperauthor{Johanna Riedel}{johanna.riedel@h-its.org}{0009-0009-8504-3037
+	}{HITS gGmbH}{Astroinformatics}{Heidelberg}{Baden-W\"{u}rttemberg}{69118}{Germany}
+	\paperauthor{Mark Taylor}{m.b.taylor@bristol.ac.uk}{0000-0002-4209-1479}{University of Bristol}{School of Physics}{Bristol}{England}{BS8 1QU}{United Kingdom}
+	\paperauthor{Kai Polsterer}{kai.polsterer@h-its.org}{0000-0002-3435-1912}{HITS gGmbH}{Astroinformatics}{Heidelberg}{Baden-W\"{u}rttemberg}{69118}{Germany}
+	
+	% There should be one \aindex line (commented out) for each author. These are used to
+	% build up the author index for the Proceedings. The surname must come first, followed by
+	% initials. Note the use of ~ before each initial to control spacing.
+	% The \author entries (see above) have surname last. These \aindex entries have
+	% surname first.
+	% The Aindex.py command willl create them for you after you have constructed the \author
+	% The first entry should be the first author, for bold-facing the author index page-reference
+	
+	%\aindex{Riedel,~J.}
+	%\aindex{Taylor,~M.}
+	%\aindex{Polsterer,~K.}
+	
+	
+	\begin{abstract}
+		In astronomy, likewise to many other disciplines, Machine Learning (ML) has become increasingly important, even before the current Artificial Intelligence (AI) revolution.
+		Current scientific analysis workflows frequently force researchers to repeatedly extract and preprocess data in specific formats for using them in their individual ML tools.
+		We present a novel concept to extends the International Virtual Observatory Alliance (IVOA) vision of interoperability to pretrained ML models.
+		Our goal is to enable an easy integration of ML models into existing astronomical tools, services, and platforms.
+		By using standardized model representations such as ONNX \citep{onnxruntime}, our approach enables models to be tested on diverse datasets without significant additional effort.
+		This standardization makes models interchangeable, allows fair comparisons, accelerates iterative development, and simplifies the extension of tools with individual functionalities.
+		Finally, we present a prototype that integrates various custom-built ML models into TOPCAT \citep{TOPCAT}, showcasing practical tasks such as automatic classification of quasars or redshift estimation.
+	\end{abstract}
+	
+	% These lines show examples of subject index entries. At this stage these have to commented
+	% out, and need to be on separate lines. Eventually, they will be automatically uncommented
+	% and used to generate entries in the Subject Index at the end of the Proceedings volume.
+	% Don't leave these in! - replace them with ones relevant to your paper.
+	%\ssindex{FOOBAR!conference!ADASS 2019}
+	%\ssindex{FOOBAR!organisations!ASP}
+	
+	% These lines show examples of ASCL index entries. At this stage these have to commented
+	% out, and need to be on separate lines. Eventually, they will be automatically uncommented
+	% and used to generate entries in the ASCL Index at the end of the Proceedings volume.
+	% The ascl.py command will scan your paper on possible code names.
+	% Don't leave these in! - replace them with ones relevant to your paper.
+	%\ooindex{FOOBAR, ascl:1101.010}
+	
+	
+	\section{Introduction}
+	Machine learning is now a widely applied approach in astronomy, used to, e.g., classify sources, estimate physical parameters such as photometric redshifts, or find rare objects in large surveys.
+	Yet working with these models remains to be cumbersome: a model is trained in one framework, described in a paper, and at best released as scripts and weight files tied to a specific software stack.
+	Applying this to new data demands an export of the data out of the tool used for exploration, conversion to the model's code interface, running the inference process in a dedicated environment, and finally importing the results back. 
+	This impedes both, the reuse and the independent validation of published models.
+	
+	Astronomy has solved a closely related problem before: thanks to the standards of the IVOA, information represented by, e.g., tables, images, and spectra can easily be shared between archives and tools.
+	We argue that ML models should be treated the same way, as interoperable, self-describing resources that are published alongside papers and plugged directly into the tools, astronomers already use.
+	Below we outline this concept, present a prototype in TOPCAT, and discuss the next steps.
+	
+	\section{Concept: Interoperable Machine Learning Models}
+	\label{sec:concept}
+	Plug-and-play ML requires a model representation that is independent of the training framework.
+	The Open Neural Network Exchange \citep[ONNX;][]{onnx}, an open-source project hosted by the Linux Foundation, provides this by defining a common set of operators and a common file format.
+	A model trained in, e.g., PyTorch \citep{pytorch} can be exported to a single \texttt{.onnx} file and executed from other languages via runtimes such as ONNX Runtime \citep{onnxruntime}, which offers bindings for Python, C/C++, Java and JavaScript, among others.
+	
+	Our vision is a culture in which models are published in an interoperable representation, together with the papers describing them, enabling others to import and utilize them.
+	The proposed concept bears four main advantages:
+	\begin{enumerate}
+		\item \emph{Interchangeability:} models can be selected according to the user's needs and preferences; same models can be used in different applications.
+		\item \emph{Comparisons and Reproducibility:} models from different researchers can be evaluated under the same conditions, without the necessity of re-implementing them or accessing the data they had been trained on.
+		\item \emph{Accelerated development:} the time between publication of a new model and its application is decreased, and by having a larger community using, checking, and benchmarking, helps to find weaknesses, feed them back, and thereby help to further improve them.
+		\item \emph{Extensible tools:} a specific ML functionality missing in your preferred tool or workflow is no longer an issue because of the plug-and-play concept of models as extensions.
+	\end{enumerate}
+	
+	\section{Prototype: Running ONNX Models in TOPCAT}
+	\label{sec:prototype}
+	
+	To test the concept, we added ONNX model execution to TOPCAT \citep{TOPCAT}, a widely used interactive tool for exploring tabular data.
+	
+	\paragraph{Example Model} Our test model predicts the redshifts of quasars based on their $u,g,r,i,z$ photometry and was trained on data from SDSS Data Release 19 \citep{SDSSDR19} in PyTorch.
+	Instead of a point estimate, the model predicts a full probability density function (PDF), so that both, the redshift and uncertainty are estimated for every object, allowing a selection according to value and certainty \citep{disanto2018}.
+	We choose a mixture density network \citep[MDN;][]{bishop1994} (Figure~\ref{fig:mdn}): a neural network mapping the input vector $\mathbf{x}$ to the parameters of a Gaussian mixture, with $K=3$ components.
+	\begin{equation}
+		p(z\,|\,\mathbf{x}) = \sum_{k=1}^{K} \pi_k(\mathbf{x})\,
+		\mathcal{N}\!\left(z \,\middle|\, \mu_k(\mathbf{x}), \sigma_k^2(\mathbf{x})\right),
+		\qquad \sum_{k=1}^{K}\pi_k = 1 ,
+	\end{equation}
+	
+	\articlefigure[width=0.62\textwidth]{P218_f1}{fig:mdn}{
+		The mixture density network: photometry is mapped by a neural network
+		to the parameters of a Gaussian mixture, which gives the redshift PDF.}
+	
+	\paragraph{Export alongside Metadata} To be able to apply a model without knowing its origin, the file must specify how to use it.
+	When exporting with \texttt{torch.onnx.export} we therefore name all inputs and outputs explicitly and supply a dummy input of the correct shape, from which ONNX derives the graph and tensor shapes.
+	Our model has a 5D input value, and three 3D outputs, \texttt{pi}, \texttt{sigma} and \texttt{mean}, respectively.
+	
+	\paragraph{TOPCAT Integration} The prototype\footnote{\url{https://www.star.bristol.ac.uk/mbt/releases/topcat/pre/topcat-full_onnx.jar}} adds a ``Run ONNX Model'' window (Figure~\ref{fig:topcat}).
+	After selecting an \texttt{.onnx} file, TOPCAT reads its metadata and lists the inputs and outputs with their types and dimensions.
+	Each input is bundled via a TOPCAT expression; here, \texttt{array(\$1,\$2,\$3,\$4,\$5)} combines the five photometric columns into the input vector.
+	For each output column the user can specify a name.
+	When run, the predictions are added to the table as array-valued columns that can immediately be plotted, combined in further expressions (e.g.\ to derive the width of the PDF), or used to select based on predicted uncertainties.
+	
+	\begin{figure}[h!]
+		\centering
+		\begin{minipage}[c]{0.37\textwidth}
+			\includegraphics[width=\textwidth]{P218_f2}
+		\end{minipage}\hfill
+		\begin{minipage}[c]{0.54\textwidth}
+			\caption{The prototype ``Run ONNX Model'' window in TOPCAT, applying the redshift model to a table.
+				The model input is configured with a TOPCAT expression, and each of the three outputs (\texttt{pi}, \texttt{sigma}, \texttt{mean}) is written to a new table column.
+				The model runs entirely within TOPCAT, with no Python environment needed, and any ONNX model can be applied in the same way.
+			}
+			\label{fig:topcat}
+		\end{minipage}
+	\end{figure}
+	
+	\section{Towards a Plug-and-Play Ecosystem}
+	\label{sec:ecosystem}
+	
+	Turning the prototype into a usable ecosystem requires further work in four areas.
+	
+	\paragraph{Metadata}
+	ONNX describes the names, types and shapes of a model's tensors, but not their meaning: the user must still know that the input expects $u,g,r,i,z$ in this order, in which photometric system, and with which preprocessing.
+	A standardized description of inputs and outputs (quantities, units, normalization, type of output) would let tools guess configurations automatically and warn when wrongly connected.
+	
+	\paragraph{Registry}
+	We propose an online registry as a catalogue of published models.
+	An entry should describe the model's metadata, provenance, purpose and storage location, and, e.g., the tools in which it has been used successfully.
+	
+	\paragraph{Standardization}
+	Standardize the input format and the output format of models.
+	To make models solving the same task interchangeable, we propose extending existing or developing new IVOA standards for model usage, by defining standard input and output formats.
+	
+	\paragraph{Integration beyond TOPCAT}
+	TOPCAT is only a first step; the same approach could be adopted by tools and services such as Aladin, SIMBAD, VizieR or the CANFAR science platform; models could also be linked from code repositories such as the ASCL.
+	
+	
+	\section{Summary and Outlook}
+	
+	We have presented a concept for adding interoperability to ML models, and a TOPCAT prototype showcasing, that a model trained in PyTorch can be exported once and then applied interactively to any table, without data conversion or extra software.
+	The next steps are a common metadata description for models, a model registry, and bringing these ideas into the IVOA standardization process.
+	We invite tool, applications, and platform developers as well as researcher training their models to join this effort.
+	
+	
+	\bibliography{P218}  % For BibTex
+	
+	% if we have space left, we might add a conference photograph here. Leave commented for now.
+	% \bookpartphoto[width=1.0\textwidth]{foobar.eps}{FooBar Photo (Photo: Any Photographer)}
+	
 \end{document}
