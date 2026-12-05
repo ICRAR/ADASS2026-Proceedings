@@ -92,12 +92,12 @@ Spectroscopic data require accurate wavelength solutions to fully unlock their s
 %\ooindex{SPECTRUM, ascl:9910.002}
 
 \section{Introduction}
-\swc{} is a python package designed to match observed solar spectra to a reference solar atlas in order to produce a mapping from raw pixel index to absolute wavelength value (the ``wavelength solution'').
+\swc{} is a Python package designed to match observed solar spectra to a reference solar atlas in order to produce a mapping from raw pixel index to absolute wavelength value (the ``wavelength solution'').
 While there are already many software options for computing wavelength solutions \citep[e.g.,][]{spectroflat, specreduce, astropy_tutorial} there are none that are focused on the specific challenges and considerations posed by solar spectra.
 In particular, because solar telescopes can easily record spectra of the Sun, \swc{} uses a full solar atlas as its reference spectrum (in contrast to arc lamp line lists commonly used in nighttime astronomy).
 Furthermore, this package explicitly fits the presence of telluric lines in the input spectrum and has parameters to vary their strength and relative Doppler offset.
 
-In addition to capabilities more tailored to solar spectra, \swc{} has unique features that make it a useful wavelength-fitter in any context.
+In addition to capabilities tailored to solar spectra, \swc{} has unique features that make it a useful wavelength-fitter in any context.
 Most importantly is the parametrization of the wavelength solution using the FITS formalism of \citet{greisen}.
 By using this parametrization, the complete wavelength solution can be simply encoded into a FITS header that can be understood natively by common FITS libraries that understand the \verb|AWAV-GRA| spectral type, such as \verb|gWCS| \citep{gwcs} or \verb|wcslib| \citep{wcslib}.
 As a result, non-linear wavelength solutions do \emph{not} require interpolating data onto a linear grid so they can be described with the simpler, linear FITS WCS keys.
@@ -112,7 +112,7 @@ Further capabilities that improve fit solutions are: the ability to match the re
 Broadly speaking, \swc{} is organized into two packages: one that facilitates the definition and usage of a reference atlas, and one that encodes the physical model and performs the fit.
 
 \subsection{The \texttt{atlas} Package}
-The idea of what constitutes a reference atlas is defined by the abstract base class \verb|AtlasBase| that exists to codify the interface expected by the rest of the software, namely properties that return both a wavelength and transmission vector for solar and telluric spectra.
+The abstract base class \verb|AtlasBase| defines the interface for atlas data expected by the rest of the software, specifically properties that return both a wavelength and transmission vector for solar and telluric spectra.
 Any atlas that is used for fitting must subclass this base class and populate these properties, but the user is free to define them however they like.
 For example, the telluric atlas transmission could be read from a lookup table or computed in real time based on a particular model of the atmosphere.
 
@@ -149,7 +149,7 @@ These parameters contain both the core WCS parameters that define the wavelength
   \end{center}
 \end{table}
 
-\verb|WavelengthCalibrationParametres| is instantiated with some or all of the parameters listed in Table \ref{tab:params} (many have default values) and, optionally, an instance of the \verb|FitFlagsModel| and/or \verb|BoundsModel| classes.
+\WCP is instantiated with some or all of the parameters listed in Table \ref{tab:params} (many have default values) and, optionally, an instance of the \verb|FitFlagsModel| and/or \verb|BoundsModel| classes.
 The \verb|FitFlagsModel| controls which input parameters are free in the fit and the \verb|BoundsModel| sets bounds on the fitted parameters.
 Setting reasonable fitting bounds is an excellent way for a user to use knowledge of their setup to improve fitting performance.
 %Bounds are required for some fitting alogrithms (e.g., \texttt{differential\allowbreak\_\allowbreak evolution}).
@@ -160,7 +160,7 @@ It is instantiated with instances of both an \verb|Atlas| class and a \WCP{} cla
 The fitting call can take additional arguments that are passed to \verb|lmfit| or \verb|scipy.optimize| and can be used to set the details of the fitting algorithm.
 
 When called, a \WCF{} object returns a \texttt{Fit\allowbreak Result} object that contains the results and information about the fit ($\chi^2$, etc.).
-\texttt{Fit\allowbreak Result} also has a method that returns a python dictionary containing the full set of FITS header key/values that parametrize the best fit wavelength solution: \verb|CTYPEn|, \verb|CUNITn|, \verb|CRPIXn|, \verb|CRVALn|, \verb|CDELTn|, \verb|PVn_0|, \verb|PVn_1|, \verb|PVn_2| (the specific axis, \verb|n|, is set when calling the method).
+\texttt{Fit\allowbreak Result} also has a method that returns a Python dictionary containing the full set of FITS header key/values that parametrize the best fit wavelength solution: \verb|CTYPEn|, \verb|CUNITn|, \verb|CRPIXn|, \verb|CRVALn|, \verb|CDELTn|, \verb|PVn_0|, \verb|PVn_1|, \verb|PVn_2| (the specific axis, \verb|n|, is set when calling the method).
 
 %% The result of a fit contains useful by-products of the fit and, most importantly, a method that prints out the full set of WCS keys needed to parametrize the fit according to the FITS standard.
 %% An example usage is show below where \verb|params| is an instance of \WCP{} and \verb|atlas| is an instance of \verb|Atlas|:
@@ -206,8 +206,11 @@ Simple changes to the reference spectrum and/or the fit parameters can allow fit
 \swc{} is a simple yet powerful tool for fitting wavelength solutions to spectral data.
 It is unique for its use of the FITS WCS parametrization and, while it is designed for solar data, its high extensibility potential makes it a viable tool for any type of spectral data.
 
-\acknowledgements ADE would like to thank the team at the US National Science Foundation (NSF) Daniel K. Inouye Solar Telescope (DKIST) who co-wrote \swc{}, in particular A. Derks, K. Larson, T. Schad, and F. Watson.
-The DKIST was built and operated by the NSF National Solar Observatory, which is managed by the Association of Universities for Research in Astronomy, Inc., and funded under a cooperative agreement with the NSF.
+\acknowledgements ADE thanks the team at the US National Science Foundation (NSF) Daniel K. Inouye Solar Telescope (DKIST) who co-wrote \swc{}, in particular A. Derks, K. Larson, T. Schad, and F. Watson.
+DKIST was built and is operated by the NSF National Solar Observatory, which is managed by the Association of Universities for Research in Astronomy, Inc., and funded under a cooperative agreement with the NSF.
+DKIST is located on land of spiritual and cultural signiﬁcance to Native Hawaiian people.
+The use of this important site to further scientiﬁc knowledge is
+done so with appreciation and respect
 
 \bibliography{C805}
 
