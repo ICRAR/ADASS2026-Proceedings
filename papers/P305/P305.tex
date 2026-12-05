@@ -16,7 +16,7 @@
 %\aindex{Mosheva,~T.}
 
 \begin{abstract}
-The survey data system for NASA’s NEO Surveyor mission at Caltech/IPAC uses PostgreSQL with partitioned tables and Python tooling. We describe practical experience using large language models for code review, library migrations, schema and query design, and preparing changes to move application database access to a stored-procedure API. The engineer defines the task, selects relevant context, and verifies each proposal. Our experience showed that AI can detect problems in application code but can also produce incorrect results when important context is missing. We present a workflow in which AI drafts solutions, tests provide evidence, and the engineer decides what to implement.
+The survey data system for NASA's NEO Surveyor mission at Caltech/IPAC uses PostgreSQL with partitioned tables and Python tooling. We describe practical experience using large language models for code review, library migrations, schema and query design, and preparing changes to move application database access to a stored-procedure API. The engineer defines the task, selects relevant context, and verifies each proposal. Our experience showed that AI can detect problems in application code but can also produce incorrect results when important context is missing. We present a workflow in which AI drafts solutions, tests provide evidence, and the engineer decides what to implement.
 \end{abstract}
 
 %\ssindex{Artificial intelligence}
@@ -27,11 +27,11 @@ The Near-Earth Object (NEO) Surveyor mission is a NASA Observatory designed to d
 
 The mission's survey data system at Caltech/IPAC uses a transactional PostgreSQL database to manage survey data. Approximately one million new rows are expected to be added across its tables each day. We chose to partition large tables to maintain query performance as the volume of survey data grows.
 
-We used large language models (LLMs) to analyze code, assist with library migration, and review database schemas and queries. We also used LLMs to prepare the changes required to move one application’s database access to a stored-procedure API. The API is intended to give different applications a common, secure way to access PostgreSQL. It also aims to simplify maintenance by keeping database access logic in one place.
+We used large language models (LLMs) to analyze code, assist with library migration, and review database schemas and queries. We also used LLMs to prepare the changes required to move one application's database access to a stored-procedure API. The API is intended to give different applications a common, secure way to access PostgreSQL. It also aims to simplify maintenance by keeping database access logic in one place.
 
 \section{From Proposal to Verified Change}
 
-We defined each task and selected the relevant context, including application code, database schemas, constraints, and examples of expected results. We primarily used Anthropic’s Claude Code with Claude Sonnet (versions 3–5) and Claude Opus (versions 4–5). The context depended on the task and was refined when the model’s assumptions revealed missing information.
+We defined each task and selected the relevant context, including application code, database schemas, constraints, and examples of expected results. We primarily used Anthropic's Claude Code with Claude Sonnet (versions 3--5) and Claude Opus (versions 4--5). The context depended on the task and was refined when the model's assumptions revealed missing information.
 
 We developed a step-by-step plan with the model and asked it to record
 its actions and findings in a work log. Checkpoints provided
@@ -61,12 +61,12 @@ Sandbox testing provided evidence for evaluating the proposals. The checks depen
 
 The reviewed queries came from several applications and accessed both partitioned and non-partitioned tables, including joins across multiple tables. The review focused on query structure, unnecessary full table scans, and opportunities to improve performance.
 
-The model analyzed the application code alongside a previously prepared inventory of queries and example results. Based on this analysis, it proposed stored procedures and wrappers for calling them from the applications. We reviewed and tested the proposed procedures and wrappers. Integration has begun across several components of the mission’s ground data processing system, with substantial work still remaining.
+The model analyzed the application code alongside a previously prepared inventory of queries and example results. Based on this analysis, it proposed stored procedures and wrappers for calling them from the applications. We reviewed and tested the proposed procedures and wrappers. Integration has begun across several components of the mission's ground data processing system, with substantial work still remaining.
 
 Based on sandbox tests with only a few partitions, the model concluded that partitioning did not require special consideration. These tests did not establish how the queries would perform at the expected database scale. We therefore made the requirement to account for partitioning explicit in the prompt. The model then added filters on the partition keys to its proposed queries so that PostgreSQL could exclude irrelevant partitions from the scans.
 
 \section{Conclusion}
-LLMs helped us analyze application code, review database queries, and prepare stored procedures and application wrappers. We reviewed and tested these proposals, and integration has begun across several components of the mission’s ground data processing system. In our experience, LLM assistance reduced the time spent searching documentation and checking syntax and API usage. The work highlighted the importance of accurate schema context, explicit requirements, and interpreting sandbox results in light of the expected database scale. Engineering judgment remained essential in assessing proposals and deciding what required revision or further testing.
+LLMs helped us analyze application code, review database queries, and prepare stored procedures and application wrappers. We reviewed and tested these proposals, and integration has begun across several components of the mission's ground data processing system. In our experience, LLM assistance reduced the time spent searching documentation and checking syntax and API usage. The work highlighted the importance of accurate schema context, explicit requirements, and interpreting sandbox results in light of the expected database scale. Engineering judgment remained essential in assessing proposals and deciding what required revision or further testing.
 
 
 
