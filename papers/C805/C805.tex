@@ -101,7 +101,7 @@ In addition to capabilities more tailored to solar spectra \swc{} has unique fea
 Most importantly is the parametrization of the wavelength solution using the FITS formalism of \citet{greisen}.
 By using this parametrization the complete wavelength solution can be simply encoded into a FITS header that can be understood natively by common FITS libraries (e.g., \verb|gWCS| \citep{gwcs} or \verb|wcslib| \citep{wcslib}) that understand the \verb|AWAV-GRA| spectral type.
 As a result, non-linear wavelength solutions do \emph{not} require interpolating data onto a linear grid so they can be described with the simpler, linear FITS WCS keys.
-A welcome side-effect of this parmetrization is that all of the parameters in the fit correspond to real physical properties of the observing spectrograph, which allows users to turn their knowledge of the instrument into tighter fit constraints and more accurate solutions.
+A welcome side-effect of this parametrization is that all of the parameters in the fit correspond to real physical properties of the observing spectrograph, which allows users to turn their knowledge of the instrument into tighter fit constraints and more accurate solutions.
 
 Further capabilities that improve fit solutions are: the ability to match the reference spectrum's resolution to that of the input spectrum; a fit parameter for estimating stray light in the input spectrum; the enforcement of \verb|astropy.units| throughout to eliminate mistakes caused by incorrect unit assumptions; and a fitter built on top of \verb|scipy.optimize| \citep{scipy} and \verb|lmfit| \citep{lmfit} that allows the user to easily change which parameters are fit, their bounds, and the core fitting algorithm used.
 
@@ -112,7 +112,7 @@ Further capabilities that improve fit solutions are: the ability to match the re
 Broadly speaking, \swc{} is organized into two packages: one that facilitates the definition and usage of a reference atlas, and one that encodes the physical model and performs the fit.
 
 \subsection{The \texttt{atlas} package}
-The idea of what constitues a reference atlas is defined by the abstract base class \verb|AtlasBase| that exists to codify the interface expected by the rest of the software, namely properties that return both a wavelength and transmission vector for solar and telluric spectra.
+The idea of what constitutes a reference atlas is defined by the abstract base class \verb|AtlasBase| that exists to codify the interface expected by the rest of the software, namely properties that return both a wavelength and transmission vector for solar and telluric spectra.
 Any atlas that is used for fitting must subclass this base class and populate these properties, but the user is free to define them however they like.
 For example, the telluric atlas transmission could be read from a lookup table or computed in real time based on a particular model of the atmosphere.
 
@@ -120,7 +120,7 @@ For example, the telluric atlas transmission could be read from a lookup table o
 \begin{description}
 \item [\texttt{Atlas}] The default atlas.
 This atlas type downloads solar and telluric transmission spectra from the internet.
-It has a sensible default \citep{default_atlas}, but can easily retreive any set of objects with a DOI.
+It has a sensible default \citep{default_atlas}, but can easily retrieve any set of objects with a DOI.
 \item [\texttt{LocalAtlas}] This atlas type simply exposes the required properties as arguments to \verb|__init__|, which allows a user with in-memory arrays to easily convert them into the format expected by \swc{}.
 \end{description}
 
@@ -128,7 +128,7 @@ It has a sensible default \citep{default_atlas}, but can easily retreive any set
 The majority of the structure in the \verb|fitter| package is designed to define the physical model used for fitting.
 The core object in this package is the \WCP{} class that holds all of the fitting priors: parameter values (or initial guesses if they are free in the fit), their bounds, and whether they are free or fixed in the fit.
 The full list of parameters for the physical model is shown in Table \ref{tab:params}.
-These parameters contain both the core WCS parameters that define the wavelength solution and parameters used to match the reference atlas spectral shape as closely as possible to that of the input spectrum (e.g., contiuum level, resolving power, etc.).
+These parameters contain both the core WCS parameters that define the wavelength solution and parameters used to match the reference atlas spectral shape as closely as possible to that of the input spectrum (e.g., continuum level, resolving power, etc.).
 
 \begin{table}[ht]
   \begin{center}
@@ -141,12 +141,12 @@ These parameters contain both the core WCS parameters that define the wavelength
       \tableline
       \verb|crval| & Reference wavelength & \verb|CRVALn|\\
       \verb|dispersion| & Spectral dispersion & \verb|CDELTn|\\
-      \verb|grating_constant| & Grating consant & \verb|PVn_0|\\
+      \verb|grating_constant| & Grating constant & \verb|PVn_0|\\
       \verb|order| & Spectral order & \verb|PVn_1|\\
       \verb|incident_light_angle| & Incident light angle ($\alpha$) & \verb|PVn_2|\\
       \verb|doppler_velocity| & Relative velocity b/t Sun and observer & -\\
       \verb|continuum_level| & Overall scaling of input spectrum & -\\
-      \verb|resolving_power| & Spectrgraph resolving power & -\\
+      \verb|resolving_power| & Spectrograph resolving power & -\\
       \verb|opacity_factor| & Scaling factor for telluric opacity & -\\
       \verb|straylight_fraction| & Fractional additive stray light & -\\
       \hline
@@ -155,7 +155,7 @@ These parameters contain both the core WCS parameters that define the wavelength
   \end{center}
 \end{table}
 
-\verb|WavelengthCalibrationParametres| is instantitated with some or all of the parmeters listed in Table \ref{tab:params} (many have default values) and, optionally, an instance of the \verb|FitFlagsModel| and/or \verb|BoundsModel| classes.
+\verb|WavelengthCalibrationParametres| is instantiated with some or all of the parameters listed in Table \ref{tab:params} (many have default values) and, optionally, an instance of the \verb|FitFlagsModel| and/or \verb|BoundsModel| classes.
 The \verb|FitFlagsModel| is how a user controls which input parameters are free in the fit and the \verb|BoundsModel| allows a user to set fitting bounds on the parameters that are fit.
 %Setting reasonable fitting bounds is an excellent way for a user to use knowledge of their setup to improve fitting performance. Bounds are required for some fitting alogrithms (e.g., \texttt{differential\allowbreak\_\allowbreak evolution}).
 
