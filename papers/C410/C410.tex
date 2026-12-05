@@ -55,7 +55,7 @@
 % authors share an affiliation this should be in a single \affil which can then
 % be referenced for several author names. If only one affiliation, no footnotes are needed.
 % See ManuscriptInstructions.pdf and ASP's manual2010.pdf 3.1.4 for more details
-\author{Marcin Sokolowski$^1$, Jordan Collier$^{2,3,4}$, Adrianna Pi\'nska$^2$ and Angus Comrie$^2$} % % Sample~Author3$^4$
+\author{M. Sokolowski,$^1$ J. Collier,$^{2,3,4}$ A. Pi\'nska,$^2$ and A. Comrie$^2$} % % Sample~Author3$^4$
 % \affil{$^1$Australian SKA Regional Centre (AusSRC), University of Western Australia, Crawley, Western Australia, Australia; \email{marcin.sokolowski@uwa.edu.au}}
 \affil{$^1$Australian SKA Regional Centre (AusSRC), University of Western Australia, 35 Stirling Hwy, Crawley, WA 6009, Australia; \email{marcin.sokolowski@uwa.edu.au}}
 \affil{$^2$Australian SKA Regional Centre (AusSRC), Curtin University, Kent Street, Bentley, WA 6102, Australia}
@@ -97,15 +97,21 @@ The software automatically selects the optimal conversion algorithm and its para
 % out, and need to be on separate lines. Eventually, they will be automatically uncommented
 % and used to generate entries in the Subject Index at the end of the Proceedings volume.
 % Don't leave these in! - replace them with ones relevant to your paper.
-%\ssindex{FOOBAR!conference!ADASS 2019}
-%\ssindex{FOOBAR!organisations!ASP}
+%\ssindex{applications!CARTA}
+%\ssindex{data formats!FITS}
+%\ssindex{data formats!HDF5}
+%\ssindex{visualisation!multi-dimensional}
+%\ssindex{visualisation!web-based}
+%\ssindex{Big Data}
+%\ssindex{computer languages!C++}
+%\ssindex{computers!hardware!I/O performance}
 
 % These lines show examples of ASCL index entries. At this stage these have to commented
 % out, and need to be on separate lines. Eventually, they will be automatically uncommented
 % and used to generate entries in the ASCL Index at the end of the Proceedings volume.
 % The ascl.py command will scan your paper on possible code names.
 % Don't leave these in! - replace them with ones relevant to your paper.
-%\ooindex{FOOBAR, ascl:1101.010}
+% \ooindex{FOOBAR, ascl:1101.010}
 
 
 \section{Introduction}
@@ -128,7 +134,7 @@ This solves two main problems with visualisation of TB-scale images: (i) the dat
 % [!t] = top of a page only; the "!" lets a large figure ignore LaTeX's top-fraction limit.
 \begin{figure}[!t]
 \centering
-\includegraphics[width=0.8\textwidth]{C410_f1.png} % was 0.95
+\includegraphics[width=0.8\textwidth]{C410_f1.eps} % was 0.95
 \caption{High-level diagram of the \textsc{fits2idia} converter program.}
 \label{fig_converter_high_level}
 \end{figure}
