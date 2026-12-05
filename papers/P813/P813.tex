@@ -59,7 +59,7 @@ Accurate sky subtraction is essential for precise flux calibration and line fitt
 \section{Introduction}
 High-redshift quasars are powerful cosmic backlights. The hydrogen and metal absorption lines imprinted on their spectra probe the large-scale structure of the Universe, trace the chemical enrichment of the circumgalactic and intergalactic media, and constrain the processes that drive galaxy formation and evolution. These studies require high-resolution spectra with a high signal-to-noise ratio (S/N). The ESPRESSO spectrograph at the 8-m class Very Large Telescope (VLT) \citep{pepe+21}, with a resolving power of up to $R\sim130\,000$, is currently one of the most powerful instruments for this work, ahead of ELT/ANDES, which is expected in the 2030s. Fully exploiting these data requires accurate reduction pipelines; in particular, sky subtraction, the removal of atmospheric emission from the science frames to isolate the target signal, must be performed with high precision to ensure reliable absorption line fitting.
 
-\articlefigure[width=.8\textwidth]{figures/P813_f1}{P813_f1}{Smoothed (yellow) vs. pixel-by-pixel (magenta) sky subtraction for the DLA in J0007-5705 (EQUALS sample), with flux errors shown as dashed lines. Despite smaller errors, the smoothed method introduces a negative zero level.}
+\articlefigure[width=.8\textwidth]{P813_f1}{P813_f1}{Smoothed (yellow) vs. pixel-by-pixel (magenta) sky subtraction for the DLA in J0007-5705 (EQUALS sample), with flux errors shown as dashed lines. Despite smaller errors, the smoothed method introduces a negative zero level.}
 
 \section{Sky Subtraction in ESPRESSO}
 ESPRESSO records the science target with fiber~A and, simultaneously, the sky with fiber~B. Therefore, the sky can be subtracted from every exposure with the following steps:
@@ -82,7 +82,7 @@ Once the sky spectrum is resampled, the official ESO ESPRESSO pipeline (v3.3.10)
 \noindent After sky subtraction, the flux levels of the 2D extracted exposures must be equalized, coadded, and rebinned to produce the final spectrum. Pixel-by-pixel subtraction adds sky noise and degrades the S/N of faint sources. In contrast, the smoothed method is observed to produce a negative zero level in the final frames after rebinning (Figure~\ref{P813_f1}). Mitigating this bias is essential for high-resolution spectroscopy, particularly of faint, low-S/N sources.
 
 
-\articlefigure[width=0.65\textwidth]{figures/P813_f2}{P813_f2}{Running median sky-subtraction residuals for seven exposures of the quasar J0007–5705 in the EQUALS sample, confirming sky model accuracy.}
+\articlefigure[width=0.65\textwidth]{P813_f2}{P813_f2}{Running median sky-subtraction residuals for seven exposures of the quasar J0007–5705 in the EQUALS sample, confirming sky model accuracy.}
 
 \section{Running-Median Sky Subtraction}
 Following the same principle as the smoothed method, we re-implemented every step of the sky-subtraction algorithm so that each one could be inspected and controlled. Our procedure (hereafter, the running-median method) models the sky continuum as follows:
@@ -101,8 +101,8 @@ To understand the origin of the zero-level offset, we first verified it was not 
 % Figure file must be named <paper>_f<n> (no subfolder). The extension is omitted so that
 % pdflatex picks up P813_f2.png (or .pdf) and the editors' latex run picks up P813_f2.eps.
 % CHECK the caption: it must describe what the plot actually shows and make sense in black and white.
-\articlefigure[width=1.\textwidth]{figures/P813_f3}{P813_f3}{Left: Flux distributions in an absorbed region of J1538+0855. Only the pixel-by-pixel method recovers the zero level; the others underestimate it. Right: Flux error distributions in J1054-1711. Compared to the pixel-by-pixel, the running median method gives lower errors (higher S/N) at the cost of a slight negative zero-level offset.}
-\articlefigure[width=1.\textwidth]{figures/P813_f4}{P813_f4}{Flux error distributions for pixels with negative and positive flux values (after exposure combination, in J1621-0042). In the running median method (left), the negative flux distribution is systematically shifted toward lower error values. This leads to higher weights during the final exposure rebinning, causing the underestimation of the zero flux level in the sky-subtracted spectra.}
+\articlefigure[width=1.\textwidth]{P813_f3}{P813_f3}{Left: Flux distributions in an absorbed region of J1538+0855. Only the pixel-by-pixel method recovers the zero level; the others underestimate it. Right: Flux error distributions in J1054-1711. Compared to the pixel-by-pixel, the running median method gives lower errors (higher S/N) at the cost of a slight negative zero-level offset.}
+\articlefigure[width=1.\textwidth]{P813_f4}{P813_f4}{Flux error distributions for pixels with negative and positive flux values (after exposure combination, in J1621-0042). In the running median method (left), the negative flux distribution is systematically shifted toward lower error values. This leads to higher weights during the final exposure rebinning, causing the underestimation of the zero flux level in the sky-subtracted spectra.}
 
 \section{Conclusions}
 The offset is therefore not an artifact of the sky model itself, but a direct consequence of standard error propagation. Rather than resolving the discrepancy, this redefines it as a fundamental statistical challenge that demands advanced noise modeling. Consequently, developing refined error propagation frameworks for ESPRESSO data is a critical next step to unlock the precision required for high-resolution echelle spectroscopy in the ELT/ANDES era.
