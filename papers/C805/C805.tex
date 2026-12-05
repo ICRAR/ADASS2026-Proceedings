@@ -70,7 +70,7 @@
 %\aindex{Eigenbrot,~A.~D.}
 
 \begin{abstract}
-Spectroscopic data require accurate wavelength solutions to fully unlock their scientific potential. While there are many tools for fitting wavelength solutions, there are no tools tailored specifically for solar data. In this paper we present a new Python package called \swc{}, maintained by the Daniel K. Inouye Solar Telescope's Data Center and designed to accurately fit wavelength solutions to spectroscopic observations of the Sun. The novel features of this package include the use of a solar spectral atlas as opposed to line lists and the explicit treatment of telluric lines with varying intensity and an optional Doppler offset. Additionally, the parametrization of the wavelength solution does not use polynomials, as is common in other tools, but rather relies on a physically motivated model, with fit parameters corresponding to the optical  characteristics of the spectrograph. As a result, the final fit is fully compliant with the FITS parametrization of non-linear wavelength axes for grating data (\verb|AWAV-GRA|), eliminating the need to interpolate data onto a linear grid.
+Spectroscopic data require accurate wavelength solutions to fully unlock their scientific potential. While there are many tools for fitting wavelength solutions, there are no tools tailored specifically for solar data. In this paper we present a new Python package called \swc{}, maintained by the Daniel K. Inouye Solar Telescope's Data Center and designed to accurately fit wavelength solutions to spectroscopic observations of the Sun. The novel features of this package include the use of a solar spectral atlas (as opposed to line lists) and the explicit treatment of telluric lines (with varying intensity and an optional Doppler offset). Additionally, the parametrization of the wavelength solution does not use polynomials, as is common in other tools, but rather relies on a physically motivated model with fit parameters corresponding to the optical  characteristics of the spectrograph. As a result, the final fit is fully compliant with the FITS parametrization of non-linear wavelength axes for grating data (\verb|AWAV-GRA|), eliminating the need to interpolate data onto a linear grid.
 \end{abstract}
 
 % These lines show examples of subject index entries. At this stage these have to commented
@@ -93,13 +93,13 @@ Spectroscopic data require accurate wavelength solutions to fully unlock their s
 
 \section{Introduction}
 \swc{} is a python package designed to match observed solar spectra to a reference solar atlas in order to produce a mapping from raw pixel index to absolute wavelength value (the ``wavelength solution'').
-While there are already many software options for computing wavelength solutions (e.g., \citet{spectroflat}, \citet{specreduce}, and \citet{astropy_tutorial}) there are none that are focused on the specific challenges and considerations posed by solar spectra.
+While there are already many software options for computing wavelength solutions \citep[e.g.,][]{spectroflat, specreduce, astropy_tutorial} there are none that are focused on the specific challenges and considerations posed by solar spectra.
 In particular, because solar telescopes can easily record spectra of the Sun, \swc{} uses a full solar atlas as its reference spectrum (in contrast to arc lamp line lists commonly used in nighttime astronomy).
 Furthermore, this package explicitly fits the presence of telluric lines in the input spectrum and has parameters to vary their strength and relative Doppler offset.
 
-In addition to capabilities more tailored to solar spectra \swc{} has unique features that make it a useful wavelength-fitter in any context.
+In addition to capabilities more tailored to solar spectra, \swc{} has unique features that make it a useful wavelength-fitter in any context.
 Most importantly is the parametrization of the wavelength solution using the FITS formalism of \citet{greisen}.
-By using this parametrization the complete wavelength solution can be simply encoded into a FITS header that can be understood natively by common FITS libraries (e.g., \verb|gWCS| \citep{gwcs} or \verb|wcslib| \citep{wcslib}) that understand the \verb|AWAV-GRA| spectral type.
+By using this parametrization, the complete wavelength solution can be simply encoded into a FITS header that can be understood natively by common FITS libraries that understand the \verb|AWAV-GRA| spectral type, such as \verb|gWCS| \citep{gwcs} or \verb|wcslib| \citep{wcslib}.
 As a result, non-linear wavelength solutions do \emph{not} require interpolating data onto a linear grid so they can be described with the simpler, linear FITS WCS keys.
 A welcome side-effect of this parametrization is that all of the parameters in the fit correspond to real physical properties of the observing spectrograph, which allows users to turn their knowledge of the instrument into tighter fit constraints and more accurate solutions.
 
@@ -121,7 +121,7 @@ For example, the telluric atlas transmission could be read from a lookup table o
 \item [\texttt{Atlas}] The default atlas.
 This atlas type downloads solar and telluric transmission spectra from the internet.
 It has a sensible default \citep{default_atlas}, but can easily retrieve any set of objects with a DOI.
-\item [\texttt{LocalAtlas}] This atlas type simply exposes the required properties as arguments to \verb|__init__|, which allows a user with in-memory arrays to easily convert them into the format expected by \swc{}.
+\item [\texttt{LocalAtlas}] This atlas type simply exposes the required properties as arguments to \verb|__init__|, which allows a user to easily convert in-memory arrays to the format expected by \swc{}.
 \end{description}
 
 \subsection{The \texttt{fitter} Package}
@@ -156,7 +156,7 @@ These parameters contain both the core WCS parameters that define the wavelength
 \end{table}
 
 \verb|WavelengthCalibrationParametres| is instantiated with some or all of the parameters listed in Table \ref{tab:params} (many have default values) and, optionally, an instance of the \verb|FitFlagsModel| and/or \verb|BoundsModel| classes.
-The \verb|FitFlagsModel| is how a user controls which input parameters are free in the fit and the \verb|BoundsModel| allows a user to set fitting bounds on the parameters that are fit.
+The \verb|FitFlagsModel| controls which input parameters are free in the fit and the \verb|BoundsModel| sets bounds on the fitted parameters.
 %Setting reasonable fitting bounds is an excellent way for a user to use knowledge of their setup to improve fitting performance. Bounds are required for some fitting alogrithms (e.g., \texttt{differential\allowbreak\_\allowbreak evolution}).
 
 \subsection{Computing a Fit and Using the Output}
@@ -203,10 +203,10 @@ This can be extremely useful for data with a non-flat continuum where a simple f
 A full example of this modification can be found in the online documentation\footnote{\url{https://docs.dkist.nso.edu/projects/solar-wavelength-calibration/en/latest/advanced_usage.html\#custom-continuum-parameterization}}.
 
 Finally, it should be noted that, while the default structure of the library is geared to solar data, at its core \swc{} is a tool for matching an input spectrum to a reference by fitting FITS WCS parameters.
-Simple changes to the reference spectrum and, perhaps, the fit parameters can allow fits for \emph{any} spectral data.
+Simple changes to the reference spectrum and/or the fit parameters can allow fits for \emph{any} spectral data.
 
 \section{Conclusion}
-\swc{} is a simple, yet powerful, tool for fitting wavelength solutions to spectral data.
+\swc{} is a simple yet powerful tool for fitting wavelength solutions to spectral data.
 It is unique for its use of the FITS WCS parametrization and, while it is designed for solar data, its high extensibility potential makes it a viable tool for any type of spectral data.
 
 \acknowledgements ADE would like to thank the team at the US National Science Foundation (NSF) Daniel K. Inouye Solar Telescope (DKIST) who co-wrote \swc{}, in particular A. Derks, K. Larson, T. Schad, and F. Watson.
