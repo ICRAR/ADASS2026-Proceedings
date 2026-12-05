@@ -99,7 +99,7 @@ Furthermore, this package explicitly fits the presence of telluric lines in the 
 
 In addition to capabilities more tailored to solar spectra, \swc{} has unique features that make it a useful wavelength-fitter in any context.
 Most importantly is the parametrization of the wavelength solution using the FITS formalism of \citet{greisen}.
-By using this parametrization, the complete wavelength solution can be simply encoded into a FITS header that can be understood natively by common FITS libraries that understand the \verb|AWAV-GRA| spectral type, such as \verb|gWCS| \citep{gwcs} or \verb|wcslib| \citep{wcslib}.
+By using this parametrization, the complete wavelength solution can be simply written into a FITS header (with the \verb|AWAV-GRA| ctype) that can then be understood by common FITS libraries such as \verb|gWCS| \citep{gwcs} or \verb|wcslib| \citep{wcslib}.
 As a result, non-linear wavelength solutions do \emph{not} require interpolating data onto a linear grid so they can be described with the simpler, linear FITS WCS keys.
 A welcome side-effect of this parametrization is that all of the parameters in the fit correspond to real physical properties of the observing spectrograph, which allows users to turn their knowledge of the instrument into tighter fit constraints and more accurate solutions.
 
@@ -119,7 +119,7 @@ For example, the telluric atlas transmission could be read from a lookup table o
 \swc{} provides two useful atlas classes out of the box: \texttt{Atlas} (the default) downloads solar and telluric transmission spectra from the internet. It has a sensible default \citep{default_atlas}, but can easily retrieve any set of objects with a DOI. \texttt{LocalAtlas} exposes the required properties as arguments to \verb|__init__|, which allows a user to easily convert in-memory arrays to the format expected by \swc{}.
 
 \subsection{The \texttt{fitter} Package}
-The majority of the structure in the \verb|fitter| package is designed to define the physical model used for fitting.
+The majority of the structure in the \verb|fitter| package defines the physical model used for fitting.
 The core object in this package is the \WCP{} class that holds all of the fitting priors: parameter values (or initial guesses if they are free in the fit), their bounds, and whether they are free or fixed in the fit.
 The full list of parameters for the physical model is shown in Table \ref{tab:params}.
 These parameters contain both the core WCS parameters that define the wavelength solution and parameters used to match the reference atlas spectral shape as closely as possible to that of the input spectrum (e.g., continuum level, resolving power, etc.).
@@ -149,14 +149,14 @@ These parameters contain both the core WCS parameters that define the wavelength
   \end{center}
 \end{table}
 
-\WCP is instantiated with some or all of the parameters listed in Table \ref{tab:params} (many have default values) and, optionally, an instance of the \verb|FitFlagsModel| and/or \verb|BoundsModel| classes.
+\WCP{} is instantiated with some or all of the parameters listed in Table \ref{tab:params} (many have default values) and, optionally, an instance of the \verb|FitFlagsModel| and/or \verb|BoundsModel| classes.
 The \verb|FitFlagsModel| controls which input parameters are free in the fit and the \verb|BoundsModel| sets bounds on the fitted parameters.
 Setting reasonable fitting bounds is an excellent way for a user to use knowledge of their setup to improve fitting performance.
 %Bounds are required for some fitting alogrithms (e.g., \texttt{differential\allowbreak\_\allowbreak evolution}).
 
 \subsection{Computing a Fit and Using the Output}
-The \WCF{} class is the top-level interface class used to fit wavelength solutions.
-It is instantiated with instances of both an \verb|Atlas| class and a \WCP{} class and is then called directly with the input spectrum to be fit.
+The \WCF{} class is the top-level interface used to fit wavelength solutions.
+It is instantiated with instances of both a \WCP{} class and an \verb|Atlas| class and is then called directly with the input spectrum to be fit.
 The fitting call can take additional arguments that are passed to \verb|lmfit| or \verb|scipy.optimize| and can be used to set the details of the fitting algorithm.
 
 When called, a \WCF{} object returns a \texttt{Fit\allowbreak Result} object that contains the results and information about the fit ($\chi^2$, etc.).
