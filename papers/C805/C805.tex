@@ -98,8 +98,8 @@ Furthermore, this package explicitly fits the presence of telluric lines in the 
 
 In addition to capabilities more tailored to solar spectrum \swc{} has unique features that make it a useful wavelength-fitter in any context.
 Most importantly is the parametrization of the wavelength solution using the FITS formalism of \citet{greisen}.
-By using this parametrization the complete wavelength solution can be simply encoded into a FITS header that can be understood natively by common FITS libraries (e.g., \citet{astropy} or \citet{wcslib}) with the \verb|AWAV-GRA| spectral type.
-As a result, non-linear wavelength solutions do \emph{not} require interpolating data onto a linear grid so they can be described with the simple, linear FITS WCS keys.
+By using this parametrization the complete wavelength solution can be simply encoded into a FITS header that can be understood natively by common FITS libraries (e.g., \verb|gWCS| \citep{gwcs} or \verb|wcslib| \citep{wcslib}) that understand the \verb|AWAV-GRA| spectral type.
+As a result, non-linear wavelength solutions do \emph{not} require interpolating data onto a linear grid so they can be described with the simpler, linear FITS WCS keys.
 A welcome side-effect of this parmetrization is that all of the parameters in the fit correspond to real physical properties of the observing spectrograph, which allows users to turn their knowledge of the instrument into tighter fit constraints and more accurate solutions.
 
 Further capabilities that improve fit solutions are: the ability to match the reference spectrum's resolution to that of the input spectrum; a fit parameter for estimating stray light in the input spectrum; the enforcement of \verb|astropy.units| throughout to eliminate mistakes caused by incorrect unit assumptions; and a fitter built on top of \verb|scipy.optimize| \citep{scipy} and \verb|lmfit| \citep{lmfit} that allows the user to easily change which parameters are fit, their bounds, and the core fitting algorithm used.
