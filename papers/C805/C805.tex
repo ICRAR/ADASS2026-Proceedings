@@ -116,13 +116,7 @@ The idea of what constitutes a reference atlas is defined by the abstract base c
 Any atlas that is used for fitting must subclass this base class and populate these properties, but the user is free to define them however they like.
 For example, the telluric atlas transmission could be read from a lookup table or computed in real time based on a particular model of the atmosphere.
 
-\swc{} provides two useful atlas classes out of the box:
-\begin{description}
-\item [\texttt{Atlas}] The default atlas.
-This atlas type downloads solar and telluric transmission spectra from the internet.
-It has a sensible default \citep{default_atlas}, but can easily retrieve any set of objects with a DOI.
-\item [\texttt{LocalAtlas}] This atlas type simply exposes the required properties as arguments to \verb|__init__|, which allows a user to easily convert in-memory arrays to the format expected by \swc{}.
-\end{description}
+\swc{} provides two useful atlas classes out of the box: \texttt{Atlas} (the default) downloads solar and telluric transmission spectra from the internet. It has a sensible default \citep{default_atlas}, but can easily retrieve any set of objects with a DOI. \texttt{LocalAtlas} exposes the required properties as arguments to \verb|__init__|, which allows a user to easily convert in-memory arrays to the format expected by \swc{}.
 
 \subsection{The \texttt{fitter} Package}
 The majority of the structure in the \verb|fitter| package is designed to define the physical model used for fitting.
@@ -157,14 +151,17 @@ These parameters contain both the core WCS parameters that define the wavelength
 
 \verb|WavelengthCalibrationParametres| is instantiated with some or all of the parameters listed in Table \ref{tab:params} (many have default values) and, optionally, an instance of the \verb|FitFlagsModel| and/or \verb|BoundsModel| classes.
 The \verb|FitFlagsModel| controls which input parameters are free in the fit and the \verb|BoundsModel| sets bounds on the fitted parameters.
-%Setting reasonable fitting bounds is an excellent way for a user to use knowledge of their setup to improve fitting performance. Bounds are required for some fitting alogrithms (e.g., \texttt{differential\allowbreak\_\allowbreak evolution}).
+Setting reasonable fitting bounds is an excellent way for a user to use knowledge of their setup to improve fitting performance.
+%Bounds are required for some fitting alogrithms (e.g., \texttt{differential\allowbreak\_\allowbreak evolution}).
 
 \subsection{Computing a Fit and Using the Output}
 The \WCF{} class is the top-level interface class used to fit wavelength solutions.
 It is instantiated with instances of both an \verb|Atlas| class and a \WCP{} class and is then called directly with the input spectrum to be fit.
 The fitting call can take additional arguments that are passed to \verb|lmfit| or \verb|scipy.optimize| and can be used to set the details of the fitting algorithm.
 
-When called, a \WCF{} object returns a \texttt{Fit\allowbreak Result} object that, among other things, can produce a python dictionary containing the full set of FITS header key/values that parametrize the best fit wavelength solution: \verb|CTYPEn|, \verb|CUNITn|, \verb|CRPIXn|, \verb|CRVALn|, \verb|CDELTn|, \verb|PVn_0|, \verb|PVn_1|, \verb|PVn_2| (the specific axis, \verb|n|, is set when calling the method).
+When called, a \WCF{} object returns a \texttt{Fit\allowbreak Result} object that contains the results and information about the fit ($\chi^2$, etc.).
+\texttt{Fit\allowbreak Result} also has a method that returns a python dictionary containing the full set of FITS header key/values that parametrize the best fit wavelength solution: \verb|CTYPEn|, \verb|CUNITn|, \verb|CRPIXn|, \verb|CRVALn|, \verb|CDELTn|, \verb|PVn_0|, \verb|PVn_1|, \verb|PVn_2| (the specific axis, \verb|n|, is set when calling the method).
+
 %% The result of a fit contains useful by-products of the fit and, most importantly, a method that prints out the full set of WCS keys needed to parametrize the fit according to the FITS standard.
 %% An example usage is show below where \verb|params| is an instance of \WCP{} and \verb|atlas| is an instance of \verb|Atlas|:
 %% {\footnotesize
