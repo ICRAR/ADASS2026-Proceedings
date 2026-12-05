@@ -42,7 +42,7 @@
 \newcommand{\WCP}{\texttt{Wavelength\allowbreak Calibration\allowbreak Parameters}}
 \newcommand{\WCF}{\texttt{Wavelength\allowbreak Calibration\allowbreak Fitter}}
 
-\title{\swc: A New Tool For Computing Wavelength Solutions Of Solar Spectra}
+\title{\swc: A New Tool for Computing Wavelength Solutions of Solar Spectra}
 
 % Note the position of the comma between the author name and the 
 % affiliation number.
@@ -111,7 +111,7 @@ Further capabilities that improve fit solutions are: the ability to match the re
 \label{sec:overview}
 Broadly speaking, \swc{} is organized into two packages: one that facilitates the definition and usage of a reference atlas, and one that encodes the physical model and performs the fit.
 
-\subsection{The \texttt{atlas} package}
+\subsection{The \texttt{atlas} Package}
 The idea of what constitutes a reference atlas is defined by the abstract base class \verb|AtlasBase| that exists to codify the interface expected by the rest of the software, namely properties that return both a wavelength and transmission vector for solar and telluric spectra.
 Any atlas that is used for fitting must subclass this base class and populate these properties, but the user is free to define them however they like.
 For example, the telluric atlas transmission could be read from a lookup table or computed in real time based on a particular model of the atmosphere.
@@ -124,7 +124,7 @@ It has a sensible default \citep{default_atlas}, but can easily retrieve any set
 \item [\texttt{LocalAtlas}] This atlas type simply exposes the required properties as arguments to \verb|__init__|, which allows a user with in-memory arrays to easily convert them into the format expected by \swc{}.
 \end{description}
 
-\subsection{The \texttt{fitter} package}
+\subsection{The \texttt{fitter} Package}
 The majority of the structure in the \verb|fitter| package is designed to define the physical model used for fitting.
 The core object in this package is the \WCP{} class that holds all of the fitting priors: parameter values (or initial guesses if they are free in the fit), their bounds, and whether they are free or fixed in the fit.
 The full list of parameters for the physical model is shown in Table \ref{tab:params}.
@@ -159,7 +159,7 @@ These parameters contain both the core WCS parameters that define the wavelength
 The \verb|FitFlagsModel| is how a user controls which input parameters are free in the fit and the \verb|BoundsModel| allows a user to set fitting bounds on the parameters that are fit.
 %Setting reasonable fitting bounds is an excellent way for a user to use knowledge of their setup to improve fitting performance. Bounds are required for some fitting alogrithms (e.g., \texttt{differential\allowbreak\_\allowbreak evolution}).
 
-\subsection{Computing a fit and using the output}
+\subsection{Computing a Fit and Using the Output}
 The \WCF{} class is the top-level interface class used to fit wavelength solutions.
 It is instantiated with instances of both an \verb|Atlas| class and a \WCP{} class and is then called directly with the input spectrum to be fit.
 The fitting call can take additional arguments that are passed to \verb|lmfit| or \verb|scipy.optimize| and can be used to set the details of the fitting algorithm.
