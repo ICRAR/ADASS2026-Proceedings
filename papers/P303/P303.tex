@@ -55,7 +55,7 @@
 %\affil{$^2$Institution Name, Institution City, State/Province, Country}
 
 % This section is for ADS Processing.  There must be one line per author. paperauthor has 9 arguments.
-\paperauthor{T.~N.~Stenborg}{tstenbor@acm.org}{0000-0002-2693-9628}{The University of Sydney}{Author1 Department}{Sydney}{New South Wales}{2006}{Australia}
+\paperauthor{T.~N.~Stenborg}{tstenbor@acm.org}{0000-0002-2693-9628}{The University of Sydney}{}{Sydney}{New South Wales}{2006}{Australia}
 
 % There should be one \aindex line (commented out) for each author. These are used to
 % build up the author index for the Proceedings. The surname must come first, followed by
@@ -92,7 +92,7 @@ BIAS was developed as an exploratory project investigating both unconventional p
 \section{Introduction}
 BIAS (Bias Images As Syntax) is a new programming language that encodes logic as CCD bias frames. Partly inspired by Piet \citep{2024MinMa..34.S139B}, BIAS emerged from a spontaneous synthesis of interests in astronomy, visual programming and programming language implementation. It can be used for general-purpose programming, but is classified here as an esoteric programming language (esolang) due to its unconventional visual syntax. The language was developed with assistance from Microsoft Copilot.
 
-BIAS was not intended to be a parody (e.g., \textsc{INTERCAL}), a work of visual software art (e.g., Piet), or a deliberate obfuscation (e.g., MALBOLGE) \citep{2005DAC..conf..144M, 2012CPCA.book..235M, 2020SIHIRbook..691D}. Any aesthetic appeal was intended to be conceptual, in the creatively novel combination of visual programming and optical astronomy calibration. It is acknowledged that such conceptuality could be itself considered an artistic mode \citep{2021EPDAPbook...62T}.
+BIAS was not intended to be a parody (e.g., \textsc{INTERCAL}), a work of visual software art (e.g., Piet), or a deliberate obfuscation (e.g., MALBOLGE) \citep{2005DAC..conf..144M, 2012CPCA.book..235M, 2020SIHIRbook..691D}. Any aesthetic appeal was intended to be conceptual, in the creatively novel combination of visual programming and optical astronomy calibration. It is acknowledged that such conceptuality could itself be considered an artistic mode \citep{2021EPDAPbook...62T}.
 
 More practically, BIAS was a low-stakes project for testing the capabilities of 2026-era AI tools for software engineering. In particular, it tested the capabilities of a pre-configured, \textit{free} AI tool, Microsoft Copilot. Such tools are readily accessible to a broad user community and require little setup prior to use.
 
@@ -141,7 +141,9 @@ BIAS was conceived by the author and developed with conversationally engineered 
 \section{Discussion and Conclusion}
 Esolangs can have novel semantics, to which AI systems have little or no exposure during training. AI systems can therefore struggle to generate working esolang programs \citep{2025Onwrdconf..213S}. Performance on BIAS program generation tasks may help distinguish between AI systems capable of reasoning about novel programming scenarios and those that rely on memorised patterns or retrieval-augmented generation. Because BIAS is new, successful program generation requires acquisition and application of language rules that are unlikely to have appeared in AI model training data.
 
-Whether BIAS is best understood as an esolang, a conceptual artifact, an AI-aided software engineering case study, or some combination thereof, is left to the reader. BIAS is available at:
+Whether BIAS is best understood as an esolang, a conceptual artifact, an AI-aided software engineering case study, or some combination thereof, is left to the reader.
+
+BIAS and supporting documentation (language specification, execution model, file format) are available from GitHub at:
 
 \url{https://github.com/tstenborg/bias-images-as-syntax}
 
