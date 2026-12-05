@@ -38,8 +38,9 @@
 
 \begin{document}
 
-\newcommand{\swc}{\texttt{solar\allowbreak-wavelength\allowbreak-calibration}}
+\newcommand{\swc}{\texttt{solar\allowbreak -\allowbreak wavelength\allowbreak -\allowbreak calibration}}
 \newcommand{\WCP}{\texttt{Wavelength\allowbreak Calibration\allowbreak Parameters}}
+\newcommand{\WCF}{\texttt{Wavelength\allowbreak Calibration\allowbreak Fitter}}
 
 \title{\swc: A New Tool For Computing Wavelength Solutions Of Solar Spectra}
 
@@ -69,7 +70,7 @@
 %\aindex{Eigenbrot,~A.~D.}
 
 \begin{abstract}
-Spectroscopic data require accurate wavelength solutions to fully unlock their scientific potential. While there are many tools for fitting wavelength solutions, there are no tools tailored specifically for solar data. In this talk we discuss the development of a new Python package called \swc{}, maintained by the Daniel K. Inouye Solar Telescope's Data Center and designed to accurately fit wavelength solutions to spectroscopic observations of the Sun. The novel features of this package include the use of a solar spectral atlas as opposed to line lists and the explicit treatment of telluric lines with varying intensity and an optional Doppler offset. Additionally, the parametrization of the wavelength solution does not use polynomials, as is common in other tools, but rather relies on a physically motivated model, with fit parameters corresponding to the optical  characteristics of the spectrograph. As a result, the final fit is fully compliant with the FITS parametrization of non-linear wavelength axes for grating data (\verb|AWAV-GRA|), eliminating the need to interpolate data onto a linear grid.
+Spectroscopic data require accurate wavelength solutions to fully unlock their scientific potential. While there are many tools for fitting wavelength solutions, there are no tools tailored specifically for solar data. In this paper we present a new Python package called \swc{}, maintained by the Daniel K. Inouye Solar Telescope's Data Center and designed to accurately fit wavelength solutions to spectroscopic observations of the Sun. The novel features of this package include the use of a solar spectral atlas as opposed to line lists and the explicit treatment of telluric lines with varying intensity and an optional Doppler offset. Additionally, the parametrization of the wavelength solution does not use polynomials, as is common in other tools, but rather relies on a physically motivated model, with fit parameters corresponding to the optical  characteristics of the spectrograph. As a result, the final fit is fully compliant with the FITS parametrization of non-linear wavelength axes for grating data (\verb|AWAV-GRA|), eliminating the need to interpolate data onto a linear grid.
 \end{abstract}
 
 % These lines show examples of subject index entries. At this stage these have to commented
@@ -96,7 +97,7 @@ While there are already many software options for computing wavelength solutions
 In particular, because solar telescopes can easily record spectra of the Sun, \swc{} uses a full solar atlas as its reference spectrum (in contrast to arc lamp line lists commonly used in nighttime astronomy).
 Furthermore, this package explicitly fits the presence of telluric lines in the input spectrum and has parameters to vary their strength and relative Doppler offset.
 
-In addition to capabilities more tailored to solar spectrum \swc{} has unique features that make it a useful wavelength-fitter in any context.
+In addition to capabilities more tailored to solar spectra \swc{} has unique features that make it a useful wavelength-fitter in any context.
 Most importantly is the parametrization of the wavelength solution using the FITS formalism of \citet{greisen}.
 By using this parametrization the complete wavelength solution can be simply encoded into a FITS header that can be understood natively by common FITS libraries (e.g., \verb|gWCS| \citep{gwcs} or \verb|wcslib| \citep{wcslib}) that understand the \verb|AWAV-GRA| spectral type.
 As a result, non-linear wavelength solutions do \emph{not} require interpolating data onto a linear grid so they can be described with the simpler, linear FITS WCS keys.
@@ -111,11 +112,11 @@ Further capabilities that improve fit solutions are: the ability to match the re
 Broadly speaking, \swc{} is organized into two packages: one that facilitates the definition and usage of a reference atlas, and one that encodes the physical model and performs the fit.
 
 \subsection{The \texttt{atlas} package}
-The idea of what constitues a reference atlas is defined by the abstract base class \verb|AtlasBase|, which primarily exists to codify the interface expected by the rest of the software, namely properties that return both a wavelength and transmission vector for solar and telluric spectra.
-Any atlas that is used in fitting must subclass this base class and populate these properties but the user is free to define them however they like.
+The idea of what constitues a reference atlas is defined by the abstract base class \verb|AtlasBase| that exists to codify the interface expected by the rest of the software, namely properties that return both a wavelength and transmission vector for solar and telluric spectra.
+Any atlas that is used for fitting must subclass this base class and populate these properties, but the user is free to define them however they like.
 For example, the telluric atlas transmission could be read from a lookup table or computed in real time based on a particular model of the atmosphere.
 
-To ease the usage of this library \swc{} provides two atlas classes out of the box:
+\swc{} provides two useful atlas classes out of the box:
 \begin{description}
 \item [\texttt{Atlas}] The default atlas.
 This atlas type downloads solar and telluric transmission spectra from the internet.
@@ -127,7 +128,7 @@ It has a sensible default \citep{default_atlas}, but can easily retreive any set
 The majority of the structure in the \verb|fitter| package is designed to define the physical model used for fitting.
 The core object in this package is the \WCP{} class that holds all of the fitting priors: parameter values (or initial guesses if they are free in the fit), their bounds, and whether they are free or fixed in the fit.
 The full list of parameters for the physical model is shown in Table \ref{tab:params}.
-These parameters contain both the core WCS parameters that define the wavelength fit and parameters used to match the reference atlas spectral shape as closely as possible to that of the input spectrum (e.g., contiuum level, resolving power, etc.).
+These parameters contain both the core WCS parameters that define the wavelength solution and parameters used to match the reference atlas spectral shape as closely as possible to that of the input spectrum (e.g., contiuum level, resolving power, etc.).
 
 \begin{table}[ht]
   \begin{center}
@@ -154,52 +155,53 @@ These parameters contain both the core WCS parameters that define the wavelength
   \end{center}
 \end{table}
 
-\verb|WavelengthCalibrationParametres| is instantitated with some or all of the parmeters listed in Table \ref{tab:params} and, optionally, an instance of the \verb|FitFlagsModel| and/or \verb|BoundsModel| classes.
+\verb|WavelengthCalibrationParametres| is instantitated with some or all of the parmeters listed in Table \ref{tab:params} (many have default values) and, optionally, an instance of the \verb|FitFlagsModel| and/or \verb|BoundsModel| classes.
 The \verb|FitFlagsModel| is how a user controls which input parameters are free in the fit and the \verb|BoundsModel| allows a user to set fitting bounds on the parameters that are fit.
-Setting reasonable fitting bounds is an excellent way for a user to use their knowledge of their setup to improve fitting performance.
+Setting reasonable fitting bounds is an excellent way for a user to use knowledge of their setup to improve fitting performance. Bounds are required for some fitting alogrithms (e.g., \texttt{differential\allowbreak\_\allowbreak evolution}).
 
 \subsection{Computing a fit and using the output}
-The \verb|WavelengthCalibrationFitter| class is the top-level interface class used to fit wavelength solutions.
-It is instantiated with instances of both an \verb|Atlas| class and a \WCP{} class and then can be called directly with the input spectrum to be fit, which will return an object containing the fit result.
+The \WCF{} class is the top-level interface class used to fit wavelength solutions.
+It is instantiated with instances of both an \verb|Atlas| class and a \WCP{} class and is then called directly with the input spectrum to be fit.
 The fitting call can take additional arguments that are passed to \verb|lmfit| or \verb|scipy.optimize| and can be used to set the details of the fitting algorithm.
-For example, a specific fitting algorithm can be set via the \verb|method| argument.
 
-The result of a fit contains useful by-products of the fit and, most importantly, a method that prints out the full set of WCS keys needed to parametrize the fit according to the FITS standard.
-An example usage is show below where \verb|params| is an instance of \WCP{} and \verb|atlas| is an instance of \verb|Atlas|:
-{\footnotesize
-\begin{verbatim}
->>> fitter = WavelengthCalibrationFitter(
-      input_parameters=params,
-      atlas=atlas
-      )
+When called a \WCF{} object returns a \texttt{Fit\allowbreak Result} object that contains the results and information about the fit ($\chi^2$, etc.).
+It also has a method that produces a python dictionary containing the full set of FITS header key/values that parametrize the best fit wavelength solution: \verb|CTYPEn|, \verb|CUNITn|, \verb|CRPIXn|, \verb|CRVALn|, \verb|CDELTn|, \verb|PVn_0|, \verb|PVn_1|, \verb|PVn_2| (the specific axis, \verb|n|, is set when calling the method).
+%% The result of a fit contains useful by-products of the fit and, most importantly, a method that prints out the full set of WCS keys needed to parametrize the fit according to the FITS standard.
+%% An example usage is show below where \verb|params| is an instance of \WCP{} and \verb|atlas| is an instance of \verb|Atlas|:
+%% {\footnotesize
+%% \begin{verbatim}
+%% >>> fitter = WavelengthCalibrationFitter(
+%%       input_parameters=params,
+%%       atlas=atlas
+%%       )
 
-# Run the actual fit
->>> fit_result = fitter(
-      input_spectrum=spectrum,
-      method="differential_evolution",
-      tol=1e-10
-      )
+%% # Run the actual fit
+%% >>> fit_result = fitter(
+%%       input_spectrum=spectrum,
+%%       method="differential_evolution",
+%%       tol=1e-10
+%%       )
 
-# Print the solution as a FITS header
->>> print(fit_result.wavelength_parameters.to_header(axis_num=2))
-{'CTYPE2': 'AWAV-GRA',
- 'CUNIT2': 'nm',
- 'CRPIX2': 491,
- 'CRVAL2': 630.1492172228517,
- 'CDELT2': 0.001280789155906839,
- 'PV2_0': 2300,
- 'PV2_1': 34,
- 'PV2_2': 36.1524}
-\end{verbatim}
-}
+%% # Print the solution as a FITS header
+%% >>> print(fit_result.wavelength_parameters.to_header(axis_num=2))
+%% {'CTYPE2': 'AWAV-GRA',
+%%  'CUNIT2': 'nm',
+%%  'CRPIX2': 491,
+%%  'CRVAL2': 630.1492172228517,
+%%  'CDELT2': 0.001280789155906839,
+%%  'PV2_0': 2300,
+%%  'PV2_1': 34,
+%%  'PV2_2': 36.1524}
+%% \end{verbatim}
+%% }
 
 \section{Extensibility}
 Great care has been made to allow a user to modify the core mechanisms of \swc{} to suit any peculiarities of their specific problem.
 The classes that define fitting priors (\WCP{} and \texttt{Atlas\allowbreak Base}) can be easily subclassed to add additional priors or modify behavior; all that's required is adherence to interfaces expected by \texttt{Wavelength\allowbreak Calibration\allowbreak Fitter}.
 
 For example, \WCP{} can be modified to allow a custom continuum function to be fit simultaneously with the wavelength fit.
-This can be extremely useful for data with a non-flat continuum (perhaps caused by a poor illumination correction) and a high density of spectral lines; a simple fit to the continuum could be affected by the specral lines, but simultaneous fit of the lines and continuum can easily disentangle these two signals.
-A full example of this modification can be found in the online documentation (\url{https://docs.dkist.nso.edu/projects/solar-wavelength-calibration}).
+This can be extremely useful for data with a non-flat continuum (perhaps caused by a poor illumination correction) and a high density of spectral lines; a simple fit to the continuum could be affected by the specral lines, but a simultaneous fit of the lines and continuum can easily disentangle these two signals.
+A full example of this modification can be found in the online documentation\footnote{\url{https://docs.dkist.nso.edu/projects/solar-wavelength-calibration/en/latest/advanced_usage.html\#custom-continuum-parameterization}}.
 
 Finally, it should be noted that, while the default structure of the library is geared to solar data, at its core \swc{} is a tool for matching an input spectrum to a reference by fitting FITS WCS parameters.
 Simple changes to the reference spectrum and, perhaps, the fit parameters can allow fits for \emph{any} spectral data.
@@ -208,7 +210,7 @@ Simple changes to the reference spectrum and, perhaps, the fit parameters can al
 \swc{} is a simple, yet powerful, tool for fitting wavelength solutions to spectral data.
 It is unique for its use of the FITS WCS parametrization and, while it is designed for solar data, its high extensibility potential makes it a viable tool for any type of spectral data.
 
-\acknowledgements ADE would like to thank the team at the US National Science Foundation (NSF) Daniel K. Inouye Solar Telescope (DKIST) who were instrumental in co-writing \swc{}, in particular A. Derks, K. Larson, T. Schad, and F. Watson.
+\acknowledgements ADE would like to thank the team at the US National Science Foundation (NSF) Daniel K. Inouye Solar Telescope (DKIST) who co-wrote \swc{}, in particular A. Derks, K. Larson, T. Schad, and F. Watson.
 The DKIST was built and operated by the NSF National Solar Observatory, which is managed by the Association of Universities for Research in Astronomy, Inc., and funded under a cooperative agreement with the NSF.
 
 \bibliography{C805}
