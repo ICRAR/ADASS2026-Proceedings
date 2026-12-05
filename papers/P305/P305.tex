@@ -61,12 +61,12 @@ Sandbox testing provided evidence for evaluating the proposals. The checks depen
 
 The reviewed queries came from several applications and accessed both partitioned and non-partitioned tables, including joins across multiple tables. The review focused on query structure, unnecessary full table scans, and opportunities to improve performance.
 
-The model analyzed the application code alongside a previously prepared inventory of queries and example results. Based on this analysis, it proposed stored procedures and wrappers for calling them from the applications. We reviewed and tested the proposed procedures and wrappers. Integration has begun across several components of the mission's ground data processing system, with substantial work still remaining.
+The model analyzed the application code alongside a previously prepared inventory of queries and example results. Based on this analysis, it proposed stored procedures and wrappers for calling them from the applications. We reviewed and tested the proposed procedures and wrappers. Integration has begun across several components of the mission's survey data system, with substantial work still remaining.
 
 Based on sandbox tests with only a few partitions, the model concluded that partitioning did not require special consideration. These tests did not establish how the queries would perform at the expected database scale. We therefore made the requirement to account for partitioning explicit in the prompt. The model then added filters on the partition keys to its proposed queries so that PostgreSQL could exclude irrelevant partitions from the scans.
 
 \section{Conclusion}
-LLMs helped us analyze application code, review database queries, and prepare stored procedures and application wrappers. We reviewed and tested these proposals, and integration has begun across several components of the mission's ground data processing system. In our experience, LLM assistance reduced the time spent searching documentation and checking syntax and API usage. The work highlighted the importance of accurate schema context, explicit requirements, and interpreting sandbox results in light of the expected database scale. Engineering judgment remained essential in assessing proposals and deciding what required revision or further testing.
+LLMs helped us analyze application code, review database queries, and prepare stored procedures and application wrappers. We reviewed and tested these proposals, and integration has begun across several components of the mission's survey data system. In our experience, LLM assistance reduced the time spent searching documentation and checking syntax and API usage. The work highlighted the importance of accurate schema context, explicit requirements, and interpreting sandbox results in light of the expected database scale. Engineering judgment remained essential in assessing proposals and deciding what required revision or further testing.
 
 
 
