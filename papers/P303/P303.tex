@@ -104,10 +104,7 @@ An example BIAS program is shown in Figure \ref{bias-fig-1}. BIAS programs are i
 
 BIAS supports scalar, array and table data structures. Its instruction set facilitates flow control, arithmetic and vector operations with native floating-point support. Floating-point support exists in some visual esolangs (e.g., Floater), but not all (e.g., Piet).
 
-% Figure 1, EPS version.
-\articlefigure[width=0.6\textwidth]{P303_f1.eps}{bias-fig-1}{In BIAS, programs are images. This $30\times15$ greyscale image reads two floating-point values from a data sidecar, and computes $100.0 + 17.0 = 117.0$.}
-% Figure 1, alternate PNG version, if desired.
-%\articlefigure[width=0.6\textwidth]{P303_f1.png}{bias-fig-1}{In BIAS, programs are images. This $30\times15$ greyscale image reads two floating-point values from a data sidecar, and computes $100.0 + 17.0 = 117.0$.}
+\articlefigure[width=0.6\textwidth]{P303_f1.png}{bias-fig-1}{In BIAS, programs are images. This $30\times15$ greyscale image reads two floating-point values from a data sidecar, and computes $100.0 + 17.0 = 117.0$.}
 
 \subsubsection{Hybrid Data Sidecar}
 BIAS programs support two data sidecars. FITS ASCII headers provide simple key-value data and metadata. A \textit{BIASDATA} BINTABLE extension provides bulk numerical input such as constants, arrays and tables.
@@ -129,10 +126,7 @@ Operands are positional parameters for opcodes. Ordering is determined geometric
 
 Opcodes and their ordered operands are then saved as BIAS Instructions.
 
-% Figure 2, EPS version.
-\articlefigure[width=0.6\textwidth]{P303_f2.eps}{bias-fig-2}{An opcode appears as a central pixel region encircled by satellite operand regions. The operands are ordered clockwise, using angular offsets measured from the positive x-axis of a Cartesian plane whose origin lies at the opcode centroid.}
-% Figure 2, alternate PNG version, if desired.
-%\articlefigure[width=0.6\textwidth]{P303_f2.png}{bias-fig-2}{An opcode appears as a central pixel region encircled by satellite operand regions. The operands are ordered clockwise, using angular offsets measured from the positive x-axis of a Cartesian plane whose origin lies at the opcode centroid.}
+\articlefigure[width=0.6\textwidth]{P303_f2.png}{bias-fig-2}{An opcode appears as a central pixel region encircled by satellite operand regions. The operands are ordered clockwise, using angular offsets measured from the positive x-axis of a Cartesian plane whose origin lies at the opcode centroid.}
 
 \subsubsection{Execution Pointer}
 BIAS maintains an execution pointer that traverses program pixels. Pointer state includes the current pixel, active region and traversal direction.
