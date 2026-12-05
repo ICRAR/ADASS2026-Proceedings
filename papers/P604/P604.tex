@@ -157,7 +157,7 @@ The pipeline is primarily developed by telescope and camera experts rather than 
 
 \section{ATRAN\_WEB for ATRAN\_SDC}
 
-ATRAN\_WEB is a web application for the calculation of atmospheric transmission spectra, available at \url{https://atran.sofiadatacenter.de}. It replaces the discontinued NASA ATRAN web interface and ensures continued access to atmospheric transmission calculations for infrared astronomy, for airborne as well as ground-based observations. It uses ATRAN\_SDC as backend, a modified version of Steve Lord's original ATRAN. A detailed description is given in the companion ADASS 2026 contribution by A.~\citet{P809_adassxxxv}.
+ATRAN\_WEB is a web application for the calculation of atmospheric transmission spectra, available at \url{https://atran.sofiadatacenter.de}. It replaces the discontinued NASA ATRAN web interface and ensures continued access to atmospheric transmission calculations for infrared astronomy, for airborne as well as ground-based observations. It uses ATRAN\_SDC as backend, a modified version of Steve Lord's original ATRAN with permission by the author. A detailed description is given in the companion ADASS 2026 contribution by A.~\citet{P809_adassxxxv}.
 %\articlefigure[width=0.6\textwidth]{P604_f2}{P604_f2}{Screenshot of ATRAN\_WEB}
 
 The development of this service illustrates two challenges. First, the initial version of the web application was created with the help of AI-assisted coding, which did not meet requirements to be used as a public-facing web service. Second, requests from users with niche applications led to feature creep. We responded with manual code and security reviews of the code.  Feature requests are discussed in GitHub issues and pull requests. This makes the decisions transparent and allows us to weigh the benefit for the community against the maintenance burden of each new feature.
@@ -169,7 +169,7 @@ The SDC aims to host all SOFIA data in a searchable archive that complies with t
 \citep{36239_adassxxiii}
 as the server software. The host is online\footnote{\url{https://vo.sofiadatacenter.de}}, but the public services are still rudimentary.
 
-The main challenges are the large and heterogeneous source dataset, the complex relations and metadata structure of SOFIA observations, and the complex setup of the resource descriptors that are needed for the data ingestion. To meet them, dedicated science instrument experts work together with software engineers. In addition, we receive direct support from the upstream software provider, the Astronomisches Rechen-Institut (ARI) in Heidelberg.
+The main challenges are the large and heterogeneous source dataset, the complex and sometimes historically evolved relations and metadata structure of SOFIA observations, and the complex setup of the resource descriptors that are needed for the data ingestion. To meet them, dedicated science instrument experts work together with software engineers. In addition, we receive direct support from the upstream software provider, the Astronomisches Rechen-Institut (ARI) in Heidelberg.
 
 
 \section{Summary and Outlook}
@@ -182,14 +182,14 @@ All projects use Git-based development with issues, pull requests, and code revi
 %\item \textbf{Automated testing.}
 CI/CD with a unit test suite protects the scientific results against changes in the code and in its dependencies.
 %\item \textbf{Pairing of expertise.}
-Instrument and science experts are paired with software engineers, and each side learns about the field of the other.
+Instrument experts and astronomers are paired with software engineers, and each side learns about the field of the other.
 %\item \textbf{Critical review of generated code.}
 Where AI-assisted coding was used, manual code and security reviews are required before a tool is made public.
 %\item \textbf{Persistent and open products.}
 Open repositories, documentation, and citable publication of calibration files and data products through DaRUS and the VO make the results reproducible for the community.
 %\end{itemize}
 
-The practices described here allow software and expertise from an operational observatory to evolve into a sustainable infrastructure that serves the astronomical community well beyond the lifetime of the original mission. The next steps are the integration of the science instrument and imager products into the public SOFIA archive and the opening of the SDC Virtual Observatory for public services.
+The practices described here allow software and expertise from an operational observatory to evolve into a sustainable infrastructure that serves the astronomical community well beyond the operational lifetime of the original mission. The next steps are the integration of the science instrument and imager products into the public SOFIA archive and the opening of the SDC Virtual Observatory for public services.
 
 
 
