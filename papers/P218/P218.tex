@@ -34,199 +34,167 @@
 % Use mixed case type for the shortened title
 % Ensure shortened title does not cause an overfull hbox LaTeX error
 % See ASPmanual2010.pdf 2.1.4  and ManuscriptInstructions.pdf for more details
-\markboth{Author1, Author2, and Author3}{Short Title}
+\markboth{Riedel, Taylor, and Polsterer}{Towards Plug-and-Play Machine Learning in Astronomy}
 
 \begin{document}
-
-\title{ADASS Author Template with Long Title}
-
-% Note the position of the comma between the author name and the 
-% affiliation number.
-% Authors surnames should come after first names or initials, eg John Smith, or J. Smith.
-% Author names should be separated by commas.
-% The final author should be preceded by "and".
-% Affiliations should not be repeated across multiple \affil commands. If several
-% authors share an affiliation this should be in a single \affil which can then
-% be referenced for several author names. If only one affiliation, no footnotes are needed.
-% See ManuscriptInstructions.pdf and ASP's manual2010.pdf 3.1.4 for more details
-\author{Sample~Author1,$^1$ Sample~Author2,$^2$ and Sample~Author3$^2$}
-\affil{$^1$Institution Name, Institution City, State/Province, Country; \email{AuthorEmail@email.edu}}
-\affil{$^2$Institution Name, Institution City, State/Province, Country}
-
-% This section is for ADS Processing.  There must be one line per author. paperauthor has 9 arguments.
-\paperauthor{Sample~Author1}{Author1Email@email.edu}{ORCID_Or_Blank}{Author1 Institution}{Author1 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author2}{Author2Email@email.edu}{ORCID_Or_Blank}{Author2 Institution}{Author2 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author3}{Author3Email@email.edu}{ORCID_Or_Blank}{Author3 Institution}{Author3 Department}{City}{State/Province}{Postal Code}{Country}
-
-% There should be one \aindex line (commented out) for each author. These are used to
-% build up the author index for the Proceedings. The surname must come first, followed by
-% initials. Note the use of ~ before each initial to control spacing.
-% The \author entries (see above) have surname last. These \aindex entries have
-% surname first.
-% The Aindex.py command willl create them for you after you have constructed the \author
-% The first entry should be the first author, for bold-facing the author index page-reference
-
-%\aindex{FistAuthor1,~S.~A.}
-%\aindex{Author2,~S.~B.}
-%\aindex{Author3,~S.}
-
-
-\begin{abstract}
-This is the ADASS 2025 author template file.  This is based on the
-Astronomical Society of the Pacific (ASP) 2021 template, but has been
-modified to reflect the specific ADASS requirements.
-\end{abstract}
-
-% These lines show examples of subject index entries. At this stage these have to commented
-% out, and need to be on separate lines. Eventually, they will be automatically uncommented
-% and used to generate entries in the Subject Index at the end of the Proceedings volume.
-% Don't leave these in! - replace them with ones relevant to your paper.
-%\ssindex{FOOBAR!conference!ADASS 2019}
-%\ssindex{FOOBAR!organisations!ASP}
-
-% These lines show examples of ASCL index entries. At this stage these have to commented
-% out, and need to be on separate lines. Eventually, they will be automatically uncommented
-% and used to generate entries in the ASCL Index at the end of the Proceedings volume.
-% The ascl.py command will scan your paper on possible code names.
-% Don't leave these in! - replace them with ones relevant to your paper.
-%\ooindex{FOOBAR, ascl:1101.010}
-
-
-\section{The Template}
-To fill in this template, make sure that you read and follow the ASPCS Instructions for Authors and Editors available for download online. Further hints and tips for including graphics, tables, citations, and other formatting helps are available there. With this template, you should have received a copy of the specific ADASS manuscript instructions, and you should also read these.
-
-\subsection{The Author Checklist}
-The following checklist should be followed when writing a submission to a conference proceedings to be published by the ASP for ADASS. The references are to sections in the ADASS manuscript instructions.\footnote{Most URLs should be in a footnote like this one.  In this case, you can download the online material from \url{http://www.adass.org}.} 
-
-\begin{itemize}
-\checklistitemize
-
-\item References must all use BibTeX entries in a .bib file. No use of \verb"\bibitem"! (Even though some older ASP templates have them.) (See References.)
-\item All references must be cited in the text, usually using \verb"\citet" or \verb"\citep".  Do not use \verb"\cite". (See References.)
-\item No LaTeX warnings. Particularly, no overfull hboxes or unresolved references. (See LaTeX warnings and errors.)
-\item No use of \verb"\usepackage" except for \verb"\usepackage{asp2023}". (See LaTeX packages and commands.)
-\item No use of \verb"\renewcommand" or \verb"\renewenvironment". (See LaTeX packages and commands.)
-\item Arguments to \verb"\citep" etc., should use ADS type references where possible, fall back on <author><year> or something suitably unique if not. (See References.)
-\item References in the text are all generated automatically (using \verb"\citep" etc), not put in explicitly as ordinary text that just looks like a generated reference. (See References.)
-\item Definitely no LaTeX errors. (See LaTeX warnings and errors.)
-\item Paper is the right length. References don't spill over into one more page. (See Length of Paper.)
-\item Paper has an abstract. (See Length of Paper.)
-\item References are to things that actually exist and can be expected to continue to exist. Not papers ``in preparation'' or URLs for blog items. (See References.)
-\item Graphics files have to be .eps encapsulated Postscript format. Yes they do! Sorry, but they do. (See Figures.)
-\item Name all the files properly:- figures are <paper>\_f<n>.eps, eg O1-3\_f1.eps. Paper names use dashes not periods, O1-3.tex not O1.3.tex. Posters now use the same naming convention as oral papers, e.g.\ X3-21. (See File names and Paper IDs.)
-\item Figure captions should make sense if the figure is printed in monochrome - because it will be! (See Figures.)
-\item Figures are legible at the size ADASS Proceedings volumes are printed, which is quite small. (See Figures.)
-\item Copyright forms signed and filled out - don't use electronic signatures. (See Miscellany.)
-\item Author lists follow the correct format: comma separated, with an `and' for the final author. (See Authors and Affiliations.)
-\item The first author of the paper must be the person who presented the paper at the conference. (See Authors and Affiliations.)
-\item No repetition of affiliations - list each organisation once, with multiple e-mail addresses if you really must. (See Authors and Affiliations.)
-\item Running heads should fit in the same horizontal space as the text does, not pushing the page numbers over to the right. (See LaTeX warnings and errors.)
-\item Run through a spelling checker. (I know that can be tricky with LaTeX.) (See Content and Typesetting.)
-\item Proofread, or have the text proofread, to check for proper English usage. In particular, note that ``allows to'' is not conventional English, and English uses articles (`a',`an',`the') in places where other languages, particularly Eastern European languages, don't have them. (See Content and Typesetting.)
-\end{itemize}
-
-\section{Compiling}
-It is highly recommended that all figures be non-`eps' format, i.e., `png' or `jpg.'  For this case, compiling this article is done simply by using the command \texttt{pdflatex} at least twice on the command line from inside the same folder as the article LaTeX `.tex' file.  If there are references to `eps' image files, pdfLaTeX will not work, and the images should be converted to a non-`eps' type of image file format.
-
-\section{Text}
-Sometimes you just need to have different styles of fonts.  \emph{Sometimes you just need to have different styles of fonts.} \textbf{Sometimes you just need to have different styles of fonts.}
-
-Sometimes you just need to have different sizes of fonts.  {\small Sometimes you just need to have different sizes of fonts.} {\footnotesize Sometimes you just need to have different sizes of fonts.}  It would be very rare to require larger fonts within an ASP volume.
-
-Do \emph{not} reduce the size of the main text font to try to squeeze more content into the paper. It will be restored by the editors and the paper will be rejected as too long.
-
-\section{Math}
-Sometimes authors include formulas inside the main text which should always be enclosed within \$ signs.  Look at the Pythagorean Formula $a^2 + b^2 = c^2$.
-
-Sometimes authors include formulas on their own lines.  This example uses the \verb"displaymath" environment which does not include an equation number.  To include an equation number, use the \verb"equation" environment.
-\begin{displaymath}
-c = \sqrt{a^2 + b^2} \qquad \textrm{Pythagorean Theorem}
-\end{displaymath}
-
-\section{Lists}
-\label{ex_lists}
-There are a lot of ways to make lists including itemized lists with bullets, for which you use  (\verb"\begin{itemize}"), numbered lists (\verb"\begin{enumerate}"), and description lists (\verb"\begin{description}").  This is an example of an itemized list.
-
-\subsection{Itemized Lists}
-Here is an itemized list:
-\begin{itemize}
-\item Item 1
-\item Item 2
-\end{itemize}
-
-
-\section{Table}
-Here is an example table that has three colums with various justification and row spacing.
-
-\begin{table}[!ht]
-\caption{Tables in \LaTeXe}
-\smallskip
-\begin{center}
-{\small
-\begin{tabular}{llc}  % l = left, c = centered
-\tableline
-\noalign{\smallskip}
-First Column & Second Column & Third Column:\\
-\noalign{\smallskip}
-\tableline
-\noalign{\smallskip}
-First Row, First Column & First Row, Second Column & First Row, Third Column \\
-Second Row, First Column & Second Row, Second Column & Second Row, Third Column \\
-Third Row, First Column & Third Row, Second Column & Third Row, Third Column \\
-\noalign{\smallskip}
-\tableline % Sometimes you just need a line between table rows
-\noalign{\smallskip}
-Fourth Row, First Column & ~ & Fourth Row, Third Column \\ % Sometimes you have empty cells
-\noalign{\smallskip} % Sometimes you just need space between table rows
-Fifth Row First Column & Fifth Row, Second Column & Fifth Row, Third Column\\ % No \\ if the last row
-\noalign{\smallskip}
-\tableline\
-\end{tabular}
-}
-\end{center}
-\end{table}
-\noindent These tables can get a little messy, but this format is the most common.
-
-\section{Images}
-For some figures, see Figures \ref{ex_fig1}- \ref{ex_fig3}.
-
-These figures have been converted to the `png' image format.  Notice
-that the references to the figures do not need to include the file
-extension and that the pdfLaTeX compiler recognizes the non-`eps'
-image files.
-
- 
-\articlefigure[width=0.65\textwidth]{example.jpg}{ex_fig1}{Welcome to 1365.  Size adjusted to be a little smaller than full.}
-% It is possible to reduce the size of a figure among other changes (see the instructions).  Here is an example:
-% \articlefigure[width=.5\textwidth]{example_image}{ex_fig1_reduced}{Welcome to 1953 a little smaller.}
-
-\articlefiguretwo{example}{example}{ex_fig2}{Now there are two of them.  \emph{Left:} An image from long ago.  \emph{Right:} The same exact thing.}
-% There is a figure command allowing for three figures:
-% \articlefigurethree{example.eps}{example.eps}{example.eps}{ex_fig1_triple}{Now there are three of them.}
-
-\articlefigurefour{example}{example}{example}{example}{ex_fig3}{Now four of them?}
-
-\clearpage % To force this stuff to happen by this point in the text, otherwise these will probably end up after the references.
-
-There are also the landscape versions \verb"\articlelandscapefigure" and \\
-\verb"\articlelandscapefiguretwo" which are further described in the instructions.
-
-\section{References}
-References must be provided in BibTeX format, in a .bib file, and should usually be referenced using \verb"\citet" or \verb"\citep". The file example.bib supplied with this template is taken from an ADASS 2015 paper, and includes references to previous ADASS proceedings 
-\citep[such as][]{1999ASPC..172..487P} and to papers in what was then the current 2015 proceedings (e.g.\ \citet{O11-4_adassxxv}). Note that the `TBD' entries that appear for papers in the current proceedings will be dealt with by the ADASS editors when the final volume is produced. The example .bib file has a large number of references unused by this template file; such unused references have been left in as an example, but should be removed before a paper is submitted.
-
-\section{Conference Photographs}
-
-At the end of this template you may find a commented line with the bookpartphoto where the editors could decided to add a conference photo,
-might there be enough room at the end of your paper. Leave this comment in, do not supply your own photos in this paper but contact the editors
-if you have some interesting shots.
-
-\acknowledgements The ASP would like to thank the dedicated researchers who are publishing with the ASP.  It will make things a lot easier if you keep this text on the same line as the \verb"\acknowledgements" command. Place it just before the bibliography. It's optional of course.
-
-
-\bibliography{P218}  % For BibTex
-
-% if we have space left, we might add a conference photograph here. Leave commented for now.
-% \bookpartphoto[width=1.0\textwidth]{foobar.eps}{FooBar Photo (Photo: Any Photographer)}
-
+	
+	\title{Towards Plug-and-Play Machine Learning in Astronomy}
+	
+	% Note the position of the comma between the author name and the 
+	% affiliation number.
+	% Authors surnames should come after first Kontaktnames or initials, eg John Smith, or J. Smith.
+	% Author names should be separated by commas.
+	% The final author should be preceded by "and".
+	% Affiliations should not be repeated across multiple \affil commands. If several
+	% authors share an affiliation this should be in a single \affil which can then
+	% be referenced for several author names. If only one affiliation, no footnotes are needed.
+	% See ManuscriptInstructions.pdf and ASP's manual2010.pdf 3.1.4 for more details
+	\author{Johanna Riedel,$^1$ Mark Taylor,$^2$ and Kai Polsterer$^1$}
+	\affil{$^1$HITS gGmbH, Heidelberg, Germany; \email{johanna.riedel@h-its.org}, \email{kai.polsterer@h-its.org}}
+	\affil{$^2$University of Bristol, Bristol, United Kingdom; \email{m.b.taylor@bristol.ac.uk}}
+	
+	% This section is for ADS Processing.  There must be one line per author. paperauthor has 9 arguments.
+	\paperauthor{Johanna Riedel}{johanna.riedel@h-its.org}{0009-0009-8504-3037
+	}{HITS gGmbH}{Astroinformatics}{Heidelberg}{Baden-W\"{u}rttemberg}{69118}{Germany}
+	\paperauthor{Mark Taylor}{m.b.taylor@bristol.ac.uk}{0000-0002-4209-1479}{University of Bristol}{School of Physics}{Bristol}{England}{BS8 1QU}{United Kingdom}
+	\paperauthor{Kai Polsterer}{kai.polsterer@h-its.org}{0000-0002-3435-1912}{HITS gGmbH}{Astroinformatics}{Heidelberg}{Baden-W\"{u}rttemberg}{69118}{Germany}
+	
+	% There should be one \aindex line (commented out) for each author. These are used to
+	% build up the author index for the Proceedings. The surname must come first, followed by
+	% initials. Note the use of ~ before each initial to control spacing.
+	% The \author entries (see above) have surname last. These \aindex entries have
+	% surname first.
+	% The Aindex.py command willl create them for you after you have constructed the \author
+	% The first entry should be the first author, for bold-facing the author index page-reference
+	
+	%\aindex{Riedel,~J.}
+	%\aindex{Taylor,~M.}
+	%\aindex{Polsterer,~K.}
+	
+	
+	\begin{abstract}
+		In astronomy, likewise to many other disciplines, Machine Learning (ML) has become increasingly important, even before the current Artificial Intelligence (AI) revolution.
+		Current scientific analysis workflows frequently force researchers to repeatedly extract and preprocess data in specific formats for using them in their individual ML tools.
+		We present a novel concept to extends the International Virtual Observatory Alliance (IVOA) vision of interoperability to pretrained ML models.
+		Our goal is to enable an easy integration of ML models into existing astronomical tools, services, and platforms.
+		By using standardized model representations such as ONNX \citep{onnxruntime}, our approach enables models to be tested on diverse datasets without significant additional effort.
+		This standardization makes models interchangeable, allows fair comparisons, accelerates iterative development, and simplifies the extension of tools with individual functionalities.
+		Finally, we present a prototype that integrates various custom-built ML models into TOPCAT \citep{TOPCAT}, showcasing practical tasks such as automatic classification of quasars or redshift estimation.
+	\end{abstract}
+	
+	% These lines show examples of subject index entries. At this stage these have to commented
+	% out, and need to be on separate lines. Eventually, they will be automatically uncommented
+	% and used to generate entries in the Subject Index at the end of the Proceedings volume.
+	% Don't leave these in! - replace them with ones relevant to your paper.
+	%\ssindex{FOOBAR!conference!ADASS 2019}
+	%\ssindex{FOOBAR!organisations!ASP}
+	
+	% These lines show examples of ASCL index entries. At this stage these have to commented
+	% out, and need to be on separate lines. Eventually, they will be automatically uncommented
+	% and used to generate entries in the ASCL Index at the end of the Proceedings volume.
+	% The ascl.py command will scan your paper on possible code names.
+	% Don't leave these in! - replace them with ones relevant to your paper.
+	%\ooindex{FOOBAR, ascl:1101.010}
+	
+	
+	\section{Introduction}
+	Machine learning is now a widely applied approach in astronomy, used to, e.g., classify sources, estimate physical parameters such as photometric redshifts, or find rare objects in large surveys.
+	Yet working with these models remains to be cumbersome: a model is trained in one framework, described in a paper, and at best released as scripts and weight files tied to a specific software stack.
+	Applying this to new data demands an export of the data out of the tool used for exploration, conversion to the model's code interface, running the inference process in a dedicated environment, and finally importing the results back. 
+	This impedes both, the reuse and the independent validation of published models.
+	
+	Astronomy has solved a closely related problem before: thanks to the standards of the IVOA, information represented by, e.g., tables, images, and spectra can easily be shared between archives and tools.
+	We argue that ML models should be treated the same way, as interoperable, self-describing resources that are published alongside papers and plugged directly into the tools, astronomers already use.
+	Below we outline this concept, present a prototype in TOPCAT, and discuss the next steps.
+	
+	\section{Concept: Interoperable Machine Learning Models}
+	\label{sec:concept}
+	Plug-and-play ML requires a model representation that is independent of the training framework.
+	The Open Neural Network Exchange \citep[ONNX;][]{onnx}, an open-source project hosted by the Linux Foundation, provides this by defining a common set of operators and a common file format.
+	A model trained in, e.g., PyTorch \citep{pytorch} can be exported to a single \texttt{.onnx} file and executed from other languages via runtimes such as ONNX Runtime \citep{onnxruntime}, which offers bindings for Python, C/C++, Java and JavaScript, among others.
+	
+	Our vision is a culture in which models are published in an interoperable representation, together with the papers describing them, enabling others to import and utilize them.
+	The proposed concept bears four main advantages:
+	\begin{enumerate}
+		\item \emph{Interchangeability:} models can be selected according to the user's needs and preferences; same models can be used in different applications.
+		\item \emph{Comparisons and Reproducibility:} models from different researchers can be evaluated under the same conditions, without the necessity of re-implementing them or accessing the data they had been trained on.
+		\item \emph{Accelerated development:} the time between publication of a new model and its application is decreased, and by having a larger community using, checking, and benchmarking, helps to find weaknesses, feed them back, and thereby help to further improve them.
+		\item \emph{Extensible tools:} a specific ML functionality missing in your preferred tool or workflow is no longer an issue because of the plug-and-play concept of models as extensions.
+	\end{enumerate}
+	
+	\section{Prototype: Running ONNX Models in TOPCAT}
+	\label{sec:prototype}
+	
+	To test the concept, we added ONNX model execution to TOPCAT \citep{TOPCAT}, a widely used interactive tool for exploring tabular data.
+	
+	\paragraph{Example Model} Our test model predicts the redshifts of quasars based on their $u,g,r,i,z$ photometry and was trained on data from SDSS Data Release 19 \citep{SDSSDR19} in PyTorch.
+	Instead of a point estimate, the model predicts a full probability density function (PDF), so that both, the redshift and uncertainty are estimated for every object, allowing a selection according to value and certainty \citep{disanto2018}.
+	We choose a mixture density network \citep[MDN;][]{bishop1994} (Figure~\ref{fig:mdn}): a neural network mapping the input vector $\mathbf{x}$ to the parameters of a Gaussian mixture, with $K=3$ components.
+	\begin{equation}
+		p(z\,|\,\mathbf{x}) = \sum_{k=1}^{K} \pi_k(\mathbf{x})\,
+		\mathcal{N}\!\left(z \,\middle|\, \mu_k(\mathbf{x}), \sigma_k^2(\mathbf{x})\right),
+		\qquad \sum_{k=1}^{K}\pi_k = 1 ,
+	\end{equation}
+	
+	\articlefigure[width=0.62\textwidth]{P218_f1}{fig:mdn}{
+		The mixture density network: photometry is mapped by a neural network
+		to the parameters of a Gaussian mixture, which gives the redshift PDF.}
+	
+	\paragraph{Export alongside Metadata} To be able to apply a model without knowing its origin, the file must specify how to use it.
+	When exporting with \texttt{torch.onnx.export} we therefore name all inputs and outputs explicitly and supply a dummy input of the correct shape, from which ONNX derives the graph and tensor shapes.
+	Our model has a 5D input value, and three 3D outputs, \texttt{pi}, \texttt{sigma} and \texttt{mean}, respectively.
+	
+	\paragraph{TOPCAT Integration} The prototype\footnote{\url{https://www.star.bristol.ac.uk/mbt/releases/topcat/pre/topcat-full_onnx.jar}} adds a ``Run ONNX Model'' window (Figure~\ref{fig:topcat}).
+	After selecting an \texttt{.onnx} file, TOPCAT reads its metadata and lists the inputs and outputs with their types and dimensions.
+	Each input is bundled via a TOPCAT expression; here, \texttt{array(\$1,\$2,\$3,\$4,\$5)} combines the five photometric columns into the input vector.
+	For each output column the user can specify a name.
+	When run, the predictions are added to the table as array-valued columns that can immediately be plotted, combined in further expressions (e.g.\ to derive the width of the PDF), or used to select based on predicted uncertainties.
+	
+	\begin{figure}[h!]
+		\centering
+		\begin{minipage}[c]{0.37\textwidth}
+			\includegraphics[width=\textwidth]{P218_f2}
+		\end{minipage}\hfill
+		\begin{minipage}[c]{0.54\textwidth}
+			\caption{The prototype ``Run ONNX Model'' window in TOPCAT, applying the redshift model to a table.
+				The model input is configured with a TOPCAT expression, and each of the three outputs (\texttt{pi}, \texttt{sigma}, \texttt{mean}) is written to a new table column.
+				The model runs entirely within TOPCAT, with no Python environment needed, and any ONNX model can be applied in the same way.
+			}
+			\label{fig:topcat}
+		\end{minipage}
+	\end{figure}
+	
+	\section{Towards a Plug-and-Play Ecosystem}
+	\label{sec:ecosystem}
+	
+	Turning the prototype into a usable ecosystem requires further work in four areas.
+	
+	\paragraph{Metadata}
+	ONNX describes the names, types and shapes of a model's tensors, but not their meaning: the user must still know that the input expects $u,g,r,i,z$ in this order, in which photometric system, and with which preprocessing.
+	A standardized description of inputs and outputs (quantities, units, normalization, type of output) would let tools guess configurations automatically and warn when wrongly connected.
+	
+	\paragraph{Registry}
+	We propose an online registry as a catalogue of published models.
+	An entry should describe the model's metadata, provenance, purpose and storage location, and, e.g., the tools in which it has been used successfully.
+	
+	\paragraph{Standardization}
+	Standardize the input format and the output format of models.
+	To make models solving the same task interchangeable, we propose extending existing or developing new IVOA standards for model usage, by defining standard input and output formats.
+	
+	\paragraph{Integration beyond TOPCAT}
+	TOPCAT is only a first step; the same approach could be adopted by tools and services such as Aladin, SIMBAD, VizieR or the CANFAR science platform; models could also be linked from code repositories such as the ASCL.
+	
+	
+	\section{Summary and Outlook}
+	
+	We have presented a concept for adding interoperability to ML models, and a TOPCAT prototype showcasing, that a model trained in PyTorch can be exported once and then applied interactively to any table, without data conversion or extra software.
+	The next steps are a common metadata description for models, a model registry, and bringing these ideas into the IVOA standardization process.
+	We invite tool, applications, and platform developers as well as researcher training their models to join this effort.
+	
+	
+	\bibliography{P218}  % For BibTex
+	
+	% if we have space left, we might add a conference photograph here. Leave commented for now.
+	% \bookpartphoto[width=1.0\textwidth]{foobar.eps}{FooBar Photo (Photo: Any Photographer)}
+	
 \end{document}
