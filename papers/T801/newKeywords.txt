@@ -2,6 +2,7 @@ software
     notebooks
     frameworks
         Bifrost
+    tutorials
 frameworks
     HTCondor
 applications
@@ -83,3 +84,10 @@ projects
     Gamma-Flash
 computer languages
     WebAssembly
+programming languages
+    Julia
+FITS
+    WCS
+coordinates
+    world coordinate system
+
