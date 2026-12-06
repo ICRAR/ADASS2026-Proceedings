@@ -24,37 +24,41 @@
 \bibliographystyle{asp2021}
 
 % Running heads: 2 authors -> "Surname1 and Surname2", in the same order as \author.
-\markboth{Lacopo, Di~Stefano, Cupani, D'Odorico}{Modeling the Sky in VLT/ESPRESSO Spectra}
+\markboth{Di~Stefano, Cupani, D'Odorico, Lacopo}{Modeling the Sky in VLT/ESPRESSO Spectra}
 
 \begin{document}
 
 \title{Modeling the Sky in VLT/ESPRESSO Spectra}
 
 % Two authors: no comma before "and".
-\author{Giovanni~Lacopo$^1$, Simona~Di~Stefano$^{1,2}$, Guido~Cupani$^{1,3}$, and Valentina D'Odorico$^{1,3}$}
-\affil{$^1$INAF -- Osservatorio Astronomico di Trieste, Via Tiepolo 11, I-34143 Trieste, Italy; \email{giovanni.lacopo@inaf.it}}
+\author{Simona~Di~Stefano$^{1,2}$, Guido~Cupani$^{1,3}$, Valentina~D'Odorico$^{1,3}$, and Giovanni~Lacopo$^1$}
+\affil{$^1$INAF -- Osservatorio Astronomico di Trieste, Via Tiepolo 11, I-34143 Trieste, Italy; \email{simona.distefano@phd.units.it}}
 \affil{$^2$Dipartimento di Fisica, Sezione di Astronomia, Universit\`a degli Studi di Trieste, Via Tiepolo 11, I-34143 Trieste, Italy}
 \affil{$^3$IFPU -- Institute for Fundamental Physics of the Universe, via Beirut 2,
 I-34151 Trieste, Italy}
 
 % This section is for ADS Processing. There must be one line per author. paperauthor has 9 arguments.
-\paperauthor{Giovanni~Lacopo}{giovanni.lacopo@inaf.it}{}{INAF}{Osservatorio Astronomico di Trieste}{Trieste}{}{34143}{Italy}
 \paperauthor{Simona~Di~Stefano}{simona.distefano@phd.units.it}{}{Universit\`a degli Studi di Trieste}{Dipartimento di Fisica}{Trieste}{}{34143}{Italy}
+\paperauthor{Giovanni~Lacopo}{giovanni.lacopo@inaf.it}{}{INAF}{Osservatorio Astronomico di Trieste}{Trieste}{}{34143}{Italy}
 \paperauthor{Guido~Cupani}{guido.cupani@inaf.it}{}{INAF}{Osservatorio Astronomico di Trieste}{Trieste}{}{34143}{Italy}
 \paperauthor{Valentina~D'Odorico}{valentina.dodorico@inaf.it}{}{INAF}{Osservatorio Astronomico di Trieste}{Trieste}{}{34143}{Italy}
 
 % Author index entries (surname first). First author first.
-%\aindex{Lacopo,~G.}
 %\aindex{Di~Stefano,~S.}
+%\aindex{Lacopo,~G.}
+%\aindex{Cupani,~G.}
+%\aindex{D'Odorico,~V.}
 
 \begin{abstract}
 Accurate sky subtraction is essential for precise flux calibration and line fitting in high-resolution spectroscopy. For the ESPRESSO spectrograph at the Very Large Telescope (VLT), the official ESO pipeline provides two sky-subtraction strategies: ``pixel-by-pixel'' subtraction and sky modeling with the ``smoothed'' method. For faint targets, the former introduces significant additional noise, whereas the latter produces a negative offset in the saturated absorption troughs of quasar spectra, a ``zero-level problem.'' We investigated this issue by developing a running-median sky-subtraction method and testing it on 23 high-resolution, high-redshift quasar spectra. Similarly to the smoothed method, the running-median approach builds a robust model of the sky continuum. Reproducing the full continuum sky-modeling and subtraction steps confirmed that the zero-level offset does not arise from errors in the sky continuum model itself, but is instead driven by flux-error propagation when exposures are combined.  Refined error-propagation frameworks are therefore needed when processing ESPRESSO data. 
 \end{abstract}
 
 % Subject index entries (keep commented out).
-%\ssindex{instruments!spectrographs!ESPRESSO}
-%\ssindex{data reduction!sky subtraction}
-%\ssindex{data analysis!spectroscopy}
+%\ssindex{instruments!individual!ESPRESSO}
+%\ssindex{observatories!ground-based!VLT}
+%\ssindex{techniques!sky subtraction}
+%\ssindex{techniques!sky model}
+%\ssindex{spectroscopy!Echelle}
 
 \section{Introduction}
 High-redshift quasars are powerful cosmic backlights. The hydrogen and metal absorption lines imprinted on their spectra probe the large-scale structure of the Universe, trace the chemical enrichment of the circumgalactic and intergalactic media, and constrain the processes that drive galaxy formation and evolution. These studies require high-resolution spectra with a high signal-to-noise ratio (S/N). The ESPRESSO spectrograph at the 8-m class Very Large Telescope (VLT) \citep{pepe+21}, with a resolving power of up to $R\sim130\,000$, is currently one of the most powerful instruments for this work, ahead of ELT/ANDES, which is expected in the 2030s. Fully exploiting these data requires accurate reduction pipelines; in particular, sky subtraction, the removal of atmospheric emission from the science frames to isolate the target signal, must be performed with high precision to ensure reliable absorption line fitting.
@@ -82,7 +86,7 @@ Once the sky spectrum is resampled, the official ESO ES\-PRES\-SO pipeline (v3.\
 \noindent After sky subtraction, the flux levels of the 2D extracted exposures must be equalized, coadded, and rebinned to produce the final spectrum. Pixel-by-pixel subtraction adds sky noise and degrades the S/N of faint sources. In contrast, the smoothed method is observed to produce a negative zero level in the final frames after rebinning (Figure~\ref{P813_f1}). Mitigating this bias is essential for high-resolution spectroscopy, particularly of faint, low-S/N sources.
 
 
-\articlefigure[width=0.65\textwidth]{P813_f2}{P813_f2}{Running median sky-subtraction residuals for seven exposures of the quasar J0007–-5705 in the EQUALS sample, confirming sky model accuracy.}
+\articlefigure[width=0.65\textwidth]{P813_f2}{P813_f2}{Running median sky-subtraction residuals for seven exposures of the quasar J0007-5705 in the EQUALS sample, confirming sky model accuracy.}
 
 \section{Running-Median Sky Subtraction}
 Following the same principle as the smoothed method, we re-implemented every step of the sky-subtraction algorithm so that each one could be inspected and controlled. Our procedure (hereafter, the running-median method) models the sky continuum as follows:
