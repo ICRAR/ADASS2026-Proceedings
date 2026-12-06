@@ -107,7 +107,7 @@ Iteration counts and thermal balance diagnostics help compare convergence trajec
 \section{Memory and Runtime Optimization}
 Profiling and ownership analysis guided the performance campaign. Important changes included compact representations of atomic-record products, storage of only required bound-free data spans, shorter lifetimes for transient state, and removal of duplicate payloads and intermediate copies. Runtime work also reused prepared rate kernels and continuum workspaces and removed repeated administrative calculations from frequently executed paths. These changes targeted implementation overhead while preserving the scientific calculation and its required ordering.
 
-Table~\ref{tab:laptop} summarizes the historical same-machine comparison for the broad multi-element test identified in the project records as \texttt{multi\_element\_xi1\_ne1e12} ($\log \xi=1$ and $n_{\rm H}=10^{12}$ cm$^{-3}$). The earlier C{}\texttt{++} baseline required approximately two hours, whereas the accepted optimized base required approximately 12 minutes. The summarized peak-memory values fell from about 11--12~GB to about 3.7~GB. Thus, the campaign produced an approximately tenfold runtime improvement and reduced peak memory by roughly two-thirds relative to the earlier C{}\texttt{++} implementation.
+Table~\ref{tab:laptop} summarizes the historical same-machine comparison (Intel Core Ultra 5 135U, 32 GB Memory) for the broad multi-element test identified in the project records as \texttt{multi\_element\_xi1\_ne1e12} ($\log \xi=1$ and $n_{\rm H}=10^{12}$ cm$^{-3}$). The earlier C{}\texttt{++} baseline required approximately two hours, whereas the accepted optimized base required approximately 12 minutes. The summarized peak-memory values fell from about 11--12~GB to about 3.7~GB. Thus, the campaign produced an approximately tenfold runtime improvement and reduced peak memory by roughly two-thirds relative to the earlier C{}\texttt{++} implementation.
 
 \begin{table}[ht]
 \caption{Historical C{}\texttt{++} optimization comparison on the same machine.}
@@ -124,10 +124,10 @@ Peak memory & $\sim11$--12 GB & $\sim3.7$ GB & $\sim2/3$ lower\\
 %\\
 %\smallskip
 \end{center}
-\noindent{\footnotesize \textbf{Note.} Earlier: 0.6.82.33.8; Optimized: 0.6.82.40.2.46.1. Values are approximate historical summaries on an HP laptop (Intel Core Ultra 5 135U, 32 GB Memory); memory units are retained as reported.}
+\noindent{\footnotesize \textbf{Note.} Earlier: 0.6.82.33.8; Optimized: 0.6.82.40.2.46.1. Values are approximate historical summaries.}
 \end{table}
 
-A separate multi-element comparison on a workstation is given in Table~\ref{tab:workstation}. The optimized C{}\texttt{++} model completed in 661~s, compared with 941~s for \texttt{Fortran}: a 29.8\% reduction in wall time, or a speedup of 1.42. Peak RSS remained higher for C{}\texttt{++}. %, at 3.52~GB versus 2.40~GB. 
+A separate multi-element comparison is given in Table~\ref{tab:workstation}. The optimized C{}\texttt{++} model completed in 661~s, compared with 941~s for \texttt{Fortran}: a 29.8\% reduction in wall time, or a speedup of 1.42. Peak RSS remained higher for C{}\texttt{++}. %, at 3.52~GB versus 2.40~GB. 
 %These RSS values were converted consistently from the archived Linux readings of 3,691,864 and 2,513,224~KB, respectively. 
 The optimization reduced the C{}\texttt{++} memory deficit substantially, but did not eliminate it.
 
@@ -144,9 +144,6 @@ Peak RSS & 2.57 GB & 3.78 GB\\
 \tableline
 \end{tabular}
 \end{center}
-\noindent{\footnotesize \textbf{Note.} Values are for runs on an ASUS workstation (AMD Ryzen 9 5950X, 64 GB Memory). 
-%Memory is expressed in decimal GB ($10^9$ bytes).
-}
 \end{table}
 
 These results characterize the recorded model and hosts, not a universal speed advantage. Low-ionization cases remained slower than \texttt{Fortran}, and runtime and memory depend on the active elements and model conditions. Different machine records are separate comparisons and should not be combined into a single timing comparison. They are historical measurements, not repeated statistical benchmarks. % with uncertainty estimates. 
