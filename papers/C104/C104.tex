@@ -50,9 +50,10 @@
 % be referenced for several author names. If only one affiliation, no footnotes are needed.
 % See ManuscriptInstructions.pdf and ASP's manual2010.pdf 3.1.4 for more details
 \author{Ashkbiz~Danehkar,$^1$ Gaurab~Panthee,$^2$ Pushwitha Krishnappa,$^2$ Nishan~Pantha,$^2$ Nidhi Jha,$^2$ Muthukumaran Ramasubramanian,$^2$ and Rahul Ramachandran$^3$}
-\affil{$^1$Universities Space Research Association, Huntsville, AL, 35805, USA \newline %;%\email{corresponding.author@example.org}}
+\affil{$^1$Universities Space Research Association, Huntsville, AL, 35805, USA \newline
 $^2$University of Alabama in Huntsville, Huntsville, AL, 35899, USA \newline
 $^3$NASA Marshall Space Flight Center, Huntsville, AL 35812, USA
+%\email{adanehkar@usra.edu}
 }
 
 % This section is for ADS Processing.  There must be one line per author. paperauthor has 9 arguments.
@@ -110,7 +111,7 @@ Large language models (LLMs) are increasingly used for astronomy-related informa
 
 Figure~\ref{fig:architecture} summarizes the system architecture. Given a natural-language request, the agent interprets object identity and observational constraints, discovers supported capabilities, and selects functions exposed by the MCP server.\footnote{\url{https://github.com/NASA-IMPACT/astroquery-mcp}} The server adapts structured parameters to {\tt Astroquery} calls, retrieves records from external services, and returns a machine-readable representation. The agent then constructs its response from that evidence rather than from unverified internal knowledge.
 
-\articlefigure[width=.96\textwidth]{fig1_AstroAKD.pdf}{fig:architecture}{AstroAKD architecture. The agent plans the search; the MCP layer exposes {\tt Astroquery} functions and returns structured evidence and inspectable traces.}
+\articlefigure[width=.96\textwidth]{fig1_AstroAKD.eps}{fig:architecture}{AstroAKD architecture. The agent plans the search; the MCP layer exposes {\tt Astroquery} functions and returns structured evidence and inspectable traces.}
 
 %\subsection{Astroquery as the archive-access layer}
 
