@@ -34,11 +34,11 @@
 % Use mixed case type for the shortened title
 % Ensure shortened title does not cause an overfull hbox LaTeX error
 % See ASPmanual2010.pdf 2.1.4  and ManuscriptInstructions.pdf for more details
-\markboth{Author1, Author2, and Author3}{Short Title}
+\markboth{Comrie et al.}{A New CARTA Controller}
 
 \begin{document}
 
-\title{ADASS Author Template with Long Title}
+\title{A new CARTA controller for scalable deployment across regional centres}
 
 % Note the position of the comma between the author name and the 
 % affiliation number.
@@ -49,14 +49,16 @@
 % authors share an affiliation this should be in a single \affil which can then
 % be referenced for several author names. If only one affiliation, no footnotes are needed.
 % See ManuscriptInstructions.pdf and ASP's manual2010.pdf 3.1.4 for more details
-\author{Sample~Author1,$^1$ Sample~Author2,$^2$ and Sample~Author3$^2$}
-\affil{$^1$Institution Name, Institution City, State/Province, Country; \email{AuthorEmail@email.edu}}
-\affil{$^2$Institution Name, Institution City, State/Province, Country}
+\author{Angus~Comrie, Robert~Simmonds, Adrianna~Pi\'{n}ska, and David~Aikema
+\affil{Inter-University Institute for Data Intensive Astronomy (IDIA),\\University of Cape Town, South Africa; \email{angus@idia.ac.za}}
+}
+
 
 % This section is for ADS Processing.  There must be one line per author. paperauthor has 9 arguments.
-\paperauthor{Sample~Author1}{Author1Email@email.edu}{ORCID_Or_Blank}{Author1 Institution}{Author1 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author2}{Author2Email@email.edu}{ORCID_Or_Blank}{Author2 Institution}{Author2 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author3}{Author3Email@email.edu}{ORCID_Or_Blank}{Author3 Institution}{Author3 Department}{City}{State/Province}{Postal Code}{Country}
+\paperauthor{Angus~Comrie}{angus@idia.ac.za}{0000-0002-1790-0705}{University of Cape Town}{IDIA}{Cape Town}{Western Cape}{7700}{South Africa}
+\paperauthor{Robert~Simmonds}{rob@idia.ac.za}{0000-0002-5208-2234}{University of Cape Town}{IDIA}{Cape Town}{Western Cape}{7700}{South Africa}
+\paperauthor{Adrianna~Pi\'{n}ska}{adrianna@idia.ac.za}{0000-0003-2582-2441}{University of Cape Town}{IDIA}{Cape Town}{Western Cape}{7700}{South Africa}
+\paperauthor{David~Aikema}{david@idia.ac.za}{0009-0008-9607-8270}{University of Cape Town}{IDIA}{Cape Town}{Western Cape}{7700}{South Africa}
 
 % There should be one \aindex line (commented out) for each author. These are used to
 % build up the author index for the Proceedings. The surname must come first, followed by
@@ -66,162 +68,92 @@
 % The Aindex.py command willl create them for you after you have constructed the \author
 % The first entry should be the first author, for bold-facing the author index page-reference
 
-%\aindex{FistAuthor1,~S.~A.}
-%\aindex{Author2,~S.~B.}
-%\aindex{Author3,~S.}
+%\aindex{Comrie,~A.}
+%\aindex{Simmonds,~R.}
+%\aindex{Pi\'{n}ska,~A.}
+%\aindex{Aikema,~D.}
 
 
 \begin{abstract}
-This is the ADASS 2025 author template file.  This is based on the
-Astronomical Society of the Pacific (ASP) 2021 template, but has been
-modified to reflect the specific ADASS requirements.
+The Cube Analysis and Rendering Tool for Astronomy~\citep{comrie_2026_21024044} is a modern visualisation tool with a client-server architecture, designed to support very large image data sizes.
+
+The current implementation of CARTA allocates a single backend to each user. This works well on the desktop and in simple site deployments, but limits our ability to scale effectively to larger images in a high-performance computing environment, as the backend process can only reside on a single node. Launching a separate backend process per image allows us to distribute computation by allocating processes to multiple nodes, using heuristics based on the image size and available resources. Serving each image from an isolated process also limits the impact of hardware or software failures on an individual node.
+
+An extension of this approach would also provide a secure and efficient method for serving files from different locations, such as SKA Regional Centres, allowing users to combine multiple data sources seamlessly in a single frontend environment. We present an outline of the architecture changes that have been implemented to support this model in a new CARTA controller software package, currently under development.
 \end{abstract}
 
 % These lines show examples of subject index entries. At this stage these have to commented
 % out, and need to be on separate lines. Eventually, they will be automatically uncommented
 % and used to generate entries in the Subject Index at the end of the Proceedings volume.
 % Don't leave these in! - replace them with ones relevant to your paper.
-%\ssindex{FOOBAR!conference!ADASS 2019}
-%\ssindex{FOOBAR!organisations!ASP}
+%\ssindex{applications!CARTA}
+%\ssindex{visualisation!multi-dimensional}
+%\ssindex{Big Data}
+%\ssindex{software!architecture}
+%\ssindex{computing!architecture!distributed component}
 
 % These lines show examples of ASCL index entries. At this stage these have to commented
 % out, and need to be on separate lines. Eventually, they will be automatically uncommented
 % and used to generate entries in the ASCL Index at the end of the Proceedings volume.
 % The ascl.py command will scan your paper on possible code names.
 % Don't leave these in! - replace them with ones relevant to your paper.
-%\ooindex{FOOBAR, ascl:1101.010}
+%\ooindex{CARTA, ascl:2103.031} 
 
+\section{Current CARTA implementation}
+CARTA can be run by a single user on a desktop computer, or in a multi-user environment on a shared server or cluster. It consists of multiple components.
 
-\section{The Template}
-To fill in this template, make sure that you read and follow the ASPCS Instructions for Authors and Editors available for download online. Further hints and tips for including graphics, tables, citations, and other formatting helps are available there. With this template, you should have received a copy of the specific ADASS manuscript instructions, and you should also read these.
+The \emph{backend} runs on hardware as near to the data storage as possible, and slices, downsamples, and compresses image data to send to the frontend. The \emph{frontend} runs in the user's browser and requests portions of the data from the backend on demand through a WebSocket connection. It performs rendering tasks that don't require full-resolution data, such as rasterization, colour mapping, and contour rendering.
 
-\subsection{The Author Checklist}
-The following checklist should be followed when writing a submission to a conference proceedings to be published by the ASP for ADASS. The references are to sections in the ADASS manuscript instructions.\footnote{Most URLs should be in a footnote like this one.  In this case, you can download the online material from \url{http://www.adass.org}.} 
+The \emph{controller} is only used in multi-user deployments. It authenticates users, spawns backend processes as those users so that they have the appropriate filesystem access permissions, serves the frontend, and proxies messages bidirectionally between the frontend and backend. It also stores persistent user data in a database and manages workspace sharing.
 
-\begin{itemize}
-\checklistitemize
+On the desktop, the controller is not used. The backend's basic HTTP server takes over some of the controller's functions, but does not support workspace sharing features.
 
-\item References must all use BibTeX entries in a .bib file. No use of \verb"\bibitem"! (Even though some older ASP templates have them.) (See References.)
-\item All references must be cited in the text, usually using \verb"\citet" or \verb"\citep".  Do not use \verb"\cite". (See References.)
-\item No LaTeX warnings. Particularly, no overfull hboxes or unresolved references. (See LaTeX warnings and errors.)
-\item No use of \verb"\usepackage" except for \verb"\usepackage{asp2023}". (See LaTeX packages and commands.)
-\item No use of \verb"\renewcommand" or \verb"\renewenvironment". (See LaTeX packages and commands.)
-\item Arguments to \verb"\citep" etc., should use ADS type references where possible, fall back on <author><year> or something suitably unique if not. (See References.)
-\item References in the text are all generated automatically (using \verb"\citep" etc), not put in explicitly as ordinary text that just looks like a generated reference. (See References.)
-\item Definitely no LaTeX errors. (See LaTeX warnings and errors.)
-\item Paper is the right length. References don't spill over into one more page. (See Length of Paper.)
-\item Paper has an abstract. (See Length of Paper.)
-\item References are to things that actually exist and can be expected to continue to exist. Not papers ``in preparation'' or URLs for blog items. (See References.)
-\item Graphics files have to be .eps encapsulated Postscript format. Yes they do! Sorry, but they do. (See Figures.)
-\item Name all the files properly:- figures are <paper>\_f<n>.eps, eg O1-3\_f1.eps. Paper names use dashes not periods, O1-3.tex not O1.3.tex. Posters now use the same naming convention as oral papers, e.g.\ X3-21. (See File names and Paper IDs.)
-\item Figure captions should make sense if the figure is printed in monochrome - because it will be! (See Figures.)
-\item Figures are legible at the size ADASS Proceedings volumes are printed, which is quite small. (See Figures.)
-\item Copyright forms signed and filled out - don't use electronic signatures. (See Miscellany.)
-\item Author lists follow the correct format: comma separated, with an `and' for the final author. (See Authors and Affiliations.)
-\item The first author of the paper must be the person who presented the paper at the conference. (See Authors and Affiliations.)
-\item No repetition of affiliations - list each organisation once, with multiple e-mail addresses if you really must. (See Authors and Affiliations.)
-\item Running heads should fit in the same horizontal space as the text does, not pushing the page numbers over to the right. (See LaTeX warnings and errors.)
-\item Run through a spelling checker. (I know that can be tricky with LaTeX.) (See Content and Typesetting.)
-\item Proofread, or have the text proofread, to check for proper English usage. In particular, note that ``allows to'' is not conventional English, and English uses articles (`a',`an',`the') in places where other languages, particularly Eastern European languages, don't have them. (See Content and Typesetting.)
-\end{itemize}
+Two flexible scripting interfaces allow CARTA to be automated. The backend relays requests from its HTTP scripting API to the frontend.
 
-\section{Compiling}
-It is highly recommended that all figures be non-`eps' format, i.e., `png' or `jpg.'  For this case, compiling this article is done simply by using the command \texttt{pdflatex} at least twice on the command line from inside the same folder as the article LaTeX `.tex' file.  If there are references to `eps' image files, pdfLaTeX will not work, and the images should be converted to a non-`eps' type of image file format.
+\section{New controller implementation}
+The current controller is written in TypeScript and executed in Node.js. We are fully reimplementing it in Go, a compiled language. This will both improve its execution speed and greatly simplify packaging and distribution. Additionally, while TypeScript development is dependent on an ecosystem of third-party packages that is vulnerable to security breaches, Go has a strong standard library, and has concurrency built in as a first-class language feature.
 
-\section{Text}
-Sometimes you just need to have different styles of fonts.  \emph{Sometimes you just need to have different styles of fonts.} \textbf{Sometimes you just need to have different styles of fonts.}
+We are also migrating the controller's database from MongoDB to PostgreSQL. Our data does not particularly benefit from a non-relational database -- MongoDB was previously selected for its JSON support, but PostgreSQL now has a native JSON type. It is also easy to switch between different SQL implementations.
 
-Sometimes you just need to have different sizes of fonts.  {\small Sometimes you just need to have different sizes of fonts.} {\footnotesize Sometimes you just need to have different sizes of fonts.}  It would be very rare to require larger fonts within an ASP volume.
+While the old controller is a monolithic application, the new controller will be split into multiple separate services: the main controller, a process spawner, and possibly an authenticator. This design reduces the complexity and dependency requirements of each component, and makes it possible to omit optional components from some deployments. Authentication methods could be split further into plugins.
 
-Do \emph{not} reduce the size of the main text font to try to squeeze more content into the paper. It will be restored by the editors and the paper will be rejected as too long.
+We ultimately plan to deploy a custom controller configuration on the desktop, replacing the backend's HTTP server. This will eliminate code duplication and simplify the backend. User data could be saved to SQLite, a lightweight SQL variant.
 
-\section{Math}
-Sometimes authors include formulas inside the main text which should always be enclosed within \$ signs.  Look at the Pythagorean Formula $a^2 + b^2 = c^2$.
+\section{Multi-backend mode}
+In our current implementation, a single backend process may have multiple sessions connected with multiple images open per session, and may be performing multiple concurrent reads per image -- for example, to fetch raster tiles and spatial or spectral profile data at the same time. This introduces a performance limitation: HDF5 does not support concurrent reads from multiple threads, even of different files. The thread-safe build of the library uses a global lock that only allows access to one thread at a time. Additionally, ensuring thread-safe access to shared objects throughout the backend code adds implementation complexity and impacts speed, and an error produced by one image could crash multiple unrelated sessions.
 
-Sometimes authors include formulas on their own lines.  This example uses the \verb"displaymath" environment which does not include an equation number.  To include an equation number, use the \verb"equation" environment.
-\begin{displaymath}
-c = \sqrt{a^2 + b^2} \qquad \textrm{Pythagorean Theorem}
-\end{displaymath}
+As the first step towards a more distributed architecture, we plan to use one dedicated backend per image. The controller will spawn and destroy backends on demand, and route messages from the frontend to the appropriate backend by file ID. A shared backend with no images open will be used to produce directory listings and file metadata for the file browser. Region coordinate transformations for spatial matching will be moved from from the backend into the frontend, so that the backend does not require access to metadata of images open in other backends.
 
-\section{Lists}
-\label{ex_lists}
-There are a lot of ways to make lists including itemized lists with bullets, for which you use  (\verb"\begin{itemize}"), numbered lists (\verb"\begin{enumerate}"), and description lists (\verb"\begin{description}").  This is an example of an itemized list.
+This change will enable true concurrent reads from HDF5 files open in different backend processes, and allow the backend to be refactored and simplified as unneeded functionality is removed. Errors will be contained within individual images, which will make the system more resilient. A controller in a cluster environment could allocate backends to different nodes or different regions or zones within a site, depending on resource requirements and proximity of data storage. Data for the same image could be read from copies in multiple locations.
 
-\subsection{Itemized Lists}
-Here is an itemized list:
-\begin{itemize}
-\item Item 1
-\item Item 2
-\end{itemize}
+We eventually hope to extend this approach to spawn multiple backends per image, and eliminate all multi-threaded reads within one backend process.
 
+\section{Multi-site support}
+Distributed systems such as the SKA Regional Centres (SRCs) hold data at multiple sites, and will need a way to serve CARTA users efficiently across them. Performance depends on keeping the backend as close to the data as possible: it reads full-resolution data, and sends only compressed, downsampled subsets to the frontend.
 
-\section{Table}
-Here is an example table that has three colums with various justification and row spacing.
+\articlefigure[width=\textwidth]{P410_f1}{multisite}{Components of a multi-site deployment. Thick lines indicate WebSocket connections. The primary controller connects to the secondary site's controller the first time that it is needed, and reuses the connection afterwards. The secondary controller starts its own backends and becomes an additional step in the proxy chain.}
 
-\begin{table}[!ht]
-\caption{Tables in \LaTeXe}
-\smallskip
-\begin{center}
-{\small
-\begin{tabular}{llc}  % l = left, c = centered
-\tableline
-\noalign{\smallskip}
-First Column & Second Column & Third Column:\\
-\noalign{\smallskip}
-\tableline
-\noalign{\smallskip}
-First Row, First Column & First Row, Second Column & First Row, Third Column \\
-Second Row, First Column & Second Row, Second Column & Second Row, Third Column \\
-Third Row, First Column & Third Row, Second Column & Third Row, Third Column \\
-\noalign{\smallskip}
-\tableline % Sometimes you just need a line between table rows
-\noalign{\smallskip}
-Fourth Row, First Column & ~ & Fourth Row, Third Column \\ % Sometimes you have empty cells
-\noalign{\smallskip} % Sometimes you just need space between table rows
-Fifth Row First Column & Fifth Row, Second Column & Fifth Row, Third Column\\ % No \\ if the last row
-\noalign{\smallskip}
-\tableline\
-\end{tabular}
-}
-\end{center}
-\end{table}
-\noindent These tables can get a little messy, but this format is the most common.
+It currently isn't possible for a user to open images stored at multiple different sites in a single CARTA session. Browser windows with separate per-site sessions can be displayed side by side, but options for exchanging data between them are limited -- although scripting may provide a workaround for some simple tasks. Native multi-site support would allow features such as spatial or spectral matching to be used on any combination of images, regardless of where they are located.
 
-\section{Images}
-For some figures, see Figures \ref{ex_fig1}- \ref{ex_fig3}.
+Our proposed approach is for the user to connect to a single primary controller, which connects to controllers at secondary sites as needed. Each secondary controller will spawn backends at its own site, next to the data, and relay communications between them and the primary controller (see Figure~\ref{multisite}).
 
-These figures have been converted to the `png' image format.  Notice
-that the references to the figures do not need to include the file
-extension and that the pdfLaTeX compiler recognizes the non-`eps'
-image files.
+SRCs are connected to each other by high-bandwidth links, far faster than a user's connection to a remote site. Coordinating data streams in a single controller is simpler than relying on the frontend to manage connections to multiple separate controllers.
 
- 
-\articlefigure[width=0.65\textwidth]{example.jpg}{ex_fig1}{Welcome to 1365.  Size adjusted to be a little smaller than full.}
-% It is possible to reduce the size of a figure among other changes (see the instructions).  Here is an example:
-% \articlefigure[width=.5\textwidth]{example_image}{ex_fig1_reduced}{Welcome to 1953 a little smaller.}
+We also aim to support a hybrid deployment mode in which a desktop user could connect their local CARTA installation to a remote controller, combining local and remote files in a single session.
 
-\articlefiguretwo{example}{example}{ex_fig2}{Now there are two of them.  \emph{Left:} An image from long ago.  \emph{Right:} The same exact thing.}
-% There is a figure command allowing for three figures:
-% \articlefigurethree{example.eps}{example.eps}{example.eps}{ex_fig1_triple}{Now there are three of them.}
+\section{Authentication and authorization}
+The current CARTA controller supports PAM, LDAP, Google, and OIDC authentication. It was designed to enable a user to access a single site through an interactive web browser session. A long-lived refresh token is used to retrieve short-lived access tokens, for use as bearer tokens. Support for non-interactive access to the scripting API was added later, and at present is incompatible with OIDC authentication.
 
-\articlefigurefour{example}{example}{example}{example}{ex_fig3}{Now four of them?}
+In our revised approach, scripting API access will be more deeply integrated, and support all authentication methods, including OIDC. A user will be able to authorize a non-interactive process such as the Python wrapper to authenticate with the controller using a keypair and request access tokens.
 
-\clearpage % To force this stuff to happen by this point in the text, otherwise these will probably end up after the references.
+Registered public claims~\citep{jones_2020_rfc8693} allow for the issuance of scope-limited tokens, and token delegation. This will enable direct communication between multiple remote sites during certain tasks, eliminating the need to route all communications through the user, and thus shift traffic from the user's connection to the high-bandwidth links between large-scale computing facilities.
 
-There are also the landscape versions \verb"\articlelandscapefigure" and \\
-\verb"\articlelandscapefiguretwo" which are further described in the instructions.
+\section{Scripting interfaces}
+The user can execute JavaScript snippets in the browser to control elements of the frontend -- this interface is intended for interactive use. A Python library focusing on non-interactive workflows is also available. Python scripts can send serialized requests to an HTTP API in the backend, which relays them to the frontend. In site deployments, the controller acts as a proxy between the script and the backend.
 
-\section{References}
-References must be provided in BibTeX format, in a .bib file, and should usually be referenced using \verb"\citet" or \verb"\citep". The file example.bib supplied with this template is taken from an ADASS 2015 paper, and includes references to previous ADASS proceedings 
-\citep[such as][]{1999ASPC..172..487P} and to papers in what was then the current 2015 proceedings (e.g.\ \citet{O11-4_adassxxv}). Note that the `TBD' entries that appear for papers in the current proceedings will be dealt with by the ADASS editors when the final volume is produced. The example .bib file has a large number of references unused by this template file; such unused references have been left in as an example, but should be removed before a paper is submitted.
+We plan to streamline the Python interface by moving the HTTP API to the controller, which will also be available on the desktop. The controller will relay scripting requests directly to the frontend through a WebSocket connection. This model will be simpler to integrate with multi-backend mode and eventually with multiple sites.
 
-\section{Conference Photographs}
-
-At the end of this template you may find a commented line with the bookpartphoto where the editors could decided to add a conference photo,
-might there be enough room at the end of your paper. Leave this comment in, do not supply your own photos in this paper but contact the editors
-if you have some interesting shots.
-
-\acknowledgements The ASP would like to thank the dedicated researchers who are publishing with the ASP.  It will make things a lot easier if you keep this text on the same line as the \verb"\acknowledgements" command. Place it just before the bibliography. It's optional of course.
+\acknowledgements This paper is dedicated to the memory of Professor Rob Simmonds, who sadly passed away in July 2026. He was instrumental in the development of this work. We also acknowledge the use of the ilifu cloud computing facility\footnote{\url{https://www.ilifu.ac.za}}.
 
 
 \bibliography{P410}  % For BibTex
