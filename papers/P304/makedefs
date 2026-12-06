@@ -2,6 +2,6 @@
 P = P304
 V = 1
 A = Danehkar
-E = you@example.edu
+E = adanehkar@usra.edu
 # your figures, named P304_f1.eps, P304_f2.png, ...
-FIGS = $(filter-out P304_inc.tex,$(wildcard P304_*))
+FIGS = fig1_xstar-tools.eps
