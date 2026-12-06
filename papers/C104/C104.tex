@@ -62,7 +62,7 @@ $^3$NASA Marshall Space Flight Center, Huntsville, AL 35812, USA
 \paperauthor{Nishan Pantha}{np0069@uah.edu}{0009-0003-6948-1463}{University of Alabama in Huntsville}{Earth System Science Center}{Huntsville}{AL}{35899}{USA}
 \paperauthor{Nidhi Jha}{nj0067@uah.edu}{0000-0002-2569-1595}{University of Alabama in Huntsville}{Earth System Science Center}{Huntsville}{AL}{35899}{USA}
 \paperauthor{Muthukumaran Ramasubramanian}{mr0051@uah.edu}{0000-0001-5293-8349}{University of Alabama in Huntsville}{Earth System Science Center}{Huntsville}{AL}{35899}{USA}
-\paperauthor{Rahul Ramachandran}{rahul.ramachandran@nasa.gov}{0000-0002-0647-1941}{NASA Marshall Space Flight Center}{Huntsville}{AL}{35812}{USA}
+\paperauthor{Rahul Ramachandran}{rahul.ramachandran@nasa.gov}{0000-0002-0647-1941}{NASA Marshall Space Flight Center}{Office of Data Science and Informatics}{Huntsville}{AL}{35812}{USA}
 
 % There should be one \aindex line (commented out) for each author. These are used to
 % build up the author index for the Proceedings. The surname must come first, followed by
@@ -72,10 +72,13 @@ $^3$NASA Marshall Space Flight Center, Huntsville, AL 35812, USA
 % The Aindex.py command willl create them for you after you have constructed the \author
 % The first entry should be the first author, for bold-facing the author index page-reference
 
-%\aindex{FistAuthor1,~S.~A.}
-%\aindex{Author2,~S.~B.}
-%\aindex{Author3,~S.}
-
+%\aindex{Danehkar,~A.}
+%\aindex{Panthee,~G.}
+%\aindex{Krishnappa,~P.}
+%\aindex{Pantha,~N.}
+%\aindex{Jha,~N.}
+%\aindex{Ramasubramanian,~M.}
+%\aindex{Ramachandran,~R.}
 
 \begin{abstract}
 Astronomical data search requires object identification, archive selection, construction of service-specific queries, and interpretation of heterogeneous metadata. We present AstroAKD, a natural-language search agent developed within the Accelerated Knowledge Discovery (AKD) ecosystem of NASA's Office of Data Science and Informatics (ODSI). An Astroquery-based Model Context Protocol (MCP) server exposes astronomical archive functions to an LLM agent while retaining executable queries and retrieved evidence. We also present AstroAKD-Bench, which generates reference-aware synthetic questions, collects independent MCP reference responses, and evaluates three GPT-5.2 configurations: MCP-only, MCP with AstroAKD instructions, and web-only search. A set of 100 synthetic questions comprised 60 archive-driven, 20 coordinate-driven, 12 multi-archive, and 8 literature-driven requests. Complete reference evidence enabled automated scoring for 92 questions; eight literature cases were excluded. Strict agreement with the archive-derived references was 94.57\%, 95.65\%, and 14.13\% for the three configurations, respectively. We separately report execution completion, latency, token usage, and trace provenance. These results quantify reference agreement, rather than independently verified scientific accuracy.
