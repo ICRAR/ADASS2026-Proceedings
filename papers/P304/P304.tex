@@ -50,7 +50,9 @@
 % be referenced for several author names. If only one affiliation, no footnotes are needed.
 % See ManuscriptInstructions.pdf and ASP's manual2010.pdf 3.1.4 for more details
 \author{Ashkbiz~Danehkar$^1$}
-\affil{$^1$Universities Space Research Association, Huntsville, AL, 35805, USA}
+\affil{$^1$Universities Space Research Association, Huntsville, AL, 35805, USA
+%\email{adanehkar@usra.edu}
+}
 
 % This section is for ADS Processing.  There must be one line per author. paperauthor has 9 arguments.
 \paperauthor{Ashkbiz Danehkar}{adanehkar@usra.edu}{0000-0003-4552-5997}{Universities Space Research Association}{Science and Technology Institute}{Huntsville}{AL}{35805}{USA}
@@ -63,10 +65,7 @@
 % The Aindex.py command willl create them for you after you have constructed the \author
 % The first entry should be the first author, for bold-facing the author index page-reference
 
-%\aindex{FistAuthor1,~S.~A.}
-%\aindex{Author2,~S.~B.}
-%\aindex{Author3,~S.}
-
+%\aindex{Danehkar,~A.}
 
 \begin{abstract}
 We present {\tt xstar-tools}, an open-source modernization of the \texttt{Fortran} \textsc{xstar} photoionization code developed through iterative, AI-assisted software development. The suite provides an independent C{}\texttt{++} engine, Python interfaces, and native workflows for generating \textsc{xspec}-compatible spectral tables. Large language models assisted translation, discrepancy analysis, optimization, testing, and documentation under human supervision. Scientific qualification against \texttt{Fortran} \textsc{xstar} examined atomic populations, heating and cooling, convergence, radiative transfer, and spectra. Numerical acceptance criteria were complemented by regression checks against accepted implementation baselines. For a broad multi-element model, AI-assisted optimization substantially reduced runtime and peak memory relative to earlier C{}\texttt{++}, although performance remains model-dependent. Serial, local multiprocess, and optional MPI grid execution support scientific workflows across supported platforms. We discuss reference implementations, intermediate diagnostics, and human review as foundations for trustworthy modernization, with future development extending the framework to post-processing hydrodynamic simulations.
