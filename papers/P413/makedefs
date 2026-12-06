@@ -2,6 +2,6 @@
 P = P413
 V = 1
 A = Barrett
-E = you@example.edu
+E = pebarrett@gwu.edu
 # your figures, named P413_f1.eps, P413_f2.png, ...
 FIGS = $(filter-out P413_inc.tex,$(wildcard P413_*))
