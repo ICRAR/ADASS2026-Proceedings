@@ -104,7 +104,7 @@ The Redshift Assessment Infrastructure Layers (RAIL) library is an open-source s
 
 \section{The RAIL Workflow}
 
-\articlefigure{RAIL-Poster-Workflow-Diagram-Horizontal}{P606_fig1}{A diagram of the base RAIL workflow. Data flows from left to right. The informer and estimator algorithms should come from the same 'photo-$z$' algorithm, while the evaluator algorithms are independent.}
+\articlefigure{P606_f1}{P606_fig1}{A diagram of the base RAIL workflow. Data flows from left to right. The informer and estimator algorithms should come from the same 'photo-$z$' algorithm, while the evaluator algorithms are independent.}
 
 RAIL is built to be flexible in its function and scale. It is designed to accommodate frequent additions of new algorithms and let users combine them in many ways. Additionally, it is built to run on an individual laptop in a Jupyter notebook, and on high-performance computing (HPC) clusters in parallel on billions of objects. In order to accomplish all of this, the team broke the base workflow down into steps, described in Figure \ref{P606_fig1}. These steps can then be combined into workflows of varying function and complexity. Each step is an algorithm, wrapped by RAIL to make the inputs and outputs consistent across the library. There are three main steps:
 \begin{itemize}
@@ -123,7 +123,7 @@ The RAIL team was tasked with estimating photometric redshifts for Rubin's DP1, 
 
 It took the team less than two months to generate photo-$z$s for all the objects and evaluate the performance of the algorithms. The workflow files were stored in Github to make it easier to collaboration and track data provenance. Figure~\ref{P606_fig2} shows the reference redshifts of the test sample of galaxies versus the estimated photo-$z$s for each algorithm. 
 
-\articlefigure{dp1-redshift-results-figure-smalltxt}{P606_fig2}{Reference redshift ($z_{ref}$) versus the mode of the photo-$z$ ($z_{phot}$) for 8 different estimation algorithms \citep[from][]{2026MNRAS.550g1012Z}. The outer grey dashed lines indicate where $\Delta z$ is equal to 0.15.}
+\articlefigure{P606_f2}{P606_fig2}{Reference redshift ($z_{ref}$) versus the mode of the photo-$z$ ($z_{phot}$) for 8 different estimation algorithms \citep[from][]{2026MNRAS.550g1012Z}. The outer grey dashed lines indicate where $\Delta z$ is equal to 0.15.}
 
 \section{The Future of RAIL}
 
