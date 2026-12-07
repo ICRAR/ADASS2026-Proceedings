@@ -49,7 +49,7 @@
 % authors share an affiliation this should be in a single \affil which can then
 % be referenced for several author names. If only one affiliation, no footnotes are needed.
 % See ManuscriptInstructions.pdf and ASP's manual2010.pdf 3.1.4 for more details
-\author{Jennifer~Scora,$^1$ Mubdi~Rahman,$^1$ Tai~Withers,$^1$, Hansen~Jiang,$^1$ Samuel~J.~Schmidt,$^2$, and the~RAIL~Team}
+\author{Jennifer~Scora,$^1$ Mubdi~Rahman,$^1$ Tai~Withers,$^1$ Hansen~Jiang,$^1$ Samuel~J.~Schmidt,$^2$ and the~RAIL~Team}
 \affil{$^1$Sidrat Research, Toronto, Ontario, Canada; \email{jscora@sidratresearch.com}}
 \affil{$^2$Department of Physics and Astronomy, University of California, One Shields Avenue, Davis, CA, 95616, USA}
 
@@ -65,76 +65,69 @@
 % initials. Note the use of ~ before each initial to control spacing.
 % The \author entries (see above) have surname last. These \aindex entries have
 % surname first.
-% The Aindex.py command willl create them for you after you have constructed the \author
+% The Aindex.py command will create them for you after you have constructed the \author
 % The first entry should be the first author, for bold-facing the author index page-reference
 
-%\aindex{FistAuthor1,~S.~A.}
-%\aindex{Author2,~S.~B.}
-%\aindex{Author3,~S.}
+%\aindex{Scora,~J.}
+%\aindex{Rahman,~M.}
+%\aindex{Withers,~T.}
+%\aindex{Jiang,~H.}
+%\aindex{Schmidt,~S.~J.}
 
 
 \begin{abstract}
-The Legacy Survey of Space and Time (LSST) has begun at the Vera C. Rubin Observatory, and is expected to observe around 20 billion galaxies over ten years. The majority of science cases, from cosmology to weak lensing to active galactic nuclei, will need redshifts for the galaxies, but the sheer number of objects will make spectroscopic follow-up for each one impossible. Instead, LSST will provide photometric redshifts (photo-$z$s).
+The Legacy Survey of Space and Time (LSST) has begun at the Vera C. Rubin Observatory and is expected to observe around 20 billion galaxies over ten years. The majority of science cases, from cosmology to weak lensing to active galactic nuclei, will need redshifts for the galaxies, but the sheer number of objects will make spectroscopic follow-up for each one impossible. Instead, LSST will provide photometric redshifts (photo-$z$s).
 
-The Redshift Assessment Infrastructure Layers (RAIL) library is a software package capable of estimating photo-z PDFs using multiple algorithms, both at scale for use in major pipelines, and on an interactive level for individual exploration. Here, we discuss how this library streamlines testing and estimating photo-$z$s not only for LSST but the wider astronomy community.
+The Redshift Assessment Infrastructure Layers (RAIL) library is a software package capable of estimating photo-z PDFs using multiple algorithms, both at scale for use in major pipelines, and on an interactive level for individual exploration. Here, we discuss how this library streamlines testing and estimating photo-$z$s not only for LSST but also for the wider astronomy community.
 \end{abstract}
 
 % These lines show examples of subject index entries. At this stage these have to commented
 % out, and need to be on separate lines. Eventually, they will be automatically uncommented
 % and used to generate entries in the Subject Index at the end of the Proceedings volume.
 % Don't leave these in! - replace them with ones relevant to your paper.
-%\ssindex{FOOBAR!conference!ADASS 2019}
-%\ssindex{FOOBAR!organisations!ASP}
+%\ssindex{observatories!ground-based!Rubin}
 
 % These lines show examples of ASCL index entries. At this stage these have to commented
 % out, and need to be on separate lines. Eventually, they will be automatically uncommented
 % and used to generate entries in the ASCL Index at the end of the Proceedings volume.
 % The ascl.py command will scan your paper on possible code names.
 % Don't leave these in! - replace them with ones relevant to your paper.
-%\ooindex{FOOBAR, ascl:1101.010}
+
 
 \section{Introduction}
-The Legacy Survey of Space and Time (LSST) has begun at the Vera C. Rubin Observatory, and is expected to observe around 20 billion galaxies over the next 10 years \citep{2019ApJ...873..111I}. Many of these will be as yet unobserved galaxies, and the sheer number of them will make spectroscopic follow-up to determine redshifts for each one impossible. Instead, LSST will provide photometric redshifts (photo-$z$s), as redshifts are needed for the majority of its science cases, from the evolution of galaxies to cosmology.  
+The Legacy Survey of Space and Time (LSST) has begun at the Vera C. Rubin Observatory and is expected to observe around 20 billion galaxies over the next 10 years \citep{2019ApJ...873..111I}. Many of these will be as yet unobserved galaxies, and the sheer number of them will make spectroscopic follow-up to determine redshifts for each one impossible. Instead, LSST will provide photometric redshifts (photo-$z$s), as redshifts are needed for the majority of its science cases, from the evolution of galaxies to cosmology.  
 
 However, there is no widespread consensus on the best photo-$z$ estimation algorithm to use, and many science cases will require detailed information about the errors and biases of the photo-$z$s \citep{2009arXiv0912.0201L}. Therefore, it is crucial for LSST to have the ability to use many different algorithms for calculating photo-$z$s.
 
-The Redshift Assessment Infrastructure Layers (RAIL) library is an open-source software library built to produce and evaluate photo-$z$s. It was initiated by the LSST Dark Energy Science Collaboration (DESC), with contributions from the LSST Interdisciplinary Network for Collaboration and Computing (LINCC) Frameworks team. It is intended as both a tool for the Rubin Observatory and the community beyond. 
+The Redshift Assessment Infrastructure Layers (RAIL) library is an open-source software library built to produce and evaluate photo-$z$s \footnote{\url{https://github.com/LSSTDESC/rail}}. It was initiated by the LSST Dark Energy Science Collaboration (DESC), with contributions from the LSST Interdisciplinary Network for Collaboration and Computing (LINCC) Frameworks team. It is intended as a tool for both the Rubin Observatory and the wider astronomy community. 
 
 
 \section{The RAIL Workflow}
 
 \articlefigure{RAIL-Poster-Workflow-Diagram-Horizontal}{P606_fig1}{A diagram of the base RAIL workflow. Data flows from left to right. The informer and estimator algorithms should come from the same 'photo-$z$' algorithm, while the evaluator algorithms are independent.}
 
-RAIL is built to be flexible in its function and scale. It is intended to frequently add in new algorithms, and to provide users with the ability combine those algorithms in many ways. Additionally, it is built to run on an individual laptop in a Jupyter notebook, and on high-performance computing (HPC) clusters in parallel on billions of objects. In order to accomplish all of this, the team broke the base workflow down into steps, described in Figure \ref{P606_fig1}.   There are three main steps:
+RAIL is built to be flexible in its function and scale. It is designed to accommodate frequent additions of new algorithms and let users combine them in many ways. Additionally, it is built to run on an individual laptop in a Jupyter notebook, and on high-performance computing (HPC) clusters in parallel on billions of objects. In order to accomplish all of this, the team broke the base workflow down into steps, described in Figure \ref{P606_fig1}. These steps can then be combined into workflows of varying function and complexity. Each step is an algorithm, wrapped by RAIL to make the inputs and outputs consistent across the library. There are three main steps:
 \begin{itemize}
-\item \textbf{Informer:} This step requires an input 'training' data set, which has galaxy photometry and redshifts for those galaxies. This information is used to generate models that will be used to estimate photo-$z$s. The nature of these models varies between algorithms. 
+\item \textbf{Informer:} This step requires an input training data set, which has galaxy photometry and redshifts. This data is used to generate models that will be used to estimate photo-$z$s. The nature of these models varies between algorithms. 
 \item \textbf{Estimator:} This step uses the model from the previous step to calculate photo-$z$ probability distribution functions (PDFs) from galaxy photometry. It and the informer step should use matching algorithms. 
-\item \textbf{Evaluator:} This optional step is used to evaluate the algorithm's ability to estimate photometric redshifts. To run this step, your data must have reference redshifts to compare to the photo-$z$s estimated by the algorithm. These evaluation algorithms are independent from those in the other two steps. There are various metrics to choose from to quantify the algorithms performance, such as the deviation of the mode of the photo-$z$ ($z_{phot}$) from the reference redshifts ($z_{ref}$): $\Delta z = \frac{z_{phot} - z_{ref}}{1 + z_{ref}}$ \citep{2026MNRAS.550g1012Z}.  
+\item \textbf{Evaluator:} This optional step is used to evaluate the algorithm's ability to estimate photometric redshifts. To run this step, the data must have reference redshifts to compare to the photo-$z$s estimated by the algorithm. These evaluation algorithms are independent from those in the previous two steps. There are various metrics to choose from to quantify the algorithm's performance, such as the deviation of the mode of the photo-$z$ ($z_{phot}$) from the reference redshift ($z_{ref}$): $\Delta z = \frac{z_{phot} - z_{ref}}{1 + z_{ref}}$ \citep{2026MNRAS.550g1012Z}.  
 \end{itemize}
 
-These steps can then be combined into workflows of varying function and complexity. Each step is an algorithm, wrapped by RAIL to make the inputs and outputs consistent across the library. The algorithm used for the Informer and Estimator steps should be from the same overall estimation algorithm, while the algorithms to calculate metrics in the Evaluator step are independent from the first two.
 
-The module \texttt{rail\_projects} provides the ability to create multiple complicated RAIL workflows with a single \texttt{yaml} file. These workflows can use multiple algorithms, and read and create different data sets. There are also convenience scripts to create these workflow files from an existing workflow in a Jupyter notebook, making it easy to turn an interactive testbed into a production-ready workflow. 
 
-\section{Example Use Case: Estimating Photometric Redshifts with Rubin's Observatory Data Preview 1 (DP1)}
+The module \texttt{rail\_projects} provides the ability to create multiple complicated RAIL workflows with a single \texttt{YAML} file. These workflows can use multiple algorithms and can read and create different data sets. There are also convenience scripts to create these workflow files from an existing workflow in a Jupyter notebook, making it easy to turn an interactive testbed into a production-ready workflow. 
 
-The RAIL team was tasked with estimating photometric redshifts for Rubin's DP1, the first public release of imaging data, which contained observations of over 2 million objects \citep{2025rubn.rept...35C}. They started by making quality cuts, reducing the catalogue to $\sim 550,000$ galaxies \citep{2025rubn.rept...35C}. The RAIL workflow made it fast and easy to systemically estimate photo-$z$s for all these galaxies, using 8 different algorithms. 
+\section{Example Use Case: Estimating Photometric Redshifts with Rubin Observatory's Data Preview 1 (DP1)}
 
-It took the team less than two months to generate photo-$z$s for all the objects, and evaluate the performance of the algorithms. The workflow files were stored in Github for easy collaboration and record of data provenance. Figure~\ref{P606_fig2} shows the reference redshifts of the test sample of galaxies versus the estimated photo-$z$s for each algorithm. 
+The RAIL team was tasked with estimating photometric redshifts for Rubin's DP1, the first public release of imaging data, which contained observations of over 2 million objects \citep{2025rubn.rept...35C}. They started by making quality cuts, reducing the catalogue to $\sim 550,000$ galaxies \citep{2025rubn.rept...35C}. The RAIL workflow made it fast and easy to systematically estimate photo-$z$s for all these galaxies, using 8 different algorithms. 
+
+It took the team less than two months to generate photo-$z$s for all the objects and evaluate the performance of the algorithms. The workflow files were stored in Github to make it easier to collaboration and track data provenance. Figure~\ref{P606_fig2} shows the reference redshifts of the test sample of galaxies versus the estimated photo-$z$s for each algorithm. 
 
 \articlefigure{dp1-redshift-results-figure-smalltxt}{P606_fig2}{Reference redshift ($z_{ref}$) versus the mode of the photo-$z$ ($z_{phot}$) for 8 different estimation algorithms \citep[from][]{2026MNRAS.550g1012Z}. The outer grey dashed lines indicate where $\Delta z$ is equal to 0.15.}
 
 \section{The Future of RAIL}
 
-RAIL currently contains 13 algorithms for estimating photo-$z$s of individual galaxies \citep{2026OJAp....958200R}. The RAIL data challenge, which collected submissions from the community of new algorithms for estimating photo-$z$s, will be helpful for assessing which algorithms perform well and which should be added. Additionally, RAIL will continue to be essential in providing photo-$z$s for galaxies observed by the Rubin Observatory in future data releases.
-
-% It is possible to reduce the size of a figure among other changes (see the instructions).  Here is an example:
-% \articlefigure[width=.5\tetwidth]{example_image}{ex_fig1_reduced}{Welcome to 1953 a little smaller.}x
-
-% There is a figure command allowing for three figures:
-% \articlefigurethree{example.eps}{example.eps}{example.eps}{ex_fig1_triple}{Now there are three of them.}
-
-%\clearpage % To force this stuff to happen by this point in the text, otherwise these will probably end up after the references.
+RAIL currently contains 13 algorithms for estimating photo-$z$s of individual galaxies \citep{2026OJAp....958200R}. The Photometric Redshift Data Challenge, which collected submissions of new photo-$z$ estimation algorithms from the community, will be helpful for assessing which new algorithms should be added to RAIL.\footnote{\url{https://pz-data-challenge.readthedocs.io/en/latest/}} Additionally, RAIL will continue to be essential in providing photo-$z$s for galaxies observed by the Rubin Observatory in future data releases.
 
 
 
