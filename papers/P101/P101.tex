@@ -1,70 +1,25 @@
-% This is the ADASS_template.tex LaTeX file, 24 Oct 2025.
-% It is based on the ASP general author template file, but modified to reflect the specific
-% requirements of the ADASS proceedings.
-
-% This is the aspauthor.tex LaTeX file
-% Copyright 2021, Astronomical Society of the Pacific Conference Series
-% Revision:  29 November 2021
-
-% To compile, at the command line positioned at this folder, type:
-% pdflatex ADASS_template
-% pdflatex ADASS_template
-% This will create a file called ADASS_template.pdf
-
+% ADASS 2026 proceedings paper P101.
 \documentclass[11pt,twoside]{article}
-
-% Do NOT use ANY packages other than asp2023. 
 \usepackage{asp2023}
 
 \aspSuppressVolSlug
 \resetcounters
-
-% References must all use BibTeX entries in a .bibfile.
-% References must be cited in the text using \citet{} or \citep{}.
-% Do not use \cite{}.
-% See ManuscriptInstructions.pdf for more details
 \bibliographystyle{asp2021}
 
-% The ``markboth'' line sets up the running heads for the paper.
-% 1 author: "Surname"
-% 2 authors: "Surname1 and Surname2"
-% 3 authors: "Surname1, Surname2, and Surname3"
-% >3 authors: "Surname1 et al."
-% Replace ``Short Title'' with the actual paper title, shortened if necessary.
-% Use mixed case type for the shortened title
-% Ensure shortened title does not cause an overfull hbox LaTeX error
-% See ASPmanual2010.pdf 2.1.4  and ManuscriptInstructions.pdf for more details
 \markboth{Jankowsky, A\"it Benkhali, and Wagner}{AI Assisted Observatory Management}
 
 \begin{document}
 
 \title{AI Assisted Observatory Management}
 
-% Note the position of the comma between the author name and the 
-% affiliation number.
-% Authors surnames should come after first names or initials, eg John Smith, or J. Smith.
-% Author names should be separated by commas.
-% The final author should be preceded by "and".
-% Affiliations should not be repeated across multiple \affil commands. If several
-% authors share an affiliation this should be in a single \affil which can then
-% be referenced for several author names. If only one affiliation, no footnotes are needed.
-% See ManuscriptInstructions.pdf and ASP's manual2010.pdf 3.1.4 for more details
+% PaperCheck author note: A\"it Benkhali is the correct compound family name; the author list is correct.
 \author{F.~Jankowsky$^1$, F.~A\"it~Benkhali$^1$, and S.~Wagner$^{1,2}$}
-\affil{$^1$German Centre for Astrophysics (DZA), G\"{o}rlitz, Germany; \email{felix.jankowsky@dzastro.de}}
+\affil{$^1$German Centre for Astrophysics (DZA), G\"orlitz, Germany; \email{felix.jankowsky@dzastro.de}}
 \affil{$^2$Heidelberg State Observatory (LSW), Heidelberg, Germany}
 
-% This section is for ADS Processing.  There must be one line per author. paperauthor has 9 arguments.
-\paperauthor{Felix~Jankowsky}{felix.jankowsky@dzastro.de}{}{Deutsches Zentrum f\"{u}r Astrophysik}{Astrophysics}{G\"{o}rlitz}{}{02826}{Germany}
-\paperauthor{Fai\c{c}al~A\~{i}t~Benkhali}{faical.ait_benkhali@dzastro.de}{}{Deutsches Zentrum f\"{u}r Astrophysik}{Astrophysics}{G\"{o}rlitz}{}{02826}{Germany}
+\paperauthor{Felix~Jankowsky}{felix.jankowsky@dzastro.de}{}{Deutsches Zentrum f\"ur Astrophysik}{Astrophysics}{G\"orlitz}{}{02826}{Germany}
+\paperauthor{Fai\c{c}al~A\~{i}t~Benkhali}{faical.ait_benkhali@dzastro.de}{}{Deutsches Zentrum f\"ur Astrophysik}{Astrophysics}{G\"orlitz}{}{02826}{Germany}
 \paperauthor{Stefan~Wagner}{swagner@lsw.uni-heidelberg.de}{}{Landessternwarte Heidelberg}{}{Heidelberg}{}{69117}{Germany}
-
-% There should be one \aindex line (commented out) for each author. These are used to
-% build up the author index for the Proceedings. The surname must come first, followed by
-% initials. Note the use of ~ before each initial to control spacing.
-% The \author entries (see above) have surname last. These \aindex entries have
-% surname first.
-% The Aindex.py command willl create them for you after you have constructed the \author
-% The first entry should be the first author, for bold-facing the author index page-reference
 
 %\aindex{Jankowsky,~F.}
 %\aindex{A\~{i}t Benkhali,~F.}
@@ -73,154 +28,56 @@
 %\ssindex{project!management}
 %\ssindex{telescopes!commissioning}
 
-
 \begin{abstract}
-  In the past years the field of observatory operations has seen many technical advances which have predominantly been driven by the need for robotisation. Employing the new opportunities provided by AI agents advances this development. The German Centre for Astrophysics (DZA) has launched several projects in this regard. In this contribution we present (1) MeerKAT+RAG, which enables technical queries in a chatbot-like manner which bases information solely on existing documents, and (2) MARS, a Multi-Agent Review System that serves as support of observatory proposal evaluation.
+Observatory operations and time-allocation processes depend on distributed technical information and expert judgement. We describe two AI-assisted systems developed at the German Centre for Astrophysics: MeerKAT+RAG, which answers technical and operational questions using MeerKAT-Extension documentation, and MARS, which prepares evidence-grounded draft assessments of observing proposals. The systems address different workflows but share a design emphasis on traceable evidence, explicit verification boundaries, bounded tool use, and human oversight. MeerKAT+RAG combines hybrid retrieval, graph-assisted search, and answer-support checks. MARS combines independent specialist analyses with adversarial critique, structured synthesis, and deterministic rubric scoring. Both systems are advisory: neither replaces the responsible human operator or reviewer.
 \end{abstract}
 
-% These lines show examples of subject index entries. At this stage these have to commented
-% out, and need to be on separate lines. Eventually, they will be automatically uncommented
-% and used to generate entries in the Subject Index at the end of the Proceedings volume.
-% Don't leave these in! - replace them with ones relevant to your paper.
+\section{Introduction}
+AI can make technical documentation easier to query and assist experts with structured assessments. Both tasks, however, require more than fluent text generation: exact specifications matter in observatory operations, while proposal assessments must be transparent and defensible. We present two systems that address these needs through evidence provenance, explicit checks, bounded execution, and human control.
 
-% These lines show examples of ASCL index entries. At this stage these have to commented
-% out, and need to be on separate lines. Eventually, they will be automatically uncommented
-% and used to generate entries in the ASCL Index at the end of the Proceedings volume.
-% The ascl.py command will scan your paper on possible code names.
-% Don't leave these in! - replace them with ones relevant to your paper.
+\section{MeerKAT+RAG: Technical Knowledge Access}
+MeerKAT-Extension commissioning relies on precise information such as wind limits, antenna pointing ranges, receiver bands, tracking procedures, equipment identifiers, and safety interlocks. This information is distributed across manuals and datasheets, often embedded in prose, tables, lists, procedures, and figures. Lexical search can miss paraphrased questions; semantic retrieval can overlook exact identifiers or confuse similar numerical specifications; and an unconstrained language model can produce plausible but unsupported answers. MeerKAT+RAG therefore treats answer verifiability as a central design requirement.
 
-\section{MeerKAT+RAG}
+\subsection{Retrieval and Answer Verification}
+MeerKAT+RAG separates offline knowledge preparation from online question answering (Figure~\ref{fig:rag}). PDF and HTML sources are converted to Markdown with extracted tables, figures, and metadata. Document identity, revision, page context, and source-file hashes preserve provenance. A structure-aware chunker creates passages from sections, tables, lists, procedures, and code or configuration blocks; stable chunk identifiers maintain traceability across retrieval, logs, and evaluation.
 
-MeerKAT+RAG is a domain-specific retrieval-augmented generation (RAG) framework for answering technical and operational questions about the MeerKAT-Extension radio telescopes.
-It makes answer verifiability a central architectural concern.
-Before delivery, answers undergo two-tier verification using deterministic claim and numeric checks, complemented by an optional language-model-based entailment assessment.
-The framework can withhold answers when evidence is insufficient.
-Evaluation on a 123-question benchmark informs the design and provides an initial assessment of its capabilities and limitations.
-MeerKAT+RAG prioritises traceable evidence and explicit verification over fluent but potentially unsupported responses.
+Chunks are embedded and indexed in Qdrant, which also provides the full-text search used by the production lexical path. Dense retrieval captures paraphrases, while lexical matching helps retain exact names and specifications. Reciprocal Rank Fusion (RRF) combines the rankings before a cross-encoder reranks the leading candidates. BM25 is used as an evaluation baseline, not as the production lexical implementation. Selected passages and their source metadata are then supplied to an OpenAI-compatible language model. Retrieval supplies evidence for generation, but does not guarantee correct interpretation.
 
-\subsection{Motivation}
+Two complementary answer-support checks are available. Deterministic checks assess textual overlap, numeric and unit-aware grounding, and reference validity; they are repeatable and inexpensive but cannot detect every semantic or logical error. An optional language-model entailment assessment provides an additional advisory check. When the available evidence is insufficient, the system can withhold an answer rather than fill the gap with a guess. The current configuration uses Qwen3-Embedding-4B, Qwen3-Reranker-4B, and MiniMax-M3; these are replaceable implementation choices, not architectural requirements.
 
-MeerKAT-Extension commissioning operations depend on precise technical specifications and procedures, including wind limits, antenna pointing ranges, receiver frequency bands, cooldown procedures, equipment identifiers, and safety interlocks etc.
-This knowledge is distributed across technical manuals and datasheets, embedded in prose, tables, lists, and figures.
-Three challenges limit reliable access to this information:
-\begin{itemize}
-\item Lexical Search: can miss questions phrased differently from the source text 
-\item Semantic retrieval: can overlook exact identifiers or confuse similar specifications and numerical values.
-\item Unconstrained LLMs: can generate plausible but unsupported answers, particularly when evidence is incomplete
-\end{itemize}
+\begin{figure}[htbp]
+  \plotone[width=.98\textwidth]{P101_f1.png}
+  \caption{MeerKAT+RAG processing path. The core workflow preserves source provenance, combines dense and lexical retrieval, and checks answer support. The dashed band summarizes optional extensions and interfaces.}
+  \label{fig:rag}
+\end{figure}
 
-In telescope operations, a plausible answer is not necessarily a reliable one.
-Answers must be grounded in authoritative documentation, and insufficient evidence must remain a valid reason not to answer.
-The goal was therefore to develop an end-to-end RAG workflow that makes MeerKAT-Extension technical documentation queryable while preserving source provenance and providing explicit mechanisms to verify answer support. 
+\subsection{Graph-Assisted Retrieval and Interfaces}
+A lightweight RDF knowledge graph stored in SQLite complements document retrieval through deterministic entity extraction and cue-anchored relations, with seven node types and eight relation types. An optional bounded agent uses five validated tools for graph search, vector search, hybrid search, entity extraction, and chunk lookup, with at most two decision iterations. Graph results use the same evidence representation as document chunks. Vision-model capabilities extend the workflow to figures by extracting information and generating descriptions for downstream use.
 
-\subsection{System Architecture}
+The framework supports CLI and Python use, an OpenAI-compatible HTTP API, MCP, and Open WebUI. Stable identifiers, recorded benchmark artefacts, validated tool inputs, bounded execution, and typed failures support traceability and reproducibility. A 123-question benchmark informs development and provides an initial assessment; quantitative accuracy results are not presented here.
 
-MeerKAT+RAG separates offline knowledge preparation from online question answering.
-The core retrieval pipeline is extended by a knowledge graph, bounded agentic search, figure-captioning capabilities, and answer-support checks.
-It uses Qwen3-Embedding-4B for embeddings, Qwen3-Reranker-4B for reranking, and MiniMax-M3 for generation, accessed through an OpenAI-compatible endpoint, although it should be emphasises that these are implementation choices, not architectural requirements.
+\section{MARS: Evidence-Grounded Proposal Review}
+Reviewing observing proposals requires assessment of scientific merit, literature context, technical feasibility, observation time, and statistical robustness. AI can help structure first-order assessments, but model-based evaluation can inherit position, verbosity, or self-preference biases. Agents that use external tools also introduce security risks, while multiple agents can share blind spots or converge prematurely. MARS (Multi-Agent Review System) is an advisory framework for producing inspectable draft assessments, not autonomous time-allocation decisions.
 
-The workflow is structured in the following steps: ingestion and provenance, structure-aware chunking, hybrid indexing, evidence fusion and reranking, context-grounded generation, and answer-support assessment using either deterministic checks or LLM entailment assessment.
+\subsection{Multi-Perspective Workflow}
+MARS uses five roles (Figure~\ref{fig:mars}). Three specialist reviewers work in parallel: the scientific reviewer assesses novelty, theoretical soundness, and broader impact; the technical reviewer examines target visibility, instrument constraints, sensitivity, and exposure time; and the methodology reviewer examines analysis readiness, statistical assumptions, systematic uncertainties, and robustness. An adversarial critic then checks the reports for contradictions, unsupported claims, and overconfidence. A consensus builder synthesizes the findings, responds to the critique, and retains unresolved disagreements rather than forcing artificial agreement.
 
-\subsection{Knowledge Graph and Agentic Retrieval}
+\begin{figure}[!t]
+  \plotone[width=.98\textwidth]{P101_f2.png}
+  \caption{MARS review workflow. Specialist assessments are prepared in parallel, challenged by an adversarial critic, and synthesized before deterministic scoring. Human reviewers retain final authority.}
+  \label{fig:mars}
+\end{figure}
 
-\begin{itemize}
-\item KG and Agent Loop: A lightweight RDF knowledge graph, stored in SQLite, complements document retrieval through deterministic entity extraction and cue-anchored relations (seven node types and eight relation types). An optional agent combines five validated tools: graph-search, vector-search, hybrid-search, entity-extract, and lookup-chunk for multi-step retrieval, bounded to two decision iterations. Graph results use the same evidence representation as retrieved document chunks.
+\subsection{Evidence, Scoring, and Oversight}
+Substantive findings are linked to typed evidence with an explicit verification status. Evidence includes exact proposal excerpts linked to the normalized proposal, bibliographic metadata and source quotations checked against the original abstract, and reproducible calculator outputs for visibility, sensitivity, and exposure time. Unverified inferences and conflicting evidence are flagged. The verification boundary is important: verifying a quotation does not, by itself, verify the scientific interpretation built on it.
 
-\item Vision and Figure Understanding: Integrated vision-model capabilities extend the framework beyond text retrieval by extracting information from figures and generating descriptions for downstream use.
+A facility-configurable rubric covers six criteria: scientific novelty, theoretical soundness, observational feasibility, sensitivity adequacy, data-analysis readiness, and broader scientific impact. Criterion-level scores and justifications are derived from structured agent findings using explicit rules. Numerical calculations and score aggregation are kept separate from generative model judgements. Reports expose missing information, unverified claims, critic warnings, unresolved disagreements, and measured run-to-run variability.
 
-\item Interfaces and Operational Design: MeerKAT+RAG supports CLI/Python, an OpenAI-compatible HTTP API, MCP, and Open WebUI. Stable chunk identifiers, recorded benchmark artefacts, validated tool inputs, bounded execution, and typed failures support traceability and reproducibility. These controls improve operational robustness but do not guarantee answer correctness.
-\end{itemize}
+Human reviewers can inspect the evidence, revise scores and narratives, and record \mbox{overrides}. They may also assess a proposal before seeing the AI-generated draft.
 
-\section{MARS}
+Hash-linked records capture pipeline events, model calls, tool executions, scores, and reviewer actions. Portable run bundles support inspection and replay, with discrepancies flagged. Prompt-injection checks, restricted tools, sandboxing, and quarantine mitigate risks; unverifiable citations, tool failures, and ambiguous calculations produce explicit warnings. These controls improve auditability, but do not guarantee correctness.
 
-MARS (Multi-Agent Review System) is an advisory AI framework that generates structured, evidence-grounded draft assessments for reducing the substantial workload of human reviewers.
-Its five-role pipeline combines three parallel specialist analyses -- scientific merit, technical feasibility, and methodology/statistic -- with adversarial critique and consensus synthesis.
-Substantive findings are linked to typed evidence, including proposal excerpts, verified literature records, and deterministic calculator outputs.
-Unsupported claims are explicitly flagged.
-MARS supports, but does not replace, expert judgment:
-It computes structured assessments and rubric scores.
-Human reviewers retain full authority to inspect, revise, and finalize assessments.
-
-\subsection{Motivation and Challenges}
-
-Reviewers of astronomical proposals need to assess scientific merit, literature context, technical feasibility, observation times, and statistical robustness -- while maintaining consistency and transparency.
-AI assisted review is promising:
-It can support structured assessments, identify weaknesses and assist in first order review.
-But generating a convincing review is not the same as producing a reliable one.
-Challenges that have to be taken into account include evaluation bias, security risks and coordination failures.
-Turning promising AI capabilities into a reliable, secure, and auditable scientific review process requires explicit verification, uncertainty management, and human oversight.
-
-\subsection{How MARS Addresses These Challenges}
-
-How can AI-assisted scientific assessments be made evidence-grounded, auditable, secure, and useful?
-MARS addresses this engineering challenge through five design objectives:
-\begin{enumerate}
-\item Evidence before assertion: Link substantive findings to inspectable proposal passages, verified literature records, or deterministic calculations.
-\item Structured independent analysis: Combine three specialized reviewers with adversarial critique and synthesis that preserves unresolved disagreements. 
-\item Deterministic verification: Separate numerical calculations and rule-based score aggregation from generative model judgments.
-\item Auditability and security: Record computational provenance, support replay and verification, and protect the pipeline against untrusted inputs and unsafe tool execution.
-\item Human authority: Produce advisory draft reviews for expert inspection.
-\end{enumerate}
-
-MARS shifts the focus from generating reviews to engineering a review process whose evidence, uncertainties, and computational history can be inspected.
-
-\subsection{Evidence-Grounded Claims}
-
-Every substantive claim is linked to typed evidence with an explicit verification status.
-Unverifiable claims are flagged rather than presented as established facts.
-For this purpose MARS works with proposal excerpts, literature records, calculator outputs for cross-checking claims.
-It flags unverified inferences and conflicting evidence, while taking the verification boundary into account.
-
-\subsection{Hierarchical Agent Workflow}
-
-\begin{center}
-  \begin{tabular}[t]{| c | c | c |}
-    \hline
-    \textbf{Agent/Role} & \textbf{Main responsibility} & \textbf{Typical output} \\
-    \hline \hline
-    Scientific & Assess novelty, theoretical soundness & Evidence-linked \\
-    Reviewer & and braoder scientific impact & strengths, weaknesses and \\
-    & & criterion scores \\
-    \hline
-    Technical & Examine observational feasibility & Feasibility finding and \\
-    Reviewer & target visibility, instrument constraints & calculator records \\
-    & sensitivity and exposure time & \\
-    \hline
-    Methodology & Examine analysis readiness, statistical & Findings and calculator \\
-    Reviewer & assumptions, systematic uncertainties & record \\
-    & and robustness & \\
-    \hline
-    Adversarial & Cross-check all three reports for & Critical report, no \\
-    Critic & contradictions, unsupported claims & independent numerical \\
-    & and overconfidence & scores \\
-    \hline
-    Consensus & Combine findings, respond to critique & Structured consensus \\
-    Builder & and retain unresolved disagreement & report and advisory draft \\
-    \hline
-  \end{tabular}
-\end{center}
-
-\subsection{Scoring, Auditability and Human Oversight}
-
-MARS combines structured rubric scoring, explicit uncertainty reporting, traceable execution, and human control.
-
-\begin{itemize}
-\item Explicitly six-criterion rubric: Scientific novelty, theoretical soundness, observational feasibility, sensitivity adequacy, data-analysis readiness, and broader scientific impact.
-
-\item Transparent scoring: Criterion-level scores and justifications are derived from structured agent findings using explicit rubric rules.
-
-\item Visible uncertainty: Reports expose evidence links, unverified claims, missing information, critic warnings, unresolved disagreements, and measured run-to-run variability.
-
-\item Human oversight: Reviewers can inspect evidence, edit scores and narratives, record overrides, and optionally assess proposals before seeing AI-generated drafts.
-
-\item Auditable provenance and replay: Hash-linked records capture pipeline events, model calls, tool executions, scores, and human overrides. Portable run bundles support inspection and replay; discrepancies are flagged.
-
-\item Security and failure visibility: Prompt-injection checks, restricted tools, sandboxing, and quarantine mitigate risks. Unverifiable citations, tool failures, and ambiguous calculations trigger explicit warnings.
-\end{itemize}
-
-% \bibliography{P101}  % For BibTex
-
-% if we have space left, we might add a conference photograph here. Leave commented for now.
-% \bookpartphoto[width=1.0\textwidth]{foobar.eps}{FooBar Photo (Photo: Any Photographer)}
+\section{Conclusion}
+MeerKAT+RAG and MARS apply AI to different observatory workflows, but share a practical principle: make evidence, uncertainty, and verification visible, and keep consequential decisions with humain. Their value lies not simply in generating answers or reviews, but in supporting outputs that can be inspected, challenged, and corrected.
 
 \end{document}
