@@ -27,8 +27,21 @@
 The visualization of astronomical data remains a key process in the modern astronomy workflow, providing the ability to generate diagnostics, identify features, and share results. By processing data in the HSV colour space, we expose the scientific and visual choices traditionally made implicitly in the RGB colour space. We present one such method of calculation in the HSV colour space for multiband images, for each of the three Hue-Saturation-Value channels. We represent relative spectral luminosity via the Hue channel, the spread of luminosity via the Saturation channel, and the combined luminosity via the Value channel. This method depicts noise, luminosity, and spectral differences so as to be able to better diagnose observation issues, identify and classify features, and depict multiband images when compared to traditional RGB methods.
 \end{abstract}
 
-%\ssindex{FOOBAR!conference!ADASS 2026}
-%\ssindex{FOOBAR!organisations!Sidrat Research}
+%\ssindex{conference!ADASS 2026}
+%\ssindex{organisations!Sidrat Research}
+%\ssindex{color}
+%\ssindex{color|HSV}
+%\ssindex{color|RGB}
+%\ssindex{images}
+%\ssindex{images!analysis}
+%\ssindex{images!processing}
+%\ssindex{images!numpy}
+%\ssindex{software!image analysis}
+%\ssindex{software!image display}
+%\ssindex{software!image processing}
+%\ssindex{techniques!visual analytics}
+%\ssindex{visualisation}
+%\ssindex{visualisation!multi-dimensional}
 
 \section{Introduction}
 The visualization of multiband astronomical data in the Hue-Saturation-Value (HSV) space provides critical diagnostic and analytic insights into the features and structures of an observation. The specific method of calculation for the data of each HSV channel determines the final rendering of these structures. In this paper, we define a calculation method for each channel and discuss the remaining visualization choices.
@@ -40,7 +53,7 @@ This method takes an input $\mathcal{I}$ of spatially aligned, flux-calibrated 2
     \mathcal{I} = \{ I_1,I_2,\dots,I_N \} \label{eq:input}
 \end{displaymath}
 
-where $I_k$ is an $m\times n$ observation. $\mathcal{I}$ spans $N$ distinct filter bands, each with a peak wavelength of $\lambda_k$. The method makes a single $m\times n$ image output from three independent $m\times n$ HSV channels in 8-bit colour space, i.e. $H, S, V \in \left[0,255\right]^{m\times n}$. 
+where $I_k$ is an $m\times n$ observation. $\mathcal{I}$ spans $N$ distinct filter bands, each with a peak wavelength of $\lambda_k$, sorted ascending where $k=[1,...,N]$. The method makes a single $m\times n$ image output from three independent $m\times n$ HSV channels in 8-bit colour space, i.e. $H, S, V \in \left[0,255\right]^{m\times n}$. 
 
 From this input, we apply further calibration to remove the effects of outliers and highlight different structures within observations. These calibrated images will be used as the base image / weights $w_k$ in the calculation for each channel. First, we clip the images $I_k$ to their $p$th and $q$th percentiles. This preserves the relative intensity between all bands, and highlights structures which are prominent across the spectrum. 
 
@@ -51,7 +64,7 @@ From this input, we apply further calibration to remove the effects of outliers 
 To instead expand the dynamic range of each image and highlight structures which are prominent \textit{within their own band}, min-max normalize the clipped values to $[0, 1]$.
 
 \begin{displaymath}
-    w_{\text{local},k} = \frac{w_{\text{global},k}-\min(w_{\text{global}})}{\max(w_{\text{global}})-\min(w_{\text{global}})}
+    w_{\text{local},k} = \frac{w_{\text{global},k}-\min(w_{\text{global},k})}{\max(w_{\text{global},k})-\min(w_{\text{global},k})}
 \end{displaymath}
 
 \subsection{The Hue Channel}
@@ -60,13 +73,13 @@ The hue channel depicts the pure colour active at each pixel as an angle where $
 First, we select a "base" colour $\theta_k$ for each image $I_k$. To prevent the circular duplication of red as well as non-spectral magenta, we limit $\theta_k\in\left[0,\frac{4\pi}{3}\right]$ between red and blue. To represent the relative distance between bands, linearly map each image's base angle $\theta_k$ to the full colour range using the image's filter peak wavelength $\lambda_k$.
 
 \begin{displaymath}
-    \theta_k = \frac{4\pi}{3} \cdot \frac{\lambda_k - \min(\lambda)}{\max(\lambda) - \min(\lambda)}    
+    \theta_k = \frac{4\pi}{3} \cdot \frac{\max(\lambda) - \lambda_k}{\max(\lambda) - \min(\lambda)}
 \end{displaymath}
 
 To instead maximize contrast between each image, equally space each image within the full colour range. 
 
 \begin{displaymath}
-    \quad\theta_k = (k - 1) \cdot \frac{4\pi}{3(N - 1)}
+    \quad\theta_k = \frac{4\pi}{3} \cdot \frac{N-k}{N-1}
 \end{displaymath}
 
 Second, we calculate the average hue angle $\theta_{\text{mean}}$ via the weighted circular mean using the weights $w_k$ and angles $\theta_k$.
@@ -95,10 +108,10 @@ We calculate this vividness via a measure of spread $\sigma_k$. To depict the fu
     \sigma_{\text{ptp}} = \max{w_k} - \min{w_k}
 \end{displaymath}
 
-To instead depict the dispersion of intensity from the average, calculate the standard deviation at each pixel.
+To instead depict the dispersion of intensity from the average, calculate the standard deviation at each pixel using the mean of the image $\mu_k$.
 
 \begin{displaymath}
-    \sigma_{\text{std}} = \sqrt{\frac{\sum_k \left(w_k-\mu_k\right)^2}{N}\cdot}
+    \sigma_{\text{std}} = \sqrt{\frac{\sum_k \left(w_k-\mu_k\right)^2}{N}}
 \end{displaymath}
 
 To instead depict structure smoothness, calculate the coefficient of variation. 
