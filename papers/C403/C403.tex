@@ -1,232 +1,87 @@
-% This is the ADASS_template.tex LaTeX file, 24 Oct 2025.
-% It is based on the ASP general author template file, but modified to reflect the specific
-% requirements of the ADASS proceedings.
-
-% This is the aspauthor.tex LaTeX file
-% Copyright 2021, Astronomical Society of the Pacific Conference Series
-% Revision:  29 November 2021
-
-% To compile, at the command line positioned at this folder, type:
-% pdflatex ADASS_template
-% pdflatex ADASS_template
-% This will create a file called ADASS_template.pdf
-
 \documentclass[11pt,twoside]{article}
-
-% Do NOT use ANY packages other than asp2023. 
 \usepackage{asp2023}
-
 \aspSuppressVolSlug
 \resetcounters
-
-% References must all use BibTeX entries in a .bibfile.
-% References must be cited in the text using \citet{} or \citep{}.
-% Do not use \cite{}.
-% See ManuscriptInstructions.pdf for more details
+\raggedbottom
 \bibliographystyle{asp2021}
-
-% The ``markboth'' line sets up the running heads for the paper.
-% 1 author: "Surname"
-% 2 authors: "Surname1 and Surname2"
-% 3 authors: "Surname1, Surname2, and Surname3"
-% >3 authors: "Surname1 et al."
-% Replace ``Short Title'' with the actual paper title, shortened if necessary.
-% Use mixed case type for the shortened title
-% Ensure shortened title does not cause an overfull hbox LaTeX error
-% See ASPmanual2010.pdf 2.1.4  and ManuscriptInstructions.pdf for more details
-\markboth{Author1, Author2, and Author3}{Short Title}
+\markboth{Borra et al.}{Bridging Kubernetes and Slurm}
+\hypersetup{hidelinks,pdftitle={Bridging Kubernetes and Slurm for Transparent HPC Job Offloading},pdfauthor={Sagar~Borra, Utku~Canbolat, Marc~Drobek, Lars~Haupt, and Hermann~Hessling}}
 
 \begin{document}
+\title{Bridging Kubernetes and Slurm for Transparent HPC Job Offloading}
+\author{Sagar~Borra, Utku~Canbolat, Marc~Drobek, Lars~Haupt, and Hermann~Hessling}
+\affil{German Center for Astrophysics (DZA), G\"orlitz, Germany}
 
-\title{ADASS Author Template with Long Title}
+% Draft metadata: confirm author order and add approved correspondence details
+% and, where available, ORCIDs before submitting.
+\paperauthor{Sagar~Borra}{sagar.borra@dzastro.de}{}{German Center for Astrophysics (DZA)}{Data Science}{G\"orlitz}{Saxony}{02826}{Germany}
+\paperauthor{Utku~Canbolat}{utku.canbolat@dzastro.de}{}{German Center for Astrophysics (DZA)}{Data Science}{G\"orlitz}{Saxony}{02826}{Germany}
+\paperauthor{Marc~Drobek}{marc.drobek@dzastro.de}{}{German Center for Astrophysics (DZA)}{Data Science}{G\"orlitz}{Saxony}{02826}{Germany}
+\paperauthor{Lars~Haupt}{lars.haupt@dzastro.de}{}{German Center for Astrophysics (DZA)}{Data Science}{G\"orlitz}{Saxony}{02826}{Germany}
+\paperauthor{Hermann~Hessling}{hermann.hessling@dzastro.de}{}{German Center for Astrophysics (DZA)}{Data Science}{G\"orlitz}{Saxony}{02826}{Germany}
 
-% Note the position of the comma between the author name and the 
-% affiliation number.
-% Authors surnames should come after first names or initials, eg John Smith, or J. Smith.
-% Author names should be separated by commas.
-% The final author should be preceded by "and".
-% Affiliations should not be repeated across multiple \affil commands. If several
-% authors share an affiliation this should be in a single \affil which can then
-% be referenced for several author names. If only one affiliation, no footnotes are needed.
-% See ManuscriptInstructions.pdf and ASP's manual2010.pdf 3.1.4 for more details
-\author{Sample~Author1,$^1$ Sample~Author2,$^2$ and Sample~Author3$^2$}
-\affil{$^1$Institution Name, Institution City, State/Province, Country; \email{AuthorEmail@email.edu}}
-\affil{$^2$Institution Name, Institution City, State/Province, Country}
-
-% This section is for ADS Processing.  There must be one line per author. paperauthor has 9 arguments.
-\paperauthor{Sample~Author1}{Author1Email@email.edu}{ORCID_Or_Blank}{Author1 Institution}{Author1 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author2}{Author2Email@email.edu}{ORCID_Or_Blank}{Author2 Institution}{Author2 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author3}{Author3Email@email.edu}{ORCID_Or_Blank}{Author3 Institution}{Author3 Department}{City}{State/Province}{Postal Code}{Country}
-
-% There should be one \aindex line (commented out) for each author. These are used to
-% build up the author index for the Proceedings. The surname must come first, followed by
-% initials. Note the use of ~ before each initial to control spacing.
-% The \author entries (see above) have surname last. These \aindex entries have
-% surname first.
-% The Aindex.py command willl create them for you after you have constructed the \author
-% The first entry should be the first author, for bold-facing the author index page-reference
-
-%\aindex{FistAuthor1,~S.~A.}
-%\aindex{Author2,~S.~B.}
-%\aindex{Author3,~S.}
-
+%\aindex{Borra,~S.}
+%\aindex{Canbolat,~U.}
+%\aindex{Drobek,~M.}
+%\aindex{Haupt,~L.}
+%\aindex{Hessling,~H.}
 
 \begin{abstract}
-This is the ADASS 2025 author template file.  This is based on the
-Astronomical Society of the Pacific (ASP) 2021 template, but has been
-modified to reflect the specific ADASS requirements.
+Astronomers often develop their analyses in notebooks. Running the same analysis on a larger dataset can require high-performance computing (HPC) resources and a different way to submit and monitor jobs. To bridge this gap, we use interLink to represent a remote Slurm backend as a virtual Kubernetes node. A pod, the smallest deployable unit in Kubernetes, describes one or more containers and serves as the Kubernetes-side record for the offloaded workload. Slurm still queues jobs and allocates the HPC resources. In a proof of concept at the German Center for Astrophysics (DZA), selecting a CPU cluster profile in JupyterHub launched a notebook server. Kubernetes showed the server's pod running on the virtual node, and while Slurm showed the corresponding job running on a CPU compute node. This demonstrates a browser-based launch without a separate user-side Slurm submission. From the user's perspective, it gives the impression of being "directly" connected to the HPC system. Scaling the service and returning science products to the portal remain future work.
 \end{abstract}
 
-% These lines show examples of subject index entries. At this stage these have to commented
-% out, and need to be on separate lines. Eventually, they will be automatically uncommented
-% and used to generate entries in the Subject Index at the end of the Proceedings volume.
-% Don't leave these in! - replace them with ones relevant to your paper.
-%\ssindex{FOOBAR!conference!ADASS 2019}
-%\ssindex{FOOBAR!organisations!ASP}
+%\ssindex{computing!cluster!Kubernetes}
+%\ssindex{computing!high-performance computing (HPC)}
 
-% These lines show examples of ASCL index entries. At this stage these have to commented
-% out, and need to be on separate lines. Eventually, they will be automatically uncommented
-% and used to generate entries in the ASCL Index at the end of the Proceedings volume.
-% The ascl.py command will scan your paper on possible code names.
-% Don't leave these in! - replace them with ones relevant to your paper.
-%\ooindex{FOOBAR, ascl:1101.010}
+\section{Motivation}
 
+Astronomers can develop and test an analysis on a small dataset in a notebook, then need a different environment to apply it to a survey-scale dataset. Facilities and surveys such as the Square Kilometre Array (SKA), Deep Synoptic Array (DSA), and Zwicky Transient Facility (ZTF) motivate this pattern; none was a deployment site for the prototype. One route is to login to an HPC cluster, reproduce the software environment there, and submit a Slurm job. Another is to keep the workflow entirely in Kubernetes and provision worker nodes large enough for its most demanding stages. The first route splits the user's workflow between a portal and a terminal; the second can require duplicating compute capacity or making large datasets accessible from the Kubernetes workers.
 
-\section{The Template}
-To fill in this template, make sure that you read and follow the ASPCS Instructions for Authors and Editors available for download online. Further hints and tips for including graphics, tables, citations, and other formatting helps are available there. With this template, you should have received a copy of the specific ADASS manuscript instructions, and you should also read these.
+Our goal is to keep services such as the science portal on Kubernetes while sending selected workloads to Slurm, including tasks that need to run near data held at the HPC center. Kubernetes remains the control plane for the workflow; Slurm remains the scheduler for the remote allocation. This separation matters because moving computation does not automatically move data. Network latency, storage costs, and compatibility between container environments can determine whether data should be processed on a PC system or be transferred to a Kubernetes environment.
 
-\subsection{The Author Checklist}
-The following checklist should be followed when writing a submission to a conference proceedings to be published by the ASP for ADASS. The references are to sections in the ADASS manuscript instructions.\footnote{Most URLs should be in a footnote like this one.  In this case, you can download the online material from \url{http://www.adass.org}.} 
+We considered Volcano,\footnote{\url{https://volcano.sh/en/}} a Kubernetes batch scheduler; REANA,\footnote{\url{https://docs.reana.io/}} a reproducible analysis platform that features multiple execution backends and supports the execution of containerized workflows via Kubernetes on an HPC system; and Slinky's Slurm Bridge,\footnote{\url{https://github.com/SlinkyProject/slurm-bridge}} which is primarily designed for shared compute infrastructure and moreover the target compute nodes must also be kubernetes worker nodes. Considering the tools and its features, we chose interLink because it lets a Kubernetes pod remain the front-end object while a plugin delegates container execution to a separate Slurm system. Furthermore, it simplifies the architecture by fully decoupling Kubernetes from Slurm through the use of a Virtual Kubelet, which will be discussed in detail in the following section. These tools provide context for that choice; this work does not benchmark or rank them.
 
-\begin{itemize}
-\checklistitemize
+\section{Integration architecture}
 
-\item References must all use BibTeX entries in a .bib file. No use of \verb"\bibitem"! (Even though some older ASP templates have them.) (See References.)
-\item All references must be cited in the text, usually using \verb"\citet" or \verb"\citep".  Do not use \verb"\cite". (See References.)
-\item No LaTeX warnings. Particularly, no overfull hboxes or unresolved references. (See LaTeX warnings and errors.)
-\item No use of \verb"\usepackage" except for \verb"\usepackage{asp2023}". (See LaTeX packages and commands.)
-\item No use of \verb"\renewcommand" or \verb"\renewenvironment". (See LaTeX packages and commands.)
-\item Arguments to \verb"\citep" etc., should use ADS type references where possible, fall back on <author><year> or something suitably unique if not. (See References.)
-\item References in the text are all generated automatically (using \verb"\citep" etc), not put in explicitly as ordinary text that just looks like a generated reference. (See References.)
-\item Definitely no LaTeX errors. (See LaTeX warnings and errors.)
-\item Paper is the right length. References don't spill over into one more page. (See Length of Paper.)
-\item Paper has an abstract. (See Length of Paper.)
-\item References are to things that actually exist and can be expected to continue to exist. Not papers ``in preparation'' or URLs for blog items. (See References.)
-\item Graphics files have to be .eps encapsulated Postscript format. Yes they do! Sorry, but they do. (See Figures.)
-\item Name all the files properly:- figures are <paper>\_f<n>.eps, eg O1-3\_f1.eps. Paper names use dashes not periods, O1-3.tex not O1.3.tex. Posters now use the same naming convention as oral papers, e.g.\ X3-21. (See File names and Paper IDs.)
-\item Figure captions should make sense if the figure is printed in monochrome - because it will be! (See Figures.)
-\item Figures are legible at the size ADASS Proceedings volumes are printed, which is quite small. (See Figures.)
-\item Copyright forms signed and filled out - don't use electronic signatures. (See Miscellany.)
-\item Author lists follow the correct format: comma separated, with an `and' for the final author. (See Authors and Affiliations.)
-\item The first author of the paper must be the person who presented the paper at the conference. (See Authors and Affiliations.)
-\item No repetition of affiliations - list each organisation once, with multiple e-mail addresses if you really must. (See Authors and Affiliations.)
-\item Running heads should fit in the same horizontal space as the text does, not pushing the page numbers over to the right. (See LaTeX warnings and errors.)
-\item Run through a spelling checker. (I know that can be tricky with LaTeX.) (See Content and Typesetting.)
-\item Proofread, or have the text proofread, to check for proper English usage. In particular, note that ``allows to'' is not conventional English, and English uses articles (`a',`an',`the') in places where other languages, particularly Eastern European languages, don't have them. (See Content and Typesetting.)
-\end{itemize}
+interLink is an open-source project initiated as part of the EU-funded interTwin project \citep{Ciangottini2025}. It uses a virtual kubelet to register a virtual node with Kubernetes and to forward requests for pods assigned to that node to the interLink API. The Slurm plugin handles backend-specific operations and submits the container workload as a Slurm job.\footnote{\url{https://github.com/interlink-hq/interlink-slurm-plugin}} The virtual node is a scheduling endpoint, not an HPC compute node that has joined the Kubernetes cluster. Kubernetes assigns the pod to that endpoint; Slurm determines when and where the job runs on the HPC system.
 
-\section{Compiling}
-It is highly recommended that all figures be non-`eps' format, i.e., `png' or `jpg.'  For this case, compiling this article is done simply by using the command \texttt{pdflatex} at least twice on the command line from inside the same folder as the article LaTeX `.tex' file.  If there are references to `eps' image files, pdfLaTeX will not work, and the images should be converted to a non-`eps' type of image file format.
+Figure~\ref{fig:architecture} shows the deployment design presented at ADASS XXXVI. The Kubernetes control plane and regular workers run on the enterprise virtual machine side. Requests for offloaded workloads pass through interLink and its secure shell (SSH) path to a login node, where the Slurm plugin uses the Slurm command-line interface. The diagram includes Barnard as a central processing unit (CPU) and Capella as a graphics processing unit (GPU) destinations respectively, but the notebook demonstration exercised only Barnard.\footnote{ZIH system and login-node overview: \url{https://doc.zih.tu-dresden.de/jobs_and_resources/hardware_overview/}.} The design distinguishes the path used to submit and observe a job from the storage path used to access input and output data.
 
-\section{Text}
-Sometimes you just need to have different styles of fonts.  \emph{Sometimes you just need to have different styles of fonts.} \textbf{Sometimes you just need to have different styles of fonts.}
+\articlefigure[width=\textwidth]{C403_f2.png}{fig:architecture}{The DZA deployment design. The relationship between Kubernetes cluster and interLink is shown in the red blocks where the status of the jobs and logs can be observed. Barnard was used in the proof of concept; Capella was included in the design only.}
 
-Sometimes you just need to have different sizes of fonts.  {\small Sometimes you just need to have different sizes of fonts.} {\footnotesize Sometimes you just need to have different sizes of fonts.}  It would be very rare to require larger fonts within an ASP volume.
+The integration is transparent at the level of the submission interface: a portal user can request a server without invoking the Slurm client. It does not make the remote backend equivalent to a local Kubernetes worker. Slurm queue delays and wall-time limits still apply. interLink can report remote state and make logs available via the pod interface, but that information is separate from access to files produced by the workload. A high-throughput workflow can keep independent stages on Kubernetes and offload selected stages to HPC when they need remote resources or data. The workflow still has to specify where outputs are stored and how later stages obtain them.
 
-Do \emph{not} reduce the size of the main text font to try to squeeze more content into the paper. It will be restored by the editors and the paper will be rejected as too long.
+\newpage
+\section{Proof of concept: JupyterHub on Barnard}
 
-\section{Math}
-Sometimes authors include formulas inside the main text which should always be enclosed within \$ signs.  Look at the Pythagorean Formula $a^2 + b^2 = c^2$.
+We used JupyterHub\footnote{\url{https://jupyterhub.readthedocs.io/en/stable/}} to launch a single-user notebook server. The \texttt{Barnard HPC (Slurm, test)} profile advertised two cores, 16\,GB of memory, and an eight-hour wall-time limit. These were profile settings, not measured consumption. The portal warned that startup could take minutes while the job waited in the Slurm queue.
 
-Sometimes authors include formulas on their own lines.  This example uses the \verb"displaymath" environment which does not include an equation number.  To include an equation number, use the \verb"equation" environment.
-\begin{displaymath}
-c = \sqrt{a^2 + b^2} \qquad \textrm{Pythagorean Theorem}
-\end{displaymath}
-
-\section{Lists}
-\label{ex_lists}
-There are a lot of ways to make lists including itemized lists with bullets, for which you use  (\verb"\begin{itemize}"), numbered lists (\verb"\begin{enumerate}"), and description lists (\verb"\begin{description}").  This is an example of an itemized list.
-
-\subsection{Itemized Lists}
-Here is an itemized list:
-\begin{itemize}
-\item Item 1
-\item Item 2
-\end{itemize}
-
-
-\section{Table}
-Here is an example table that has three colums with various justification and row spacing.
+The Barnard profile opens a notebook in the browser. Kubernetes lists its pod in the \texttt{JupyterHub namespace} on the virtual node. A Slurm queue view verifies that the corresponding job was running on a Barnard compute node (Table~\ref{tab:evidence}). The Slurm terminal was used for verification, not to launch the notebook.
 
 \begin{table}[!ht]
-\caption{Tables in \LaTeXe}
+\caption{Evidence captured in the proof-of-concept demonstration.}
+\label{tab:evidence}
 \smallskip
-\begin{center}
-{\small
-\begin{tabular}{llc}  % l = left, c = centered
+\centering
+\begin{tabular}{@{}lp{0.67\textwidth}@{}}
 \tableline
-\noalign{\smallskip}
-First Column & Second Column & Third Column:\\
-\noalign{\smallskip}
+View & Observation \\
 \tableline
-\noalign{\smallskip}
-First Row, First Column & First Row, Second Column & First Row, Third Column \\
-Second Row, First Column & Second Row, Second Column & Second Row, Third Column \\
-Third Row, First Column & Third Row, Second Column & Third Row, Third Column \\
-\noalign{\smallskip}
-\tableline % Sometimes you just need a line between table rows
-\noalign{\smallskip}
-Fourth Row, First Column & ~ & Fourth Row, Third Column \\ % Sometimes you have empty cells
-\noalign{\smallskip} % Sometimes you just need space between table rows
-Fifth Row First Column & Fifth Row, Second Column & Fifth Row, Third Column\\ % No \\ if the last row
-\noalign{\smallskip}
-\tableline\
+JupyterHub & Barnard test profile selected; notebook opened in the browser. \\
+Kubernetes node & \texttt{interlink-barnard} was listed as Ready. \\
+Kubernetes pod & Notebook pod was Running with one container ready. \\
+Slurm queue & Corresponding job was in state \texttt{Running} on one Barnard node. \\
+\tableline
 \end{tabular}
-}
-\end{center}
 \end{table}
-\noindent These tables can get a little messy, but this format is the most common.
 
-\section{Images}
-For some figures, see Figures \ref{ex_fig1}- \ref{ex_fig3}.
+The proof of concept therefore validates one interactive launch across the two schedulers. It is not a benchmark of queue latency or notebook startup time, and it does not establish the behaviour of parallel or concurrent workloads. The running state was visible on both sides. The demonstrated workload was the notebook server itself, not a separate batch analysis submitted from within the notebook.
 
-These figures have been converted to the `png' image format.  Notice
-that the references to the figures do not need to include the file
-extension and that the pdfLaTeX compiler recognizes the non-`eps'
-image files.
+\section{Operational scope and next steps}
 
- 
-\articlefigure[width=0.65\textwidth]{example.jpg}{ex_fig1}{Welcome to 1365.  Size adjusted to be a little smaller than full.}
-% It is possible to reduce the size of a figure among other changes (see the instructions).  Here is an example:
-% \articlefigure[width=.5\textwidth]{example_image}{ex_fig1_reduced}{Welcome to 1953 a little smaller.}
+A portal can remove the need for the researcher to open a separate HPC terminal for this workflow, but it cannot remove the need for accountable access to remote resources. The longer-term aim is to manage users through an identity and access management service rather than separate interactive HPC access for each researcher. Before operating the service for multiple users, the portal identity must be mapped to an HPC submission identity or account in a way that preserves the site's authorisation, quotas, accounting, and audit requirements. Taking the proof of concept as basis, further improvements towards production readiness are ongoing.
 
-\articlefiguretwo{example}{example}{ex_fig2}{Now there are two of them.  \emph{Left:} An image from long ago.  \emph{Right:} The same exact thing.}
-% There is a figure command allowing for three figures:
-% \articlefigurethree{example.eps}{example.eps}{example.eps}{ex_fig1_triple}{Now there are three of them.}
+The next step is to test startup and execution at scale on the cluster. Measuring Slurm queue wait separately from the time between allocation and notebook readiness would distinguish scheduler effects from integration overhead. Concurrent sessions, job cancellation, and cleanup after failure should also be tested. A representative astronomy workflow would then exercise the data path: prepare an analysis interactively, specify the input data location (e.g., storage path and filename) separately from the requested computing resources (e.g., number of CPUs/GPUs and memory), run a separate data-intensive stage close to the storage system where the data reside, and make the final products available to the appropriate user through the Kubernetes-side portal. The notebook demonstration establishes the launch path for this work; the scalability and results-delivery tests remain to be done.
 
-\articlefigurefour{example}{example}{example}{example}{ex_fig3}{Now four of them?}
-
-\clearpage % To force this stuff to happen by this point in the text, otherwise these will probably end up after the references.
-
-There are also the landscape versions \verb"\articlelandscapefigure" and \\
-\verb"\articlelandscapefiguretwo" which are further described in the instructions.
-
-\section{References}
-References must be provided in BibTeX format, in a .bib file, and should usually be referenced using \verb"\citet" or \verb"\citep". The file example.bib supplied with this template is taken from an ADASS 2015 paper, and includes references to previous ADASS proceedings 
-\citep[such as][]{1999ASPC..172..487P} and to papers in what was then the current 2015 proceedings (e.g.\ \citet{O11-4_adassxxv}). Note that the `TBD' entries that appear for papers in the current proceedings will be dealt with by the ADASS editors when the final volume is produced. The example .bib file has a large number of references unused by this template file; such unused references have been left in as an example, but should be removed before a paper is submitted.
-
-\section{Conference Photographs}
-
-At the end of this template you may find a commented line with the bookpartphoto where the editors could decided to add a conference photo,
-might there be enough room at the end of your paper. Leave this comment in, do not supply your own photos in this paper but contact the editors
-if you have some interesting shots.
-
-\acknowledgements The ASP would like to thank the dedicated researchers who are publishing with the ASP.  It will make things a lot easier if you keep this text on the same line as the \verb"\acknowledgements" command. Place it just before the bibliography. It's optional of course.
-
-
-\bibliography{C403}  % For BibTex
-
-% if we have space left, we might add a conference photograph here. Leave commented for now.
-% \bookpartphoto[width=1.0\textwidth]{foobar.eps}{FooBar Photo (Photo: Any Photographer)}
-
+\bibliography{C403}
 \end{document}
