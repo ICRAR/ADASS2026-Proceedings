@@ -61,7 +61,7 @@ await expect(
 
 In PAWS, a batch groups proposals for a particular observing call; the tests use a configured test batch. Reusable helpers set up data-policy acceptance in the test browser, select this batch, create or clone proposals, update proposal state and remove test data. Figure~\ref{fig:1} shows how browser actions exercise the Angular interface and API helpers perform selected setup, verification and cleanup operations through the development proxy. The backend and its dependencies must be available during execution.
 
-\articlefigure[width=0.85\textwidth]{C502_f1.png}{fig:1}{Local PAWS test architecture. Browser actions and API helpers reach the backend through the development proxy. Browser isolation does not remove stored proposal data or uploaded files.}
+\articlefigure[width=0.85\textwidth]{C502_f1.eps}{fig:1}{Local PAWS test architecture. Browser actions and API helpers reach the backend through the development proxy. Browser isolation does not remove stored proposal data or uploaded files.}
 
 \section{Workflow and Regression Coverage}
 
