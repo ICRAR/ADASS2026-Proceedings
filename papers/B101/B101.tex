@@ -84,18 +84,15 @@
 %\aindex{Lorente,~N.}
 
 \begin{abstract}
-For a few years now, some astronomical data centres have observed an increasing 
-number of incoming requests. This usually indicates that a service is becoming
-more popular and useful. However, the number and rate of these requests are so
-high that the services are becoming increasingly overwhelmed, leading to
-saturation and even sometimes complete unavailability. The most likely
-explanation is AI-driven web scraping.
+Astronomical data centres have seen a steady rise in incoming requests for a few
+years. While this often reflects growing popularity, the volume has become so
+high that services are saturating or even becoming unavailable — most likely due
+to AI-driven web scraping.
 
-At this Birds of a Feather (BoF), CDS (France), ESAC (Spain), and
-Data Central (Australia) shared information, such as statistics, on the impact of
-this recent trend on their infrastructures and explored strategies to maintain
-the high availability and quality of their services while allowing AI to interact
-with them within acceptable limits.
+At this Birds of a Feather (BoF), CDS (France), ESAC Science Data Centre
+(Spain), and Data Central (Australia) shared information, such as statistics,
+on the impact of this recent trend on their infrastructures and explored
+strategies to maintain the high availability and quality of their services.
 \end{abstract}
 
 % These lines show examples of subject index entries. At this stage these have to commented
@@ -140,10 +137,9 @@ mechanisms (e.g. self-healing, IP rotation, fingerprinting bypass), ensuring
 data retrieval while minimising the risk of detection.
 
 In addition to these counter-measures, web scrapers use not only one IP address
-but many: the more IP addresses they can use, the more data they can
-collect, and the faster the process. However, IP ranges associated with cloud
-infrastructure are well known and quickly banned. To avoid this, scrapers use
-residential proxies
+but many: the more IP addresses they use, the more data they collect, and the
+faster the process. However, IP ranges associated with cloud infrastructure are
+well known and quickly banned. To avoid this, scrapers use residential proxies
 \footnote{\href{https://dev.to/anna_6c67c00f5c3f53660978/when-web-scraping-meets-ai-how-residential-proxies-empower-machine-learning-data-supply-3b54}
           {dev.to: \textit{When web scraping meets AI: how residential proxies empower machine-learning data supply}}},
 which route requests through IP addresses with no reputation, spread
@@ -177,7 +173,8 @@ Other data centres worldwide are also impacted, as shared by BoF participants:
       \item Global CDS traffic: 300-450M requests/month in 2026
             (<100M before 2024)
       \item DataCentral (Australia): ~35k requests/hour
-      \item ESAC (Spain): between 100k and 1M unique IPs/month
+      \item ESAC Science Data Centre (Spain): between 100k and 1M unique
+            IPs/month
       \item NED (USA): 6.95M unique IPs/month in February 2025,
             48M in October 2026
 \end{itemize}
@@ -206,13 +203,15 @@ is degrading database performance, leading to backlogs in data updates. In short
 both user and maintainer experience are degraded, compromising the high
 availability of our services.
 
-On the other hand, as highlighted by ESAC, access logs have become increasingly
-difficult to use. The scraping activity is now so prevalent that it is very
-difficult to distinguish from human activity. Usage statistics are, however,
-essential for service providers for three reasons: (1)~protection (to trace and
-ban suspect activity), (2)~improvement (to enhance the efficiency of web servers
-and services), (3)~decision-making (to produce activity reports for management
-or policy decisions).
+On the other hand, as highlighted ESAC Science Data Centre, access and usage
+statistics do not properly represent the actual scientific usage of our
+services, which makes reporting to our funding agencies more difficult. The
+scraping activity is now so prevalent that it is very difficult to
+distinguish from human activity. Usage statistics are, however, essential for
+service providers for three reasons: (1)~protection (to trace and ban suspect
+activity), (2)~improvement (to enhance the efficiency of web servers and
+services), (3)~decision-making (to produce activity reports for management or
+policy decisions).
 
 \section{Solutions}
 
@@ -258,12 +257,12 @@ duplicate the frontend layer. One will be dedicated to a limited set of users
 will be for anonymous human users and all bots.
 
 Finally, to improve the quality of usage logs, a first approach is to filter the
-raw access logs coming directly from the web servers. For instance, ESAC has
-decided to filter out some IP addresses known as belonging to well-known cloud
-providers, anonymous FTP requests and IPs coming from some countries. Such
-filters can be adapted at any time in response to the evolution of both
-scientific and scraping communities. While not ideal, this enables more
-realistic statistics.
+raw access logs coming directly from the web servers. For instance, in order to
+report usage statistics which better represents the scientific usage of its
+services, ESAC Science Data Centre has decided to apply various filters,
+removing what seems to be unwanted web scraping. Such filters can be adapted
+at any time in response to the evolution of both scientific and scraping
+communities. While not ideal, this enables more realistic statistics.
 
 In summary, while no single solution is sufficient, a layered combination of
 technical measures and policy updates can keep our services available and
