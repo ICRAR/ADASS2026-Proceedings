@@ -34,11 +34,11 @@
 % Use mixed case type for the shortened title
 % Ensure shortened title does not cause an overfull hbox LaTeX error
 % See ASPmanual2010.pdf 2.1.4  and ManuscriptInstructions.pdf for more details
-\markboth{Author1, Author2, and Author3}{Short Title}
+\markboth{Danner et al.}{Testing RNNs for Interferometer Imaging}
 
 \begin{document}
 
-\title{ADASS Author Template with Long Title}
+\title{Testing Residual Neural Networks for Imaging with Interferometers}
 
 % Note the position of the comma between the author name and the 
 % affiliation number.
@@ -49,14 +49,18 @@
 % authors share an affiliation this should be in a single \affil which can then
 % be referenced for several author names. If only one affiliation, no footnotes are needed.
 % See ManuscriptInstructions.pdf and ASP's manual2010.pdf 3.1.4 for more details
-\author{Sample~Author1,$^1$ Sample~Author2,$^2$ and Sample~Author3$^2$}
-\affil{$^1$Institution Name, Institution City, State/Province, Country; \email{AuthorEmail@email.edu}}
-\affil{$^2$Institution Name, Institution City, State/Province, Country}
+\author{Christopher Danner,$^{1,2}$ Richard Dodson,$^1$ Foivos Diakogiannis,$^2$ Samuel Lai,$^2$ \\ Nithyanandan Thyagarajan,$^2$ Ivy Wong,$^{1,2}$ and Andreas Wicenec$^1$}
+\affil{$^1$International Centre for Radio Astronomy Research, Crawley, WA, Australia}
+\affil{$^2$Commonwealth Scientific and Industrial Research Organization, Kensington, WA, Australia}
 
 % This section is for ADS Processing.  There must be one line per author. paperauthor has 9 arguments.
-\paperauthor{Sample~Author1}{Author1Email@email.edu}{ORCID_Or_Blank}{Author1 Institution}{Author1 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author2}{Author2Email@email.edu}{ORCID_Or_Blank}{Author2 Institution}{Author2 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author3}{Author3Email@email.edu}{ORCID_Or_Blank}{Author3 Institution}{Author3 Department}{City}{State/Province}{Postal Code}{Country}
+\paperauthor{Christopher Danner}{christopher.danner@research.uwa.edu.au}{0009-0000-2442-2978}{ICRAR}{Data Intensive Astronomy}{Crawley}{WA}{6009}{Australia}
+\paperauthor{Richard Dodson}{richard.dodson@uwa.edu.au}{0000-0003-0392-3604}{ICRAR}{Data Intensive Astronomy}{Crawley}{WA}{6009}{Australia}
+\paperauthor{Foivos Diakogiannis}{foivos.diakogiannis@csiro.au}{0000-0002-8788-8174}{CSIRO}{Technology}{Kensington}{WA}{6151}{Australia}
+\paperauthor{Samuel Lai}{samuel.lai@csiro.au}{0000-0001-9372-4611}{CSIRO}{Space and Astronomy}{Kensington}{WA}{6151}{Australia}
+\paperauthor{Nithyanandan Thyagarajan}{nithyanandan.thyagarajan@csiro.au}{0000-0003-1602-7868}{CSIRO}{Space and Astronomy}{Kensington}{WA}{6151}{Australia}
+\paperauthor{Ivy Wong}{ivy.wong@csiro.au}{0000-0003-4264-3509}{CSIRO}{Space and Astronomy}{Kensington}{WA}{6151}{Australia}
+\paperauthor{Andreas Wicenec}{andreas.wicenec@uwa.edu.au}{0000-0002-1774-5653}{ICRAR}{Data Intensive Astronomy}{Crawley}{WA}{6009}{Australia}
 
 % There should be one \aindex line (commented out) for each author. These are used to
 % build up the author index for the Proceedings. The surname must come first, followed by
@@ -72,156 +76,94 @@
 
 
 \begin{abstract}
-This is the ADASS 2025 author template file.  This is based on the
-Astronomical Society of the Pacific (ASP) 2021 template, but has been
-modified to reflect the specific ADASS requirements.
+Machine learning (ML) imaging is an active field of research, primarily focused on compact images at the field center (e.g. GenDIRECT \citep{gendirect}, kine \citep{kine}). Unlike the Event Horizon Telescope (EHT, \citet{eht}), SKA-Low \citep{ska} will generate huge, complex wide field images of the sky, containing 1000's of radio sources. These images require a lot of time to deconvolve.  This runs the risk of creating a bottleneck in the data pipeline when the next-generation interferometers are completed.  In order to not limit the discoveries that will come from these next-generation instruments, a more efficient method for processing data needs to be created.  In this project, we test the viability of using residual neural networks as an initial pass to locate uniform radio sources and compare our results with that of standard deconvolving algorithms.
 \end{abstract}
-
-% These lines show examples of subject index entries. At this stage these have to commented
-% out, and need to be on separate lines. Eventually, they will be automatically uncommented
-% and used to generate entries in the Subject Index at the end of the Proceedings volume.
-% Don't leave these in! - replace them with ones relevant to your paper.
-%\ssindex{FOOBAR!conference!ADASS 2019}
-%\ssindex{FOOBAR!organisations!ASP}
-
 % These lines show examples of ASCL index entries. At this stage these have to commented
 % out, and need to be on separate lines. Eventually, they will be automatically uncommented
 % and used to generate entries in the ASCL Index at the end of the Proceedings volume.
 % The ascl.py command will scan your paper on possible code names.
 % Don't leave these in! - replace them with ones relevant to your paper.
-%\ooindex{FOOBAR, ascl:1101.010}
 
 
-\section{The Template}
-To fill in this template, make sure that you read and follow the ASPCS Instructions for Authors and Editors available for download online. Further hints and tips for including graphics, tables, citations, and other formatting helps are available there. With this template, you should have received a copy of the specific ADASS manuscript instructions, and you should also read these.
+\section{Introduction} \label{Intro}
+%Machine learning is when a program is trained to take in data and look for patterns without being told what patterns to look out for.  Unlike other programs, it  does not have to rely on hard-coded commands to achieve its objective.  Instead, depending on its structure, a machine learning algorithm will gain experience during an iteration, then change its internal parameters based on what it has learned. 
 
-\subsection{The Author Checklist}
-The following checklist should be followed when writing a submission to a conference proceedings to be published by the ASP for ADASS. The references are to sections in the ADASS manuscript instructions.\footnote{Most URLs should be in a footnote like this one.  In this case, you can download the online material from \url{http://www.adass.org}.} 
+%Machine learning models all follow a similar pattern of behavior.  The model is given input data, which it uses to predict what the output should be.  Then, the predicted output is graded with respect to the target response using a loss function.  The goal of every machine learning  algorithm is to minimize the loss function.  Based on the score given by the loss function, an optimizer tweaks the internal model parameters between each iteration.
 
-\begin{itemize}
-\checklistitemize
+%After the optimizer has tweaked the model parameters, the model is finished `training' for this iteration.  Next, the `trained' model will be `evaluated' using a new set of data that the model has not seen yet.  The model needs to be evaluated with a new set of data, otherwise it becomes difficult to tell whether or not the model actually understands what the correct answer is.  After the model has run through the `evaluation' data, the loss function is again applied to gauge how much the model has actually learned.  The program then iterates over and over for a predetermined number of iterations.
+%Both this and the above paragraph can be removed if I run out of room.
 
-\item References must all use BibTeX entries in a .bib file. No use of \verb"\bibitem"! (Even though some older ASP templates have them.) (See References.)
-\item All references must be cited in the text, usually using \verb"\citet" or \verb"\citep".  Do not use \verb"\cite". (See References.)
-\item No LaTeX warnings. Particularly, no overfull hboxes or unresolved references. (See LaTeX warnings and errors.)
-\item No use of \verb"\usepackage" except for \verb"\usepackage{asp2023}". (See LaTeX packages and commands.)
-\item No use of \verb"\renewcommand" or \verb"\renewenvironment". (See LaTeX packages and commands.)
-\item Arguments to \verb"\citep" etc., should use ADS type references where possible, fall back on <author><year> or something suitably unique if not. (See References.)
-\item References in the text are all generated automatically (using \verb"\citep" etc), not put in explicitly as ordinary text that just looks like a generated reference. (See References.)
-\item Definitely no LaTeX errors. (See LaTeX warnings and errors.)
-\item Paper is the right length. References don't spill over into one more page. (See Length of Paper.)
-\item Paper has an abstract. (See Length of Paper.)
-\item References are to things that actually exist and can be expected to continue to exist. Not papers ``in preparation'' or URLs for blog items. (See References.)
-\item Graphics files have to be .eps encapsulated Postscript format. Yes they do! Sorry, but they do. (See Figures.)
-\item Name all the files properly:- figures are <paper>\_f<n>.eps, eg O1-3\_f1.eps. Paper names use dashes not periods, O1-3.tex not O1.3.tex. Posters now use the same naming convention as oral papers, e.g.\ X3-21. (See File names and Paper IDs.)
-\item Figure captions should make sense if the figure is printed in monochrome - because it will be! (See Figures.)
-\item Figures are legible at the size ADASS Proceedings volumes are printed, which is quite small. (See Figures.)
-\item Copyright forms signed and filled out - don't use electronic signatures. (See Miscellany.)
-\item Author lists follow the correct format: comma separated, with an `and' for the final author. (See Authors and Affiliations.)
-\item The first author of the paper must be the person who presented the paper at the conference. (See Authors and Affiliations.)
-\item No repetition of affiliations - list each organisation once, with multiple e-mail addresses if you really must. (See Authors and Affiliations.)
-\item Running heads should fit in the same horizontal space as the text does, not pushing the page numbers over to the right. (See LaTeX warnings and errors.)
-\item Run through a spelling checker. (I know that can be tricky with LaTeX.) (See Content and Typesetting.)
-\item Proofread, or have the text proofread, to check for proper English usage. In particular, note that ``allows to'' is not conventional English, and English uses articles (`a',`an',`the') in places where other languages, particularly Eastern European languages, don't have them. (See Content and Typesetting.)
-\end{itemize}
+As machine learning algorithms continue to evolve, the scope of their applications have grown tremendously.  In recent years, radio astronomers have begun to find creative new ways to apply machine learning to their work.  From identifying and characterizing radio sources to reconstructing images, machine learning is playing an increasingly important role in radio interferometry.  Researchers have already started to explore how neural networks can be used to image, reconstruct, or classify radio data. This project is focused on improving the imaging process of radio interferometry.
 
-\section{Compiling}
-It is highly recommended that all figures be non-`eps' format, i.e., `png' or `jpg.'  For this case, compiling this article is done simply by using the command \texttt{pdflatex} at least twice on the command line from inside the same folder as the article LaTeX `.tex' file.  If there are references to `eps' image files, pdfLaTeX will not work, and the images should be converted to a non-`eps' type of image file format.
+When radio interferometers measure radio data, the visibility data must undergo a multi-step process before it can be imaged.  First, the data is flagged for any corrupted data or radio frequency interference.  According to \citet{imaging}, after outside sources of error have been removed, the visibility values are assigned to a rectangular grid via interpolation.  Then, a fast Fourier transform (FFT) algorithm is applied to the data.  When the Fourier Transform is applied to get the sky brightness, the actual visibility is convolved with the point spread function, creating a `dirty' image.  The radio sources in `dirty' images are blurred and distorted by sidelobes.
 
-\section{Text}
-Sometimes you just need to have different styles of fonts.  \emph{Sometimes you just need to have different styles of fonts.} \textbf{Sometimes you just need to have different styles of fonts.}
+In order to get the `clean' image, the point spread function needs to be deconvolved from the `dirty' image.  However, the point spread function does not cover the entire visibility space, meaning a significant fraction of the cells throughout the visibility space are zero-valued.  If the entire point spread function were to be deconvolved in a single iteration, some of the data within the image would be divided by zero, which would massively amplify the noise.  
 
-Sometimes you just need to have different sizes of fonts.  {\small Sometimes you just need to have different sizes of fonts.} {\footnotesize Sometimes you just need to have different sizes of fonts.}  It would be very rare to require larger fonts within an ASP volume.
+Deconvolution algorithms, such as CLEAN \citep{clean}, have been developed to deconvolve `dirty' images iteratively until they get as close as possible to removing the point spread function without increasing the noise.  This process is long, requires multiple iterations, and does not guarantee that the entire point spread function has been removed from the image.
 
-Do \emph{not} reduce the size of the main text font to try to squeeze more content into the paper. It will be restored by the editors and the paper will be rejected as too long.
+For this project, we have accelerated the deconvolution step by building a Residual Neural Network (ResNet).  The network will be trained to input `dirty' images containing either point sources or uniform Gaussian sources and output their corresponding parameters.  In Section \ref{Methods}, we describe how we trained the ResNet model.  In Section \ref{Results}, we examine how well the model was trained, then compare our results with equivalent results from using CLEAN manually.
 
-\section{Math}
-Sometimes authors include formulas inside the main text which should always be enclosed within \$ signs.  Look at the Pythagorean Formula $a^2 + b^2 = c^2$.
+\section{Methods} \label{Methods}
+We generated $\sim$2,100 2,048 by 2,048 synthetic images using OSKAR \citep{oskar}, a software package designed to simulate radio interferometers.  Each image contained 5 elliptical Gaussian sources with coordinates, flux, size, and orientation randomized with several key restrictions in place.  The flux was limited to a range of 10$^{-4}-2$ Jy/beam to simulate the flux range of real Gaussian sources.  The Full Width Half Maximum (FWHM) major and minor sizes of the ellipses fell within ranges of 5-100 arc-seconds and 1-100 arc-seconds, respectively. Lastly, each source was set to always be at least 12 arc-minutes apart from other sources, which prevented any one source from appearing within the same sub-image of another source.
 
-Sometimes authors include formulas on their own lines.  This example uses the \verb"displaymath" environment which does not include an equation number.  To include an equation number, use the \verb"equation" environment.
-\begin{displaymath}
-c = \sqrt{a^2 + b^2} \qquad \textrm{Pythagorean Theorem}
-\end{displaymath}
+After we generated the synthetic `dirty' images, we created a sub-image for each source within the image.  Each sub-image was 128 by 128 pixels in size, containing only one off-center source per sub-image. We added a $\pm25$ pixel offset to prevent the ML model from learning to always predict the coordinates at the center of the image.  In total, we generated $\sim$10,000 sub-images.  
 
-\section{Lists}
-\label{ex_lists}
-There are a lot of ways to make lists including itemized lists with bullets, for which you use  (\verb"\begin{itemize}"), numbered lists (\verb"\begin{enumerate}"), and description lists (\verb"\begin{description}").  This is an example of an itemized list.
+We split the `dirty' images, and their corresponding sub-images, into three separate datasets.  The training, evaluation, and test datasets contained $\sim$8,000, 1,000, and 1,000 sources, respectively.
+%
+We trained a modified Residual Network (ResNet, \citet{rnn}) by pairing each 'dirty' sub-image with the corresponding parameters that were used to generate them at the beginning.  The ResNet would view each sub-image, then determine the source's center coordinates, total flux, size, and orientation. The parameters were scored using a Mean Squared Error loss function and weighted.  Then, the network's internal parameters were updated using the summed loss.
 
-\subsection{Itemized Lists}
-Here is an itemized list:
-\begin{itemize}
-\item Item 1
-\item Item 2
-\end{itemize}
+%During training, both point sources and circular sources had their position angle predictions discarded in order to prevent the model from getting confused.  The position angle was generated independently of the size, so sources whose position angle would normally be zero (i.e. point sources, circular Gaussian sources), could be given an arbitrary position angle that would not match the input model.
+
+\section{Results} \label{Results}
+After 500 iterations, the ResNet model was able to locate $95\%$ of all elliptical Gaussian sources.  As shown in Fig.~\ref{fig1}, of these sources, the median RA and DEC coordinates were offset by $\sim4e^{-3}$ and $\sim-3e^{-3}$ of the beam, respectively.  This means that every coordinate estimate was off by less than a pixel.  The median relative flux error was $1.2\%$, with $95\%$ of the flux estimates having a relative flux error below $4\%$.  Lastly, the median FWHM major and minor sizes were offset by $\sim -4e^{-3}$ and $\sim5e^{-3}$ of the beam, respectively.
+
+The remaining $5\%$ of sources were all incredibly faint compared to other sources in the same image.  Any time a bright source ($\sim$1 Jy/beam) was generated near a very dim source ($\sim$1 mJy/beam), the sidelobes from the bright source completely covered the dim source.  A second major cycle is required to find remaining dim sources. 
+
+%\articlefigure[width=0.65\textwidth]{example.jpg}{ex_fig1}{Welcome to 1365.  Size adjusted to be a little smaller than full.}
+
+\begin{figure}[ht]
+  \centering
+  \begin{minipage}[c]{0.55\textwidth}
+    \includegraphics[width=\linewidth]{P405_f1.eps}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.50\textwidth}
+    \caption{A series of histograms outlining  validation errors for sources.  Left: Position error histogram, where the solid line ($\Delta$x) is the RA offset and the dashed line ($\Delta$y) is the DEC offset.  Both are measured with respect to the resolution.  Middle: Integrated flux error histogram, with a median error of -0.0535$\%$.  Right: Size error histogram where both the solid line (FWHM maj) and the dashed line (FWHM min) is with respect to the resolution.
+  \label{fig1}}
+  \end{minipage}
+\end{figure}
 
 
-\section{Table}
-Here is an example table that has three colums with various justification and row spacing.
+Once the ResNet model was trained, we ran the test dataset through it and obtained their predicted parameters.  Then, for each image, we generated a visibility model based on the predicted parameters, subtracted the original `dirty' image visibilities with the predicted image visibilities, and built a new set of images from the subtracted visibilities using WSCLEAN \citep{wsclean}.  This is all part of a single major cycle.  We applied a single CLEAN major cycle to the new images, which contains a deconvolution, gridding, visibility subtraction, then imaging.  We applied two major CLEAN cycles to the same test dataset and compared the result to our `ML+CLEAN' output.  
 
-\begin{table}[!ht]
-\caption{Tables in \LaTeXe}
-\smallskip
-\begin{center}
-{\small
-\begin{tabular}{llc}  % l = left, c = centered
-\tableline
-\noalign{\smallskip}
-First Column & Second Column & Third Column:\\
-\noalign{\smallskip}
-\tableline
-\noalign{\smallskip}
-First Row, First Column & First Row, Second Column & First Row, Third Column \\
-Second Row, First Column & Second Row, Second Column & Second Row, Third Column \\
-Third Row, First Column & Third Row, Second Column & Third Row, Third Column \\
-\noalign{\smallskip}
-\tableline % Sometimes you just need a line between table rows
-\noalign{\smallskip}
-Fourth Row, First Column & ~ & Fourth Row, Third Column \\ % Sometimes you have empty cells
-\noalign{\smallskip} % Sometimes you just need space between table rows
-Fifth Row First Column & Fifth Row, Second Column & Fifth Row, Third Column\\ % No \\ if the last row
-\noalign{\smallskip}
-\tableline\
-\end{tabular}
-}
-\end{center}
-\end{table}
-\noindent These tables can get a little messy, but this format is the most common.
+%\begin{figure}[ht]
+%  \centering
+%  \begin{minipage}[c]{0.4\textwidth}
+%    \includegraphics[scale=0.10]{MLvsCLEAN flowchart-2.png}
+%  \end{minipage}\hfill
+%  \begin{minipage}[c]{0.59\textwidth}
+%    \caption{ Flowchart outlining the steps within each major cycle.  The second major cycle is the same for both ML-CLEAN and CLEAN-CLEAN.   
+%  \label{fig2}}
+%  \end{minipage}
+%\end{figure}
 
-\section{Images}
-For some figures, see Figures \ref{ex_fig1}- \ref{ex_fig3}.
+Our analysis focused on two major benchmarks: time elapsed and efficiency.  Since the ResNet model only accounted for one of the steps involved for a major cycle, we compared the time that it took to deconvolve and predict all of the test parameters using ResNet versus the total time that CLEAN needed to deconvolve all of the test dataset images in one cycle.  ResNet was able to deconvolve 214 images in 1.6 seconds while CLEAN needed 1,760 seconds total to deconvolve the same images.  That is, using ResNet, we were able to deconvolve images over 1,000 times faster compared to CLEAN.
 
-These figures have been converted to the `png' image format.  Notice
-that the references to the figures do not need to include the file
-extension and that the pdfLaTeX compiler recognizes the non-`eps'
-image files.
+We measured accuracy by comparing the flux root mean square (RMS) of the `ML+CLEAN' output with the manual CLEAN output.  Rather than take the RMS of the entire image, we created a 100 by 100 pixel box centered around each radio source and measured the RMS within that box.  The RMS for each source was recorded and plotted in Fig.~\ref{fig3} below.  As the top plot demonstrates, the `ML+CLEAN' RMS was consistently lower compared to the manual CLEAN RMS, with the median ML and CLEAN RMS being $0.42$ and $0.85$ mJy/beam, respectively.  In the bottom histogram, we took the difference of the RMS values for each radio source and plotted them.  As the plot demonstrates, of the 1070 sources in the test dataset, only 14 had a lower CLEAN RMS than ML RMS.  This indicates that, for simple, uniform sources,  the ResNet framework acts as a better first major cycle compared to CLEAN.
 
- 
-\articlefigure[width=0.65\textwidth]{example.jpg}{ex_fig1}{Welcome to 1365.  Size adjusted to be a little smaller than full.}
-% It is possible to reduce the size of a figure among other changes (see the instructions).  Here is an example:
-% \articlefigure[width=.5\textwidth]{example_image}{ex_fig1_reduced}{Welcome to 1953 a little smaller.}
+\begin{figure}[ht]
+  \centering
+  \begin{minipage}[c]{0.5\textwidth}
+    \includegraphics[width=\linewidth]{P405_f2.eps}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.49\textwidth}
+    \caption{ Histograms comparing the root mean-squared (RMS) distribution of all sources within the test dataset for both the ML method and the CLEAN. Top: The ML  and CLEAN RMS distribution of each source.  Bottom: This histogram plots the difference between the CLEAN RMS and ML RMS for each source, with a median of 0.342 mJy/beam.  
+  \label{fig3}}
+  \end{minipage}
+\end{figure}
 
-\articlefiguretwo{example}{example}{ex_fig2}{Now there are two of them.  \emph{Left:} An image from long ago.  \emph{Right:} The same exact thing.}
-% There is a figure command allowing for three figures:
-% \articlefigurethree{example.eps}{example.eps}{example.eps}{ex_fig1_triple}{Now there are three of them.}
 
-\articlefigurefour{example}{example}{example}{example}{ex_fig3}{Now four of them?}
-
-\clearpage % To force this stuff to happen by this point in the text, otherwise these will probably end up after the references.
-
-There are also the landscape versions \verb"\articlelandscapefigure" and \\
-\verb"\articlelandscapefiguretwo" which are further described in the instructions.
-
-\section{References}
-References must be provided in BibTeX format, in a .bib file, and should usually be referenced using \verb"\citet" or \verb"\citep". The file example.bib supplied with this template is taken from an ADASS 2015 paper, and includes references to previous ADASS proceedings 
-\citep[such as][]{1999ASPC..172..487P} and to papers in what was then the current 2015 proceedings (e.g.\ \citet{O11-4_adassxxv}). Note that the `TBD' entries that appear for papers in the current proceedings will be dealt with by the ADASS editors when the final volume is produced. The example .bib file has a large number of references unused by this template file; such unused references have been left in as an example, but should be removed before a paper is submitted.
-
-\section{Conference Photographs}
-
-At the end of this template you may find a commented line with the bookpartphoto where the editors could decided to add a conference photo,
-might there be enough room at the end of your paper. Leave this comment in, do not supply your own photos in this paper but contact the editors
-if you have some interesting shots.
-
-\acknowledgements The ASP would like to thank the dedicated researchers who are publishing with the ASP.  It will make things a lot easier if you keep this text on the same line as the \verb"\acknowledgements" command. Place it just before the bibliography. It's optional of course.
+\section{Conclusion}
+We built a modified ResNet model and trained it to locate and find the parameters of compact and uniform Gaussian sources.  ResNet can locate $95\%$ of sources with median coordinate and size offsets at $\sim6e^{-3}$ of the beam or less and median relative flux error at $1.2\%$.  In terms of time elapsed, ResNet and CLEAN took $1.6$ and $1,760$ seconds respectively to deconvolve $214$ radio images.  In terms of efficiency, the `ML+CLEAN' images returned a consistently lower RMS compared to a 2-cycle manual CLEAN run, with only $14$ of $1,070$ sources having a lower CLEAN RMS compared to `ML+CLEAN'.  While these results are promising, a more advanced framework will be necessary to detect and map radio sources that are either adjacent or non-uniform in shape.
 
 
 \bibliography{P405}  % For BibTex
