@@ -54,13 +54,13 @@
 \affil{$^2$Commonwealth Scientific and Industrial Research Organization, Kensington, WA, Australia}
 
 % This section is for ADS Processing.  There must be one line per author. paperauthor has 9 arguments.
-\paperauthor{Christopher Danner}{christopher.danner@research.uwa.edu.au}{}{ICRAR}{Data Intensive Astronomy}{Crawley}{WA}{6009}{Australia}
-\paperauthor{Richard Dodson}{richard.dodson@uwa.edu.au}{}{ICRAR}{Data Intensive Astronomy}{Crawley}{WA}{6009}{Australia}
-\paperauthor{Foivos Diakogiannis}{foivos.diakogiannis@csiro.au}{}{CSIRO}{Technology}{Kensington}{WA}{6151}{Australia}
-\paperauthor{Samuel Lai}{samuel.lai@csiro.au}{}{CSIRO}{Space and Astronomy}{Kensington}{WA}{6151}{Australia}
-\paperauthor{Nithyanandan Thyagarajan}{nithyanandan.thyagarajan@csiro.au}{}{CSIRO}{Space and Astronomy}{Kensington}{WA}{6151}{Australia}
-\paperauthor{Ivy Wong}{ivy.wong@csiro.au}{}{CSIRO}{Space and Astronomy}{Kensington}{WA}{6151}{Australia}
-\paperauthor{Andreas Wicenec}{andreas.wicenec@uwa.edu.au}{}{ICRAR}{Data Intensive Astronomy}{Crawley}{WA}{6009}{Australia}
+\paperauthor{Christopher Danner}{christopher.danner@research.uwa.edu.au}{0009-0000-2442-2978}{ICRAR}{Data Intensive Astronomy}{Crawley}{WA}{6009}{Australia}
+\paperauthor{Richard Dodson}{richard.dodson@uwa.edu.au}{0000-0003-0392-3604}{ICRAR}{Data Intensive Astronomy}{Crawley}{WA}{6009}{Australia}
+\paperauthor{Foivos Diakogiannis}{foivos.diakogiannis@csiro.au}{0000-0002-8788-8174}{CSIRO}{Technology}{Kensington}{WA}{6151}{Australia}
+\paperauthor{Samuel Lai}{samuel.lai@csiro.au}{0000-0001-9372-4611}{CSIRO}{Space and Astronomy}{Kensington}{WA}{6151}{Australia}
+\paperauthor{Nithyanandan Thyagarajan}{nithyanandan.thyagarajan@csiro.au}{0000-0003-1602-7868}{CSIRO}{Space and Astronomy}{Kensington}{WA}{6151}{Australia}
+\paperauthor{Ivy Wong}{ivy.wong@csiro.au}{0000-0003-4264-3509}{CSIRO}{Space and Astronomy}{Kensington}{WA}{6151}{Australia}
+\paperauthor{Andreas Wicenec}{andreas.wicenec@uwa.edu.au}{0000-0002-1774-5653}{ICRAR}{Data Intensive Astronomy}{Crawley}{WA}{6009}{Australia}
 
 % There should be one \aindex line (commented out) for each author. These are used to
 % build up the author index for the Proceedings. The surname must come first, followed by
@@ -76,7 +76,7 @@
 
 
 \begin{abstract}
-Machine learning (ML) imaging is an active field of research, primarily focused on compact images at the field center (e.g. GenDIRECT \citep{gendirect}, kine \citep{kine}). Unlike the Event Horizon Telescope (EHT, \citet{eht}), SKA-Low \citep{ska} will generate huge, complex wide field images of the sky, containing 1000’s of radio sources. These images require a lot of time to deconvolve.  This runs the risk of creating a bottleneck in the data pipeline when the next-generation interferometers are completed.  In order to not limit the discoveries that will come from these next-generation instruments, a more efficient method for processing data needs to be created.  In this project, we test the viability of using residual neural networks as an initial pass to locate uniform radio sources and compare our results with that of standard deconvolving algorithms.
+Machine learning (ML) imaging is an active field of research, primarily focused on compact images at the field center (e.g. GenDIRECT \citep{gendirect}, kine \citep{kine}). Unlike the Event Horizon Telescope (EHT, \citet{eht}), SKA-Low \citep{ska} will generate huge, complex wide field images of the sky, containing 1000's of radio sources. These images require a lot of time to deconvolve.  This runs the risk of creating a bottleneck in the data pipeline when the next-generation interferometers are completed.  In order to not limit the discoveries that will come from these next-generation instruments, a more efficient method for processing data needs to be created.  In this project, we test the viability of using residual neural networks as an initial pass to locate uniform radio sources and compare our results with that of standard deconvolving algorithms.
 \end{abstract}
 % These lines show examples of ASCL index entries. At this stage these have to commented
 % out, and need to be on separate lines. Eventually, they will be automatically uncommented
@@ -110,7 +110,7 @@ After we generated the synthetic `dirty' images, we created a sub-image for each
 
 We split the `dirty' images, and their corresponding sub-images, into three separate datasets.  The training, evaluation, and test datasets contained $\sim$8,000, 1,000, and 1,000 sources, respectively.
 %
-We trained a modified Residual Network (ResNet, \citet{rnn}) by pairing each `dirty' sub-image with the corresponding parameters that were used to generate them at the beginning.  The ResNet would view each sub-image, then determine the source’s center coordinates, total flux, size, and orientation. The parameters were scored using a Mean Squared Error loss function and weighted.  Then, the network’s internal parameters were updated using the summed loss.
+We trained a modified Residual Network (ResNet, \citet{rnn}) by pairing each 'dirty' sub-image with the corresponding parameters that were used to generate them at the beginning.  The ResNet would view each sub-image, then determine the source's center coordinates, total flux, size, and orientation. The parameters were scored using a Mean Squared Error loss function and weighted.  Then, the network's internal parameters were updated using the summed loss.
 
 %During training, both point sources and circular sources had their position angle predictions discarded in order to prevent the model from getting confused.  The position angle was generated independently of the size, so sources whose position angle would normally be zero (i.e. point sources, circular Gaussian sources), could be given an arbitrary position angle that would not match the input model.
 
