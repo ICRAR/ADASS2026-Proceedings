@@ -1,0 +1,1715 @@
+%!PS-Adobe-3.0 EPSF-3.0
+%%Creator: poppler pdftops version: 25.03.0 (http://poppler.freedesktop.org). PDF Creator: anonymous
+%%LanguageLevel: 2
+%%DocumentSuppliedResources: (atend)
+%%BoundingBox: 0 0 440 205
+%%HiResBoundingBox: 0 0 440 205
+%%DocumentSuppliedResources: (atend)
+%%EndComments
+%%BeginProlog
+%%BeginResource: procset xpdf 3.00 0
+%%Copyright: Copyright 1996-2011, 2022 Glyph & Cog, LLC
+/xpdf 75 dict def xpdf begin
+% PDF special state
+/pdfDictSize 15 def
+/pdfSetup {
+  /setpagedevice where {
+    pop 2 dict begin
+      /Policies 1 dict dup begin /PageSize 6 def end def
+      { /Duplex true def } if
+    currentdict end setpagedevice
+  } {
+    pop
+  } ifelse
+} def
+/pdfSetupPaper {
+  % Change paper size, but only if different from previous paper size otherwise
+  % duplex fails. PLRM specifies a tolerance of 5 pts when matching paper size
+  % so we use the same when checking if the size changes.
+  /setpagedevice where {
+    pop currentpagedevice
+    /PageSize known {
+      2 copy
+      currentpagedevice /PageSize get aload pop
+      exch 4 1 roll
+      sub abs 5 gt
+      3 1 roll
+      sub abs 5 gt
+      or
+    } {
+      true
+    } ifelse
+    {
+      2 array astore
+      2 dict begin
+        /PageSize exch def
+        /ImagingBBox null def
+      currentdict end
+      setpagedevice
+    } {
+      pop pop
+    } ifelse
+  } {
+    pop
+  } ifelse
+} def
+/pdfStartPage {
+  pdfDictSize dict begin
+  /pdfFillCS [] def
+  /pdfFillXform {} def
+  /pdfStrokeCS [] def
+  /pdfStrokeXform {} def
+  /pdfFill [0] def
+  /pdfStroke [0] def
+  /pdfFillOP false def
+  /pdfStrokeOP false def
+  /pdfLastFill false def
+  /pdfLastStroke false def
+  /pdfTextMat [1 0 0 1 0 0] def
+  /pdfFontSize 0 def
+  /pdfCharSpacing 0 def
+  /pdfTextRender 0 def
+  /pdfPatternCS false def
+  /pdfTextRise 0 def
+  /pdfWordSpacing 0 def
+  /pdfHorizScaling 1 def
+  /pdfTextClipPath [] def
+} def
+/pdfEndPage { end } def
+% PDF color state
+/cs { /pdfFillXform exch def dup /pdfFillCS exch def
+      setcolorspace } def
+/CS { /pdfStrokeXform exch def dup /pdfStrokeCS exch def
+      setcolorspace } def
+/sc { pdfLastFill not { pdfFillCS setcolorspace } if
+      dup /pdfFill exch def aload pop pdfFillXform setcolor
+     /pdfLastFill true def /pdfLastStroke false def } def
+/SC { pdfLastStroke not { pdfStrokeCS setcolorspace } if
+      dup /pdfStroke exch def aload pop pdfStrokeXform setcolor
+     /pdfLastStroke true def /pdfLastFill false def } def
+/op { /pdfFillOP exch def
+      pdfLastFill { pdfFillOP setoverprint } if } def
+/OP { /pdfStrokeOP exch def
+      pdfLastStroke { pdfStrokeOP setoverprint } if } def
+/fCol {
+  pdfLastFill not {
+    pdfFillCS setcolorspace
+    pdfFill aload pop pdfFillXform setcolor
+    pdfFillOP setoverprint
+    /pdfLastFill true def /pdfLastStroke false def
+  } if
+} def
+/sCol {
+  pdfLastStroke not {
+    pdfStrokeCS setcolorspace
+    pdfStroke aload pop pdfStrokeXform setcolor
+    pdfStrokeOP setoverprint
+    /pdfLastStroke true def /pdfLastFill false def
+  } if
+} def
+% build a font
+/pdfMakeFont {
+  4 3 roll findfont
+  4 2 roll matrix scale makefont
+  dup length dict begin
+    { 1 index /FID ne { def } { pop pop } ifelse } forall
+    /Encoding exch def
+    currentdict
+  end
+  definefont pop
+} def
+/pdfMakeFont16 {
+  exch findfont
+  dup length dict begin
+    { 1 index /FID ne { def } { pop pop } ifelse } forall
+    /WMode exch def
+    currentdict
+  end
+  definefont pop
+} def
+% graphics state operators
+/q { gsave pdfDictSize dict begin } def
+/Q {
+  end grestore
+  /pdfLastFill where {
+    pop
+    pdfLastFill {
+      pdfFillOP setoverprint
+    } {
+      pdfStrokeOP setoverprint
+    } ifelse
+  } if
+} def
+/cm { concat } def
+/d { setdash } def
+/i { setflat } def
+/j { setlinejoin } def
+/J { setlinecap } def
+/M { setmiterlimit } def
+/w { setlinewidth } def
+% path segment operators
+/m { moveto } def
+/l { lineto } def
+/c { curveto } def
+/re { 4 2 roll moveto 1 index 0 rlineto 0 exch rlineto
+      neg 0 rlineto closepath } def
+/h { closepath } def
+% path painting operators
+/S { sCol stroke } def
+/Sf { fCol stroke } def
+/f { fCol fill } def
+/f* { fCol eofill } def
+% clipping operators
+/W { clip newpath } def
+/W* { eoclip newpath } def
+/Ws { strokepath clip newpath } def
+% text state operators
+/Tc { /pdfCharSpacing exch def } def
+/Tf { dup /pdfFontSize exch def
+      dup pdfHorizScaling mul exch matrix scale
+      pdfTextMat matrix concatmatrix dup 4 0 put dup 5 0 put
+      exch findfont exch makefont setfont } def
+/Tr { /pdfTextRender exch def } def
+/Tp { /pdfPatternCS exch def } def
+/Ts { /pdfTextRise exch def } def
+/Tw { /pdfWordSpacing exch def } def
+/Tz { /pdfHorizScaling exch def } def
+% text positioning operators
+/Td { pdfTextMat transform moveto } def
+/Tm { /pdfTextMat exch def } def
+% text string operators
+/xyshow where {
+  pop
+  /xyshow2 {
+    dup length array
+    0 2 2 index length 1 sub {
+      2 index 1 index 2 copy get 3 1 roll 1 add get
+      pdfTextMat dtransform
+      4 2 roll 2 copy 6 5 roll put 1 add 3 1 roll dup 4 2 roll put
+    } for
+    exch pop
+    xyshow
+  } def
+}{
+  /xyshow2 {
+    currentfont /FontType get 0 eq {
+      0 2 3 index length 1 sub {
+        currentpoint 4 index 3 index 2 getinterval show moveto
+        2 copy get 2 index 3 2 roll 1 add get
+        pdfTextMat dtransform rmoveto
+      } for
+    } {
+      0 1 3 index length 1 sub {
+        currentpoint 4 index 3 index 1 getinterval show moveto
+        2 copy 2 mul get 2 index 3 2 roll 2 mul 1 add get
+        pdfTextMat dtransform rmoveto
+      } for
+    } ifelse
+    pop pop
+  } def
+} ifelse
+/cshow where {
+  pop
+  /xycp {
+    0 3 2 roll
+    {
+      pop pop currentpoint 3 2 roll
+      1 string dup 0 4 3 roll put false charpath moveto
+      2 copy get 2 index 2 index 1 add get
+      pdfTextMat dtransform rmoveto
+      2 add
+    } exch cshow
+    pop pop
+  } def
+}{
+  /xycp {
+    currentfont /FontType get 0 eq {
+      0 2 3 index length 1 sub {
+        currentpoint 4 index 3 index 2 getinterval false charpath moveto
+        2 copy get 2 index 3 2 roll 1 add get
+        pdfTextMat dtransform rmoveto
+      } for
+    } {
+      0 1 3 index length 1 sub {
+        currentpoint 4 index 3 index 1 getinterval false charpath moveto
+        2 copy 2 mul get 2 index 3 2 roll 2 mul 1 add get
+        pdfTextMat dtransform rmoveto
+      } for
+    } ifelse
+    pop pop
+  } def
+} ifelse
+/Tj {
+  fCol
+  0 pdfTextRise pdfTextMat dtransform rmoveto
+  currentpoint 4 2 roll
+  pdfTextRender 1 and 0 eq {
+    2 copy xyshow2
+  } if
+  pdfTextRender 3 and dup 1 eq exch 2 eq or {
+    3 index 3 index moveto
+    2 copy
+    currentfont /FontType get 3 eq { fCol } { sCol } ifelse
+    xycp currentpoint stroke moveto
+  } if
+  pdfTextRender 4 and 0 ne {
+    4 2 roll moveto xycp
+    /pdfTextClipPath [ pdfTextClipPath aload pop
+      {/moveto cvx}
+      {/lineto cvx}
+      {/curveto cvx}
+      {/closepath cvx}
+    pathforall ] def
+    currentpoint newpath moveto
+  } {
+    pop pop pop pop
+  } ifelse
+  0 pdfTextRise neg pdfTextMat dtransform rmoveto
+} def
+/TJm { 0.001 mul pdfFontSize mul pdfHorizScaling mul neg 0
+       pdfTextMat dtransform rmoveto } def
+/TJmV { 0.001 mul pdfFontSize mul neg 0 exch
+        pdfTextMat dtransform rmoveto } def
+/Tclip { pdfTextClipPath cvx exec clip newpath
+         /pdfTextClipPath [] def } def
+/Tclip* { pdfTextClipPath cvx exec eoclip newpath
+         /pdfTextClipPath [] def } def
+% Level 2/3 image operators
+/pdfImBuf 100 string def
+/pdfImStr {
+  2 copy exch length lt {
+    2 copy get exch 1 add exch
+  } {
+    ()
+  } ifelse
+} def
+/skipEOD {
+  { currentfile pdfImBuf readline
+    not { pop exit } if
+    (%-EOD-) eq { exit } if } loop
+} def
+/pdfIm { image skipEOD } def
+/pdfImM { fCol imagemask skipEOD } def
+/pr { 2 index 2 index 3 2 roll putinterval 4 add } def
+/pdfImClip {
+  gsave
+  0 2 4 index length 1 sub {
+    dup 4 index exch 2 copy
+    get 5 index div put
+    1 add 3 index exch 2 copy
+    get 3 index div put
+  } for
+  pop pop rectclip
+} def
+/pdfImClipEnd { grestore } def
+% shading operators
+/colordelta {
+  false 0 1 3 index length 1 sub {
+    dup 4 index exch get 3 index 3 2 roll get sub abs 0.004 gt {
+      pop true
+    } if
+  } for
+  exch pop exch pop
+} def
+/funcCol { func n array astore } def
+/funcSH {
+  dup 0 eq {
+    true
+  } {
+    dup 6 eq {
+      false
+    } {
+      4 index 4 index funcCol dup
+      6 index 4 index funcCol dup
+      3 1 roll colordelta 3 1 roll
+      5 index 5 index funcCol dup
+      3 1 roll colordelta 3 1 roll
+      6 index 8 index funcCol dup
+      3 1 roll colordelta 3 1 roll
+      colordelta or or or
+    } ifelse
+  } ifelse
+  {
+    1 add
+    4 index 3 index add 0.5 mul exch 4 index 3 index add 0.5 mul exch
+    6 index 6 index 4 index 4 index 4 index funcSH
+    2 index 6 index 6 index 4 index 4 index funcSH
+    6 index 2 index 4 index 6 index 4 index funcSH
+    5 3 roll 3 2 roll funcSH pop pop
+  } {
+    pop 3 index 2 index add 0.5 mul 3 index  2 index add 0.5 mul
+    funcCol sc
+    dup 4 index exch mat transform m
+    3 index 3 index mat transform l
+    1 index 3 index mat transform l
+    mat transform l pop pop h f*
+  } ifelse
+} def
+/axialCol {
+  dup 0 lt {
+    pop t0
+  } {
+    dup 1 gt {
+      pop t1
+    } {
+      dt mul t0 add
+    } ifelse
+  } ifelse
+  func n array astore
+} def
+/axialSH {
+  dup 0 eq {
+    true
+  } {
+    dup 8 eq {
+      false
+    } {
+      2 index axialCol 2 index axialCol colordelta
+    } ifelse
+  } ifelse
+  {
+    1 add 3 1 roll 2 copy add 0.5 mul
+    dup 4 3 roll exch 4 index axialSH
+    exch 3 2 roll axialSH
+  } {
+    pop 2 copy add 0.5 mul
+    axialCol sc
+    exch dup dx mul x0 add exch dy mul y0 add
+    3 2 roll dup dx mul x0 add exch dy mul y0 add
+    dx abs dy abs ge {
+      2 copy yMin sub dy mul dx div add yMin m
+      yMax sub dy mul dx div add yMax l
+      2 copy yMax sub dy mul dx div add yMax l
+      yMin sub dy mul dx div add yMin l
+      h f*
+    } {
+      exch 2 copy xMin sub dx mul dy div add xMin exch m
+      xMax sub dx mul dy div add xMax exch l
+      exch 2 copy xMax sub dx mul dy div add xMax exch l
+      xMin sub dx mul dy div add xMin exch l
+      h f*
+    } ifelse
+  } ifelse
+} def
+/radialCol {
+  dup t0 lt {
+    pop t0
+  } {
+    dup t1 gt {
+      pop t1
+    } if
+  } ifelse
+  func n array astore
+} def
+/radialSH {
+  dup 0 eq {
+    true
+  } {
+    dup 8 eq {
+      false
+    } {
+      2 index dt mul t0 add radialCol
+      2 index dt mul t0 add radialCol colordelta
+    } ifelse
+  } ifelse
+  {
+    1 add 3 1 roll 2 copy add 0.5 mul
+    dup 4 3 roll exch 4 index radialSH
+    exch 3 2 roll radialSH
+  } {
+    pop 2 copy add 0.5 mul dt mul t0 add
+    radialCol sc
+    encl {
+      exch dup dx mul x0 add exch dup dy mul y0 add exch dr mul r0 add
+      0 360 arc h
+      dup dx mul x0 add exch dup dy mul y0 add exch dr mul r0 add
+      360 0 arcn h f
+    } {
+      2 copy
+      dup dx mul x0 add exch dup dy mul y0 add exch dr mul r0 add
+      a1 a2 arcn
+      dup dx mul x0 add exch dup dy mul y0 add exch dr mul r0 add
+      a2 a1 arcn h
+      dup dx mul x0 add exch dup dy mul y0 add exch dr mul r0 add
+      a1 a2 arc
+      dup dx mul x0 add exch dup dy mul y0 add exch dr mul r0 add
+      a2 a1 arc h f
+    } ifelse
+  } ifelse
+} def
+end
+%%EndResource
+%%EndProlog
+%%BeginSetup
+xpdf begin
+/F2_0 /Helvetica 1 1
+[ /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /space/exclam/quotedbl/numbersign/dollar/percent/ampersand/quotesingle
+  /parenleft/parenright/asterisk/plus/comma/hyphen/period/slash
+  /zero/one/two/three/four/five/six/seven
+  /eight/nine/colon/semicolon/less/equal/greater/question
+  /at/A/B/C/D/E/F/G
+  /H/I/J/K/L/M/N/O
+  /P/Q/R/S/T/U/V/W
+  /X/Y/Z/bracketleft/backslash/bracketright/asciicircum/underscore
+  /grave/a/b/c/d/e/f/g
+  /h/i/j/k/l/m/n/o
+  /p/q/r/s/t/u/v/w
+  /x/y/z/braceleft/bar/braceright/asciitilde/bullet
+  /Euro/bullet/quotesinglbase/florin/quotedblbase/ellipsis/dagger/daggerdbl
+  /circumflex/perthousand/Scaron/guilsinglleft/OE/bullet/Zcaron/bullet
+  /bullet/quoteleft/quoteright/quotedblleft/quotedblright/bullet/endash/emdash
+  /tilde/trademark/scaron/guilsinglright/oe/bullet/zcaron/Ydieresis
+  /space/exclamdown/cent/sterling/currency/yen/brokenbar/section
+  /dieresis/copyright/ordfeminine/guillemotleft/logicalnot/hyphen/registered/macron
+  /degree/plusminus/twosuperior/threesuperior/acute/mu/paragraph/periodcentered
+  /cedilla/onesuperior/ordmasculine/guillemotright/onequarter/onehalf/threequarters/questiondown
+  /Agrave/Aacute/Acircumflex/Atilde/Adieresis/Aring/AE/Ccedilla
+  /Egrave/Eacute/Ecircumflex/Edieresis/Igrave/Iacute/Icircumflex/Idieresis
+  /Eth/Ntilde/Ograve/Oacute/Ocircumflex/Otilde/Odieresis/multiply
+  /Oslash/Ugrave/Uacute/Ucircumflex/Udieresis/Yacute/Thorn/germandbls
+  /agrave/aacute/acircumflex/atilde/adieresis/aring/ae/ccedilla
+  /egrave/eacute/ecircumflex/edieresis/igrave/iacute/icircumflex/idieresis
+  /eth/ntilde/ograve/oacute/ocircumflex/otilde/odieresis/divide
+  /oslash/ugrave/uacute/ucircumflex/udieresis/yacute/thorn/ydieresis]
+pdfMakeFont
+/F3_0 /Helvetica-Bold 1 1
+[ /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /space/exclam/quotedbl/numbersign/dollar/percent/ampersand/quotesingle
+  /parenleft/parenright/asterisk/plus/comma/hyphen/period/slash
+  /zero/one/two/three/four/five/six/seven
+  /eight/nine/colon/semicolon/less/equal/greater/question
+  /at/A/B/C/D/E/F/G
+  /H/I/J/K/L/M/N/O
+  /P/Q/R/S/T/U/V/W
+  /X/Y/Z/bracketleft/backslash/bracketright/asciicircum/underscore
+  /grave/a/b/c/d/e/f/g
+  /h/i/j/k/l/m/n/o
+  /p/q/r/s/t/u/v/w
+  /x/y/z/braceleft/bar/braceright/asciitilde/bullet
+  /Euro/bullet/quotesinglbase/florin/quotedblbase/ellipsis/dagger/daggerdbl
+  /circumflex/perthousand/Scaron/guilsinglleft/OE/bullet/Zcaron/bullet
+  /bullet/quoteleft/quoteright/quotedblleft/quotedblright/bullet/endash/emdash
+  /tilde/trademark/scaron/guilsinglright/oe/bullet/zcaron/Ydieresis
+  /space/exclamdown/cent/sterling/currency/yen/brokenbar/section
+  /dieresis/copyright/ordfeminine/guillemotleft/logicalnot/hyphen/registered/macron
+  /degree/plusminus/twosuperior/threesuperior/acute/mu/paragraph/periodcentered
+  /cedilla/onesuperior/ordmasculine/guillemotright/onequarter/onehalf/threequarters/questiondown
+  /Agrave/Aacute/Acircumflex/Atilde/Adieresis/Aring/AE/Ccedilla
+  /Egrave/Eacute/Ecircumflex/Edieresis/Igrave/Iacute/Icircumflex/Idieresis
+  /Eth/Ntilde/Ograve/Oacute/Ocircumflex/Otilde/Odieresis/multiply
+  /Oslash/Ugrave/Uacute/Ucircumflex/Udieresis/Yacute/Thorn/germandbls
+  /agrave/aacute/acircumflex/atilde/adieresis/aring/ae/ccedilla
+  /egrave/eacute/ecircumflex/edieresis/igrave/iacute/icircumflex/idieresis
+  /eth/ntilde/ograve/oacute/ocircumflex/otilde/odieresis/divide
+  /oslash/ugrave/uacute/ucircumflex/udieresis/yacute/thorn/ydieresis]
+pdfMakeFont
+%%EndSetup
+pdfStartPage
+%%EndPageSetup
+[] 0 d
+1 i
+0 j
+0 J
+10 M
+1 w
+/DeviceGray {} cs
+[0] sc
+/DeviceGray {} CS
+[0] SC
+false op
+false OP
+{} settransfer
+0 0 440 205 re
+W
+q
+[1 0 0 1 0 0] cm
+[1 0 0 1 0 0] Tm
+0 0 Td
+/DeviceGray {} cs
+[0.95] sc
+/DeviceGray {} CS
+[0.5] SC
+8 3 m
+231 3 l
+234.3168 3 237 5.6832 237 9 c
+237 196 l
+237 199.3168 234.3168 202 231 202 c
+8 202 l
+4.6832 202 2 199.3168 2 196 c
+2 9 l
+2 5.6832 4.6832 3 8 3 c
+h
+f*
+8 3 m
+231 3 l
+234.3168 3 237 5.6832 237 9 c
+237 196 l
+237 199.3168 234.3168 202 231 202 c
+8 202 l
+4.6832 202 2 199.3168 2 196 c
+2 9 l
+2 5.6832 4.6832 3 8 3 c
+h
+S
+/DeviceGray {} cs
+[0.1] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 12 187] Tm
+0 0 Td
+/F3_0 9.4 Tf
+(GOATS  |  LOCAL RUNTIME)
+[7.3132
+0
+7.3132
+0
+6.7868
+0
+5.7434
+0
+6.2698
+0
+2.6132
+0
+2.6132
+0
+2.632
+0
+2.6132
+0
+2.6132
+0
+5.7434
+0
+7.3132
+0
+6.7868
+0
+6.7868
+0
+5.7434
+0
+2.6132
+0
+6.7868
+0
+6.7868
+0
+6.7868
+0
+5.7434
+0
+2.6132
+0
+7.8302
+0
+6.2698
+0] Tj
+0 -11.28 Td
+/DeviceGray {} cs
+[0.1] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 306 187] Tm
+0 0 Td
+/F3_0 9.4 Tf
+(EXTERNAL SERVICES)
+[6.2698
+0
+6.2698
+0
+5.7434
+0
+6.2698
+0
+6.7868
+0
+6.7868
+0
+6.7868
+0
+5.7434
+0
+2.6132
+0
+6.2698
+0
+6.2698
+0
+6.7868
+0
+6.2698
+0
+2.6132
+0
+6.7868
+0
+6.2698
+0
+6.2698
+0] Tj
+0 -11.28 Td
+/DeviceGray {} CS
+[0.34] SC
+/DeviceGray {} cs
+[1] sc
+0.8 w
+30 141 m
+216 141 l
+218.2112 141 220 142.7888 220 145 c
+220 169 l
+220 171.2112 218.2112 173 216 173 c
+30 173 l
+27.7888 173 26 171.2112 26 169 c
+26 145 l
+26 142.7888 27.7888 141 30 141 c
+h
+f*
+30 141 m
+216 141 l
+218.2112 141 220 142.7888 220 145 c
+220 169 l
+220 171.2112 218.2112 173 216 173 c
+30 173 l
+27.7888 173 26 171.2112 26 169 c
+26 145 l
+26 142.7888 27.7888 141 30 141 c
+h
+S
+/DeviceGray {} cs
+[0.1] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 80.205 160] Tm
+0 0 Td
+/F3_0 10 Tf
+(Observer browser)
+[7.78
+0
+6.11
+0
+5.56
+0
+5.56
+0
+3.89
+0
+5.56
+0
+5.56
+0
+3.89
+0
+2.78
+0
+6.11
+0
+3.89
+0
+6.11
+0
+7.78
+0
+5.56
+0
+5.56
+0
+3.89
+0] Tj
+0 -12 Td
+/DeviceGray {} cs
+[0.1] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 47.9564 147] Tm
+0 0 Td
+/F2_0 8.6 Tf
+(Target selection, requests, reduction UI)
+[5.2546
+0
+4.7816
+0
+2.8638
+0
+4.7816
+0
+4.7816
+0
+2.3908
+0
+2.3908
+0
+4.3
+0
+4.7816
+0
+1.9092
+0
+4.7816
+0
+4.3
+0
+2.3908
+0
+1.9092
+0
+4.7816
+0
+4.7816
+0
+2.3908
+0
+2.3908
+0
+2.8638
+0
+4.7816
+0
+4.7816
+0
+4.7816
+0
+4.7816
+0
+4.3
+0
+2.3908
+0
+4.3
+0
+2.3908
+0
+2.3908
+0
+2.8638
+0
+4.7816
+0
+4.7816
+0
+4.7816
+0
+4.3
+0
+2.3908
+0
+1.9092
+0
+4.7816
+0
+4.7816
+0
+2.3908
+0
+6.2092
+0
+2.3908
+0] Tj
+0 -10.32 Td
+/DeviceGray {} CS
+[0.34] SC
+/DeviceGray {} cs
+[1] sc
+0.8 w
+30 83 m
+216 83 l
+218.2112 83 220 84.7888 220 87 c
+220 113 l
+220 115.2112 218.2112 117 216 117 c
+30 117 l
+27.7888 117 26 115.2112 26 113 c
+26 87 l
+26 84.7888 27.7888 83 30 83 c
+h
+f*
+30 83 m
+216 83 l
+218.2112 83 220 84.7888 220 87 c
+220 113 l
+220 115.2112 218.2112 117 216 117 c
+30 117 l
+27.7888 117 26 115.2112 26 113 c
+26 87 l
+26 84.7888 27.7888 83 30 83 c
+h
+S
+/DeviceGray {} cs
+[0.1] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 71.465 103] Tm
+0 0 Td
+/F3_0 10 Tf
+(Django + TOM Toolkit)
+[7.22
+0
+2.78
+0
+5.56
+0
+6.11
+0
+6.11
+0
+6.11
+0
+2.78
+0
+5.84
+0
+2.78
+0
+6.11
+0
+7.78
+0
+8.33
+0
+2.78
+0
+6.11
+0
+6.11
+0
+6.11
+0
+2.78
+0
+5.56
+0
+2.78
+0
+3.33
+0] Tj
+0 -12 Td
+/DeviceGray {} cs
+[0.1] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 63.2515 90] Tm
+0 0 Td
+/F2_0 8.6 Tf
+(Target and observation records)
+[5.2546
+0
+4.7816
+0
+2.8638
+0
+4.7816
+0
+4.7816
+0
+2.3908
+0
+2.3908
+0
+4.7816
+0
+4.7816
+0
+4.7816
+0
+2.3908
+0
+4.7816
+0
+4.7816
+0
+4.3
+0
+4.7816
+0
+2.8638
+0
+4.3
+0
+4.7816
+0
+2.3908
+0
+1.9092
+0
+4.7816
+0
+4.7816
+0
+2.3908
+0
+2.8638
+0
+4.7816
+0
+4.3
+0
+4.7816
+0
+2.8638
+0
+4.7816
+0
+4.3
+0] Tj
+0 -10.32 Td
+/DeviceGray {} CS
+[0.34] SC
+/DeviceGray {} cs
+[1] sc
+0.8 w
+30 21 m
+216 21 l
+218.2112 21 220 22.7888 220 25 c
+220 51 l
+220 53.2112 218.2112 55 216 55 c
+30 55 l
+27.7888 55 26 53.2112 26 51 c
+26 25 l
+26 22.7888 27.7888 21 30 21 c
+h
+f*
+30 21 m
+216 21 l
+218.2112 21 220 22.7888 220 25 c
+220 51 l
+220 53.2112 218.2112 55 216 55 c
+30 55 l
+27.7888 55 26 53.2112 26 51 c
+26 25 l
+26 22.7888 27.7888 21 30 21 c
+h
+S
+/DeviceGray {} cs
+[0.1] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 80.765 41] Tm
+0 0 Td
+/F3_0 10 Tf
+(Dramatiq workers)
+[7.22
+0
+3.89
+0
+5.56
+0
+8.89
+0
+5.56
+0
+3.33
+0
+2.78
+0
+6.11
+0
+2.78
+0
+7.78
+0
+6.11
+0
+3.89
+0
+5.56
+0
+5.56
+0
+3.89
+0
+5.56
+0] Tj
+0 -12 Td
+/DeviceGray {} cs
+[0.1] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 55.6104 28] Tm
+0 0 Td
+/F2_0 8.6 Tf
+(Archive downloads and DRAGONS)
+[5.7362
+0
+2.8638
+0
+4.3
+0
+4.7816
+0
+1.9092
+0
+4.3
+0
+4.7816
+0
+2.3908
+0
+4.7816
+0
+4.7816
+0
+6.2092
+0
+4.7816
+0
+1.9092
+0
+4.7816
+0
+4.7816
+0
+4.7816
+0
+4.3
+0
+2.3908
+0
+4.7816
+0
+4.7816
+0
+4.7816
+0
+2.3908
+0
+6.2092
+0
+6.2092
+0
+5.7362
+0
+6.6908
+0
+6.6908
+0
+6.2092
+0
+5.7362
+0] Tj
+0 -10.32 Td
+/DeviceGray {} CS
+[0.34] SC
+/DeviceGray {} cs
+[1] sc
+0.8 w
+309 141 m
+434 141 l
+436.2112 141 438 142.7888 438 145 c
+438 169 l
+438 171.2112 436.2112 173 434 173 c
+309 173 l
+306.7888 173 305 171.2112 305 169 c
+305 145 l
+305 142.7888 306.7888 141 309 141 c
+h
+f*
+309 141 m
+434 141 l
+436.2112 141 438 142.7888 438 145 c
+438 169 l
+438 171.2112 436.2112 173 434 173 c
+309 173 l
+306.7888 173 305 171.2112 305 169 c
+305 145 l
+305 142.7888 306.7888 141 309 141 c
+h
+S
+/DeviceGray {} cs
+[0.1] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 332.055 160] Tm
+0 0 Td
+/F3_0 10 Tf
+(ANTARES portal)
+[7.22
+0
+7.22
+0
+6.11
+0
+7.22
+0
+7.22
+0
+6.67
+0
+6.67
+0
+2.78
+0
+6.11
+0
+6.11
+0
+3.89
+0
+3.33
+0
+5.56
+0
+2.78
+0] Tj
+0 -12 Td
+/DeviceGray {} cs
+[0.1] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 350.7095 147] Tm
+0 0 Td
+/F2_0 8.6 Tf
+(Alert triage)
+[5.7362
+0
+1.9092
+0
+4.7816
+0
+2.8638
+0
+2.3908
+0
+2.3908
+0
+2.3908
+0
+2.8638
+0
+1.9092
+0
+4.7816
+0
+4.7816
+0
+4.7816
+0] Tj
+0 -10.32 Td
+/DeviceGray {} CS
+[0.34] SC
+/DeviceGray {} cs
+[1] sc
+0.8 w
+309 83 m
+434 83 l
+436.2112 83 438 84.7888 438 87 c
+438 113 l
+438 115.2112 436.2112 117 434 117 c
+309 117 l
+306.7888 117 305 115.2112 305 113 c
+305 87 l
+305 84.7888 306.7888 83 309 83 c
+h
+f*
+309 83 m
+434 83 l
+436.2112 83 438 84.7888 438 87 c
+438 113 l
+438 115.2112 436.2112 117 434 117 c
+309 117 l
+306.7888 117 305 115.2112 305 113 c
+305 87 l
+305 84.7888 306.7888 83 309 83 c
+h
+S
+/DeviceGray {} cs
+[0.1] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 360.94 103] Tm
+0 0 Td
+/F3_0 10 Tf
+(GPP)
+[7.78
+0
+6.67
+0
+6.67
+0] Tj
+0 -12 Td
+/DeviceGray {} cs
+[0.1] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 326.3328 90] Tm
+0 0 Td
+/F2_0 8.6 Tf
+(Gemini observation API)
+[6.6908
+0
+4.7816
+0
+7.1638
+0
+1.9092
+0
+4.7816
+0
+1.9092
+0
+2.3908
+0
+4.7816
+0
+4.7816
+0
+4.3
+0
+4.7816
+0
+2.8638
+0
+4.3
+0
+4.7816
+0
+2.3908
+0
+1.9092
+0
+4.7816
+0
+4.7816
+0
+2.3908
+0
+5.7362
+0
+5.7362
+0
+2.3908
+0] Tj
+0 -10.32 Td
+/DeviceGray {} CS
+[0.34] SC
+/DeviceGray {} cs
+[1] sc
+0.8 w
+309 21 m
+434 21 l
+436.2112 21 438 22.7888 438 25 c
+438 51 l
+438 53.2112 436.2112 55 434 55 c
+309 55 l
+306.7888 55 305 53.2112 305 51 c
+305 25 l
+305 22.7888 306.7888 21 309 21 c
+h
+f*
+309 21 m
+434 21 l
+436.2112 21 438 22.7888 438 25 c
+438 51 l
+438 53.2112 436.2112 55 434 55 c
+309 55 l
+306.7888 55 305 53.2112 305 51 c
+305 25 l
+305 22.7888 306.7888 21 309 21 c
+h
+S
+/DeviceGray {} cs
+[0.1] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 335.65 41] Tm
+0 0 Td
+/F3_0 10 Tf
+(Gemini archive)
+[7.78
+0
+5.56
+0
+8.89
+0
+2.78
+0
+6.11
+0
+2.78
+0
+2.78
+0
+5.56
+0
+3.89
+0
+5.56
+0
+6.11
+0
+2.78
+0
+5.56
+0
+5.56
+0] Tj
+0 -12 Td
+/DeviceGray {} cs
+[0.1] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 318.2058 28] Tm
+0 0 Td
+/F2_0 8.6 Tf
+(Science and calibration files)
+[5.7362
+0
+4.3
+0
+1.9092
+0
+4.7816
+0
+4.7816
+0
+4.3
+0
+4.7816
+0
+2.3908
+0
+4.7816
+0
+4.7816
+0
+4.7816
+0
+2.3908
+0
+4.3
+0
+4.7816
+0
+1.9092
+0
+1.9092
+0
+4.7816
+0
+2.8638
+0
+4.7816
+0
+2.3908
+0
+1.9092
+0
+4.7816
+0
+4.7816
+0
+2.3908
+0
+2.3908
+0
+1.9092
+0
+1.9092
+0
+4.7816
+0
+4.3
+0] Tj
+0 -10.32 Td
+/DeviceGray {} CS
+[0.25] SC
+/DeviceGray {} cs
+[0.25] sc
+0.85 w
+[] 0 d
+305 157 m
+220 157 l
+S
+[] 0 d
+220 157 m
+224.5022 154.8252 l
+224.5022 159.1748 l
+220 157 l
+h
+f*
+/DeviceGray {} cs
+[0.1] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 253.31 165] Tm
+0 0 Td
+/F2_0 8.5 Tf
+(extension)
+[4.726
+0
+4.25
+0
+2.363
+0
+4.726
+0
+4.726
+0
+4.25
+0
+1.887
+0
+4.726
+0
+4.726
+0] Tj
+0 -10.2 Td
+/DeviceGray {} CS
+[0.25] SC
+/DeviceGray {} cs
+[0.25] sc
+0.85 w
+[] 0 d
+123 141 m
+123 117 l
+S
+[] 0 d
+123 141 m
+120.8252 136.4978 l
+125.1748 136.4978 l
+123 141 l
+h
+f*
+123 117 m
+125.1748 121.5022 l
+120.8252 121.5022 l
+123 117 l
+h
+f*
+/DeviceGray {} cs
+[0.1] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 135.9033 126] Tm
+0 0 Td
+/F2_0 8.5 Tf
+(HTTP)
+[6.137
+0
+5.1935
+0
+5.1935
+0
+5.6695
+0] Tj
+0 -10.2 Td
+/DeviceGray {} CS
+[0.25] SC
+/DeviceGray {} cs
+[0.25] sc
+0.85 w
+[] 0 d
+220 100 m
+305 100 l
+S
+[] 0 d
+220 100 m
+224.5022 97.82517 l
+224.5022 102.1748 l
+220 100 l
+h
+f*
+305 100 m
+300.4978 102.1748 l
+300.4978 97.82517 l
+305 100 l
+h
+f*
+/DeviceGray {} cs
+[0.1] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 252.0763 108] Tm
+0 0 Td
+/F2_0 8.5 Tf
+(gpp-client)
+[4.726
+0
+4.726
+0
+4.726
+0
+2.8305
+0
+4.25
+0
+1.887
+0
+1.887
+0
+4.726
+0
+4.726
+0
+2.363
+0] Tj
+0 -10.2 Td
+/DeviceGray {} CS
+[0.25] SC
+/DeviceGray {} cs
+[0.25] sc
+0.85 w
+[] 0 d
+123 83 m
+123 55 l
+S
+[] 0 d
+123 55 m
+125.1748 59.50224 l
+120.8252 59.50224 l
+123 55 l
+h
+f*
+/DeviceGray {} cs
+[0.1] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 137.1405 66] Tm
+0 0 Td
+/F2_0 8.5 Tf
+(Redis queue)
+[6.137
+0
+4.726
+0
+4.726
+0
+1.887
+0
+4.25
+0
+2.363
+0
+4.726
+0
+4.726
+0
+4.726
+0
+4.726
+0
+4.726
+0] Tj
+0 -10.2 Td
+/DeviceGray {} CS
+[0.25] SC
+/DeviceGray {} cs
+[0.25] sc
+0.85 w
+[] 0 d
+220 38 m
+305 38 l
+S
+[] 0 d
+220 38 m
+224.5022 35.82517 l
+224.5022 40.17483 l
+220 38 l
+h
+f*
+305 38 m
+300.4978 40.17483 l
+300.4978 35.82517 l
+305 38 l
+h
+f*
+/DeviceGray {} cs
+[0.1] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 1 248.7697 46] Tm
+0 0 Td
+/F2_0 8.5 Tf
+(archive API)
+[4.726
+0
+2.8305
+0
+4.25
+0
+4.726
+0
+1.887
+0
+4.25
+0
+4.726
+0
+2.363
+0
+5.6695
+0
+5.6695
+0
+2.363
+0] Tj
+0 -10.2 Td
+/DeviceGray {} CS
+[0.25] SC
+/DeviceGray {} cs
+[0.25] sc
+0.85 w
+[3 2] 0 d
+26 38 m
+13 38 l
+13 157 l
+26 157 l
+S
+[] 0 d
+26 157 m
+21.49776 159.1748 l
+21.49776 154.8252 l
+26 157 l
+h
+f*
+Q
+showpage
+%%PageTrailer
+pdfEndPage
+%%Trailer
+end
+%%DocumentSuppliedResources:
+%%EOF
