@@ -6,6 +6,8 @@ frameworks
     HTCondor
 applications
     ADMIT
+    XMMASIST
+    XMMGPT
 observatories
     ground-based
         NRT
