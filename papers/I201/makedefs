@@ -2,6 +2,6 @@
 P = I201
 V = 1
 A = Bait
-E = you@example.edu
+E = obait@nrao.edu
 # your figures, named I201_f1.eps, I201_f2.png, ...
 FIGS = $(filter-out I201_inc.tex,$(wildcard I201_*))
