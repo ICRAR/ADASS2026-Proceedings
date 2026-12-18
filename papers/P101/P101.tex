@@ -1,232 +1,83 @@
-% This is the ADASS_template.tex LaTeX file, 24 Oct 2025.
-% It is based on the ASP general author template file, but modified to reflect the specific
-% requirements of the ADASS proceedings.
-
-% This is the aspauthor.tex LaTeX file
-% Copyright 2021, Astronomical Society of the Pacific Conference Series
-% Revision:  29 November 2021
-
-% To compile, at the command line positioned at this folder, type:
-% pdflatex ADASS_template
-% pdflatex ADASS_template
-% This will create a file called ADASS_template.pdf
-
+% ADASS 2026 proceedings paper P101.
 \documentclass[11pt,twoside]{article}
-
-% Do NOT use ANY packages other than asp2023. 
 \usepackage{asp2023}
 
 \aspSuppressVolSlug
 \resetcounters
-
-% References must all use BibTeX entries in a .bibfile.
-% References must be cited in the text using \citet{} or \citep{}.
-% Do not use \cite{}.
-% See ManuscriptInstructions.pdf for more details
 \bibliographystyle{asp2021}
 
-% The ``markboth'' line sets up the running heads for the paper.
-% 1 author: "Surname"
-% 2 authors: "Surname1 and Surname2"
-% 3 authors: "Surname1, Surname2, and Surname3"
-% >3 authors: "Surname1 et al."
-% Replace ``Short Title'' with the actual paper title, shortened if necessary.
-% Use mixed case type for the shortened title
-% Ensure shortened title does not cause an overfull hbox LaTeX error
-% See ASPmanual2010.pdf 2.1.4  and ManuscriptInstructions.pdf for more details
-\markboth{Author1, Author2, and Author3}{Short Title}
+\markboth{Jankowsky, A\"it Benkhali, and Wagner}{AI Assisted Observatory Management}
 
 \begin{document}
 
-\title{ADASS Author Template with Long Title}
+\title{AI Assisted Observatory Management}
 
-% Note the position of the comma between the author name and the 
-% affiliation number.
-% Authors surnames should come after first names or initials, eg John Smith, or J. Smith.
-% Author names should be separated by commas.
-% The final author should be preceded by "and".
-% Affiliations should not be repeated across multiple \affil commands. If several
-% authors share an affiliation this should be in a single \affil which can then
-% be referenced for several author names. If only one affiliation, no footnotes are needed.
-% See ManuscriptInstructions.pdf and ASP's manual2010.pdf 3.1.4 for more details
-\author{Sample~Author1,$^1$ Sample~Author2,$^2$ and Sample~Author3$^2$}
-\affil{$^1$Institution Name, Institution City, State/Province, Country; \email{AuthorEmail@email.edu}}
-\affil{$^2$Institution Name, Institution City, State/Province, Country}
+% PaperCheck author note: A\"it Benkhali is the correct compound family name; the author list is correct.
+\author{F.~Jankowsky$^1$, F.~A\"it~Benkhali$^1$, and S.~Wagner$^{1,2}$}
+\affil{$^1$German Centre for Astrophysics (DZA), G\"orlitz, Germany; \email{felix.jankowsky@dzastro.de}}
+\affil{$^2$Heidelberg State Observatory (LSW), Heidelberg, Germany}
 
-% This section is for ADS Processing.  There must be one line per author. paperauthor has 9 arguments.
-\paperauthor{Sample~Author1}{Author1Email@email.edu}{ORCID_Or_Blank}{Author1 Institution}{Author1 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author2}{Author2Email@email.edu}{ORCID_Or_Blank}{Author2 Institution}{Author2 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author3}{Author3Email@email.edu}{ORCID_Or_Blank}{Author3 Institution}{Author3 Department}{City}{State/Province}{Postal Code}{Country}
+\paperauthor{Felix~Jankowsky}{felix.jankowsky@dzastro.de}{}{Deutsches Zentrum f\"ur Astrophysik}{Astrophysics}{G\"orlitz}{}{02826}{Germany}
+\paperauthor{Fai\c{c}al~A\~{i}t~Benkhali}{faical.ait_benkhali@dzastro.de}{}{Deutsches Zentrum f\"ur Astrophysik}{Astrophysics}{G\"orlitz}{}{02826}{Germany}
+\paperauthor{Stefan~Wagner}{swagner@lsw.uni-heidelberg.de}{}{Landessternwarte Heidelberg}{}{Heidelberg}{}{69117}{Germany}
 
-% There should be one \aindex line (commented out) for each author. These are used to
-% build up the author index for the Proceedings. The surname must come first, followed by
-% initials. Note the use of ~ before each initial to control spacing.
-% The \author entries (see above) have surname last. These \aindex entries have
-% surname first.
-% The Aindex.py command willl create them for you after you have constructed the \author
-% The first entry should be the first author, for bold-facing the author index page-reference
+%\aindex{Jankowsky,~F.}
+%\aindex{A\~{i}t Benkhali,~F.}
+%\aindex{Wagner,~S.}
 
-%\aindex{FistAuthor1,~S.~A.}
-%\aindex{Author2,~S.~B.}
-%\aindex{Author3,~S.}
-
+%\ssindex{project!management}
+%\ssindex{telescopes!commissioning}
 
 \begin{abstract}
-This is the ADASS 2025 author template file.  This is based on the
-Astronomical Society of the Pacific (ASP) 2021 template, but has been
-modified to reflect the specific ADASS requirements.
+Observatory operations and time-allocation processes depend on distributed technical information and expert judgement. We describe two AI-assisted systems developed at the German Centre for Astrophysics: MeerKAT+RAG, which answers technical and operational questions using MeerKAT-Extension documentation, and MARS, which prepares evidence-grounded draft assessments of observing proposals. The systems address different workflows but share a design emphasis on traceable evidence, explicit verification boundaries, bounded tool use, and human oversight. MeerKAT+RAG combines hybrid retrieval, graph-assisted search, and answer-support checks. MARS combines independent specialist analyses with adversarial critique, structured synthesis, and deterministic rubric scoring. Both systems are advisory: neither replaces the responsible human operator or reviewer.
 \end{abstract}
 
-% These lines show examples of subject index entries. At this stage these have to commented
-% out, and need to be on separate lines. Eventually, they will be automatically uncommented
-% and used to generate entries in the Subject Index at the end of the Proceedings volume.
-% Don't leave these in! - replace them with ones relevant to your paper.
-%\ssindex{FOOBAR!conference!ADASS 2019}
-%\ssindex{FOOBAR!organisations!ASP}
+\section{Introduction}
+AI can make technical documentation easier to query and assist experts with structured assessments. Both tasks, however, require more than fluent text generation: exact specifications matter in observatory operations, while proposal assessments must be transparent and defensible. We present two systems that address these needs through evidence provenance, explicit checks, bounded execution, and human control.
 
-% These lines show examples of ASCL index entries. At this stage these have to commented
-% out, and need to be on separate lines. Eventually, they will be automatically uncommented
-% and used to generate entries in the ASCL Index at the end of the Proceedings volume.
-% The ascl.py command will scan your paper on possible code names.
-% Don't leave these in! - replace them with ones relevant to your paper.
-%\ooindex{FOOBAR, ascl:1101.010}
+\section{MeerKAT+RAG: Technical Knowledge Access}
+MeerKAT-Extension commissioning relies on precise information such as wind limits, antenna pointing ranges, receiver bands, tracking procedures, equipment identifiers, and safety interlocks. This information is distributed across manuals and datasheets, often embedded in prose, tables, lists, procedures, and figures. Lexical search can miss paraphrased questions; semantic retrieval can overlook exact identifiers or confuse similar numerical specifications; and an unconstrained language model can produce plausible but unsupported answers. MeerKAT+RAG therefore treats answer verifiability as a central design requirement.
 
+\subsection{Retrieval and Answer Verification}
+MeerKAT+RAG separates offline knowledge preparation from online question answering (Figure~\ref{fig:rag}). PDF and HTML sources are converted to Markdown with extracted tables, figures, and metadata. Document identity, revision, page context, and source-file hashes preserve provenance. A structure-aware chunker creates passages from sections, tables, lists, procedures, and code or configuration blocks; stable chunk identifiers maintain traceability across retrieval, logs, and evaluation.
 
-\section{The Template}
-To fill in this template, make sure that you read and follow the ASPCS Instructions for Authors and Editors available for download online. Further hints and tips for including graphics, tables, citations, and other formatting helps are available there. With this template, you should have received a copy of the specific ADASS manuscript instructions, and you should also read these.
+Chunks are embedded and indexed in Qdrant, which also provides the full-text search used by the production lexical path. Dense retrieval captures paraphrases, while lexical matching helps retain exact names and specifications. Reciprocal Rank Fusion (RRF) combines the rankings before a cross-encoder reranks the leading candidates. BM25 is used as an evaluation baseline, not as the production lexical implementation. Selected passages and their source metadata are then supplied to an OpenAI-compatible language model. Retrieval supplies evidence for generation, but does not guarantee correct interpretation.
 
-\subsection{The Author Checklist}
-The following checklist should be followed when writing a submission to a conference proceedings to be published by the ASP for ADASS. The references are to sections in the ADASS manuscript instructions.\footnote{Most URLs should be in a footnote like this one.  In this case, you can download the online material from \url{http://www.adass.org}.} 
+Two complementary answer-support checks are available. Deterministic checks assess textual overlap, numeric and unit-aware grounding, and reference validity; they are repeatable and inexpensive but cannot detect every semantic or logical error. An optional language-model entailment assessment provides an additional advisory check. When the available evidence is insufficient, the system can withhold an answer rather than fill the gap with a guess. The current configuration uses Qwen3-Embedding-4B, Qwen3-Reranker-4B, and MiniMax-M3; these are replaceable implementation choices, not architectural requirements.
 
-\begin{itemize}
-\checklistitemize
+\begin{figure}[htbp]
+  \plotone[width=.98\textwidth]{P101_f1.png}
+  \caption{MeerKAT+RAG processing path. The core workflow preserves source provenance, combines dense and lexical retrieval, and checks answer support. The dashed band summarizes optional extensions and interfaces.}
+  \label{fig:rag}
+\end{figure}
 
-\item References must all use BibTeX entries in a .bib file. No use of \verb"\bibitem"! (Even though some older ASP templates have them.) (See References.)
-\item All references must be cited in the text, usually using \verb"\citet" or \verb"\citep".  Do not use \verb"\cite". (See References.)
-\item No LaTeX warnings. Particularly, no overfull hboxes or unresolved references. (See LaTeX warnings and errors.)
-\item No use of \verb"\usepackage" except for \verb"\usepackage{asp2023}". (See LaTeX packages and commands.)
-\item No use of \verb"\renewcommand" or \verb"\renewenvironment". (See LaTeX packages and commands.)
-\item Arguments to \verb"\citep" etc., should use ADS type references where possible, fall back on <author><year> or something suitably unique if not. (See References.)
-\item References in the text are all generated automatically (using \verb"\citep" etc), not put in explicitly as ordinary text that just looks like a generated reference. (See References.)
-\item Definitely no LaTeX errors. (See LaTeX warnings and errors.)
-\item Paper is the right length. References don't spill over into one more page. (See Length of Paper.)
-\item Paper has an abstract. (See Length of Paper.)
-\item References are to things that actually exist and can be expected to continue to exist. Not papers ``in preparation'' or URLs for blog items. (See References.)
-\item Graphics files have to be .eps encapsulated Postscript format. Yes they do! Sorry, but they do. (See Figures.)
-\item Name all the files properly:- figures are <paper>\_f<n>.eps, eg O1-3\_f1.eps. Paper names use dashes not periods, O1-3.tex not O1.3.tex. Posters now use the same naming convention as oral papers, e.g.\ X3-21. (See File names and Paper IDs.)
-\item Figure captions should make sense if the figure is printed in monochrome - because it will be! (See Figures.)
-\item Figures are legible at the size ADASS Proceedings volumes are printed, which is quite small. (See Figures.)
-\item Copyright forms signed and filled out - don't use electronic signatures. (See Miscellany.)
-\item Author lists follow the correct format: comma separated, with an `and' for the final author. (See Authors and Affiliations.)
-\item The first author of the paper must be the person who presented the paper at the conference. (See Authors and Affiliations.)
-\item No repetition of affiliations - list each organisation once, with multiple e-mail addresses if you really must. (See Authors and Affiliations.)
-\item Running heads should fit in the same horizontal space as the text does, not pushing the page numbers over to the right. (See LaTeX warnings and errors.)
-\item Run through a spelling checker. (I know that can be tricky with LaTeX.) (See Content and Typesetting.)
-\item Proofread, or have the text proofread, to check for proper English usage. In particular, note that ``allows to'' is not conventional English, and English uses articles (`a',`an',`the') in places where other languages, particularly Eastern European languages, don't have them. (See Content and Typesetting.)
-\end{itemize}
+\subsection{Graph-Assisted Retrieval and Interfaces}
+A lightweight RDF knowledge graph stored in SQLite complements document retrieval through deterministic entity extraction and cue-anchored relations, with seven node types and eight relation types. An optional bounded agent uses five validated tools for graph search, vector search, hybrid search, entity extraction, and chunk lookup, with at most two decision iterations. Graph results use the same evidence representation as document chunks. Vision-model capabilities extend the workflow to figures by extracting information and generating descriptions for downstream use.
 
-\section{Compiling}
-It is highly recommended that all figures be non-`eps' format, i.e., `png' or `jpg.'  For this case, compiling this article is done simply by using the command \texttt{pdflatex} at least twice on the command line from inside the same folder as the article LaTeX `.tex' file.  If there are references to `eps' image files, pdfLaTeX will not work, and the images should be converted to a non-`eps' type of image file format.
+The framework supports CLI and Python use, an OpenAI-compatible HTTP API, MCP, and Open WebUI. Stable identifiers, recorded benchmark artefacts, validated tool inputs, bounded execution, and typed failures support traceability and reproducibility. A 123-question benchmark informs development and provides an initial assessment; quantitative accuracy results are not presented here.
 
-\section{Text}
-Sometimes you just need to have different styles of fonts.  \emph{Sometimes you just need to have different styles of fonts.} \textbf{Sometimes you just need to have different styles of fonts.}
+\section{MARS: Evidence-Grounded Proposal Review}
+Reviewing observing proposals requires assessment of scientific merit, literature context, technical feasibility, observation time, and statistical robustness. AI can help structure first-order assessments, but model-based evaluation can inherit position, verbosity, or self-preference biases. Agents that use external tools also introduce security risks, while multiple agents can share blind spots or converge prematurely. MARS (Multi-Agent Review System) is an advisory framework for producing inspectable draft assessments, not autonomous time-allocation decisions.
 
-Sometimes you just need to have different sizes of fonts.  {\small Sometimes you just need to have different sizes of fonts.} {\footnotesize Sometimes you just need to have different sizes of fonts.}  It would be very rare to require larger fonts within an ASP volume.
+\subsection{Multi-Perspective Workflow}
+MARS uses five roles (Figure~\ref{fig:mars}). Three specialist reviewers work in parallel: the scientific reviewer assesses novelty, theoretical soundness, and broader impact; the technical reviewer examines target visibility, instrument constraints, sensitivity, and exposure time; and the methodology reviewer examines analysis readiness, statistical assumptions, systematic uncertainties, and robustness. An adversarial critic then checks the reports for contradictions, unsupported claims, and overconfidence. A consensus builder synthesizes the findings, responds to the critique, and retains unresolved disagreements rather than forcing artificial agreement.
 
-Do \emph{not} reduce the size of the main text font to try to squeeze more content into the paper. It will be restored by the editors and the paper will be rejected as too long.
+\begin{figure}[!t]
+  \plotone[width=.98\textwidth]{P101_f2.png}
+  \caption{MARS review workflow. Specialist assessments are prepared in parallel, challenged by an adversarial critic, and synthesized before deterministic scoring. Human reviewers retain final authority.}
+  \label{fig:mars}
+\end{figure}
 
-\section{Math}
-Sometimes authors include formulas inside the main text which should always be enclosed within \$ signs.  Look at the Pythagorean Formula $a^2 + b^2 = c^2$.
+\subsection{Evidence, Scoring, and Oversight}
+Substantive findings are linked to typed evidence with an explicit verification status. Evidence includes exact proposal excerpts linked to the normalized proposal, bibliographic metadata and source quotations checked against the original abstract, and reproducible calculator outputs for visibility, sensitivity, and exposure time. Unverified inferences and conflicting evidence are flagged. The verification boundary is important: verifying a quotation does not, by itself, verify the scientific interpretation built on it.
 
-Sometimes authors include formulas on their own lines.  This example uses the \verb"displaymath" environment which does not include an equation number.  To include an equation number, use the \verb"equation" environment.
-\begin{displaymath}
-c = \sqrt{a^2 + b^2} \qquad \textrm{Pythagorean Theorem}
-\end{displaymath}
+A facility-configurable rubric covers six criteria: scientific novelty, theoretical soundness, observational feasibility, sensitivity adequacy, data-analysis readiness, and broader scientific impact. Criterion-level scores and justifications are derived from structured agent findings using explicit rules. Numerical calculations and score aggregation are kept separate from generative model judgements. Reports expose missing information, unverified claims, critic warnings, unresolved disagreements, and measured run-to-run variability.
 
-\section{Lists}
-\label{ex_lists}
-There are a lot of ways to make lists including itemized lists with bullets, for which you use  (\verb"\begin{itemize}"), numbered lists (\verb"\begin{enumerate}"), and description lists (\verb"\begin{description}").  This is an example of an itemized list.
+Human reviewers can inspect the evidence, revise scores and narratives, and record \mbox{overrides}. They may also assess a proposal before seeing the AI-generated draft.
 
-\subsection{Itemized Lists}
-Here is an itemized list:
-\begin{itemize}
-\item Item 1
-\item Item 2
-\end{itemize}
+Hash-linked records capture pipeline events, model calls, tool executions, scores, and reviewer actions. Portable run bundles support inspection and replay, with discrepancies flagged. Prompt-injection checks, restricted tools, sandboxing, and quarantine mitigate risks; unverifiable citations, tool failures, and ambiguous calculations produce explicit warnings. These controls improve auditability, but do not guarantee correctness.
 
-
-\section{Table}
-Here is an example table that has three colums with various justification and row spacing.
-
-\begin{table}[!ht]
-\caption{Tables in \LaTeXe}
-\smallskip
-\begin{center}
-{\small
-\begin{tabular}{llc}  % l = left, c = centered
-\tableline
-\noalign{\smallskip}
-First Column & Second Column & Third Column:\\
-\noalign{\smallskip}
-\tableline
-\noalign{\smallskip}
-First Row, First Column & First Row, Second Column & First Row, Third Column \\
-Second Row, First Column & Second Row, Second Column & Second Row, Third Column \\
-Third Row, First Column & Third Row, Second Column & Third Row, Third Column \\
-\noalign{\smallskip}
-\tableline % Sometimes you just need a line between table rows
-\noalign{\smallskip}
-Fourth Row, First Column & ~ & Fourth Row, Third Column \\ % Sometimes you have empty cells
-\noalign{\smallskip} % Sometimes you just need space between table rows
-Fifth Row First Column & Fifth Row, Second Column & Fifth Row, Third Column\\ % No \\ if the last row
-\noalign{\smallskip}
-\tableline\
-\end{tabular}
-}
-\end{center}
-\end{table}
-\noindent These tables can get a little messy, but this format is the most common.
-
-\section{Images}
-For some figures, see Figures \ref{ex_fig1}- \ref{ex_fig3}.
-
-These figures have been converted to the `png' image format.  Notice
-that the references to the figures do not need to include the file
-extension and that the pdfLaTeX compiler recognizes the non-`eps'
-image files.
-
- 
-\articlefigure[width=0.65\textwidth]{example.jpg}{ex_fig1}{Welcome to 1365.  Size adjusted to be a little smaller than full.}
-% It is possible to reduce the size of a figure among other changes (see the instructions).  Here is an example:
-% \articlefigure[width=.5\textwidth]{example_image}{ex_fig1_reduced}{Welcome to 1953 a little smaller.}
-
-\articlefiguretwo{example}{example}{ex_fig2}{Now there are two of them.  \emph{Left:} An image from long ago.  \emph{Right:} The same exact thing.}
-% There is a figure command allowing for three figures:
-% \articlefigurethree{example.eps}{example.eps}{example.eps}{ex_fig1_triple}{Now there are three of them.}
-
-\articlefigurefour{example}{example}{example}{example}{ex_fig3}{Now four of them?}
-
-\clearpage % To force this stuff to happen by this point in the text, otherwise these will probably end up after the references.
-
-There are also the landscape versions \verb"\articlelandscapefigure" and \\
-\verb"\articlelandscapefiguretwo" which are further described in the instructions.
-
-\section{References}
-References must be provided in BibTeX format, in a .bib file, and should usually be referenced using \verb"\citet" or \verb"\citep". The file example.bib supplied with this template is taken from an ADASS 2015 paper, and includes references to previous ADASS proceedings 
-\citep[such as][]{1999ASPC..172..487P} and to papers in what was then the current 2015 proceedings (e.g.\ \citet{O11-4_adassxxv}). Note that the `TBD' entries that appear for papers in the current proceedings will be dealt with by the ADASS editors when the final volume is produced. The example .bib file has a large number of references unused by this template file; such unused references have been left in as an example, but should be removed before a paper is submitted.
-
-\section{Conference Photographs}
-
-At the end of this template you may find a commented line with the bookpartphoto where the editors could decided to add a conference photo,
-might there be enough room at the end of your paper. Leave this comment in, do not supply your own photos in this paper but contact the editors
-if you have some interesting shots.
-
-\acknowledgements The ASP would like to thank the dedicated researchers who are publishing with the ASP.  It will make things a lot easier if you keep this text on the same line as the \verb"\acknowledgements" command. Place it just before the bibliography. It's optional of course.
-
-
-\bibliography{P101}  % For BibTex
-
-% if we have space left, we might add a conference photograph here. Leave commented for now.
-% \bookpartphoto[width=1.0\textwidth]{foobar.eps}{FooBar Photo (Photo: Any Photographer)}
+\section{Conclusion}
+MeerKAT+RAG and MARS apply AI to different observatory workflows, but share a practical principle: make evidence, uncertainty, and verification visible, and keep consequential decisions with humain. Their value lies not simply in generating answers or reviews, but in supporting outputs that can be inspected, challenged, and corrected.
 
 \end{document}
