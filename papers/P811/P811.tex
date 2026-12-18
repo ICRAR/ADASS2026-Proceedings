@@ -34,11 +34,11 @@
 % Use mixed case type for the shortened title
 % Ensure shortened title does not cause an overfull hbox LaTeX error
 % See ASPmanual2010.pdf 2.1.4  and ManuscriptInstructions.pdf for more details
-\markboth{Author1, Author2, and Author3}{Short Title}
+\markboth{Berriman et al.}{KOA in the 2030s}
 
 \begin{document}
 
-\title{ADASS Author Template with Long Title}
+\title{The Keck Observatory Archive Hurtles Into the 2030s}
 
 % Note the position of the comma between the author name and the 
 % affiliation number.
@@ -49,14 +49,38 @@
 % authors share an affiliation this should be in a single \affil which can then
 % be referenced for several author names. If only one affiliation, no footnotes are needed.
 % See ManuscriptInstructions.pdf and ASP's manual2010.pdf 3.1.4 for more details
-\author{Sample~Author1,$^1$ Sample~Author2,$^2$ and Sample~Author3$^2$}
-\affil{$^1$Institution Name, Institution City, State/Province, Country; \email{AuthorEmail@email.edu}}
-\affil{$^2$Institution Name, Institution City, State/Province, Country}
+
+\author{G. Bruce Berriman,$^1$ M. Brodheim, $^3$
+T.~Coda, $^3$ 
+J. Engelke, $^2$ 
+S.~Fajardo~-~Acosta, $^2$ 
+L.~ Fuhrman, $^3$
+B.~.J~Fulton, $^2$ 
+J.~ Mader, $^3$
+T. Meshkat, $^2$
+R.~Moseley, $^2$
+T.~ Oluyide $^2$}
+
+\affil{$^1$Caltech/IPAC-NExScI, Pasadena, CA, USA; \email{gbb@ipac.caltech.edu}}
+
+\affil{$^2$ Caltech/IPAC-NExScI, Pasadena, CA 91125, USA} 
+\affil{$^3$ W. M. Keck Observatory, Kamuela, HI 96743, USA}
 
 % This section is for ADS Processing.  There must be one line per author. paperauthor has 9 arguments.
-\paperauthor{Sample~Author1}{Author1Email@email.edu}{ORCID_Or_Blank}{Author1 Institution}{Author1 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author2}{Author2Email@email.edu}{ORCID_Or_Blank}{Author2 Institution}{Author2 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author3}{Author3Email@email.edu}{ORCID_Or_Blank}{Author3 Institution}{Author3 Department}{City}{State/Province}{Postal Code}{Country}
+
+\paperauthor{G.~Bruce~Berriman}{gbb@ipac.caltech.edu}{0000-0001-8388-534X}{Caltech}{IPAC/NExScI}{Pasadena}{CA}{91125}{USA}
+
+\paperauthor{J.~Engelke}{jengelke@ipac.caltech.edu}{ }{Caltech}{IPAC/NExScI}{Pasadena}{CA}{91125}{USA}
+\paperauthor{S.~Fajardo~-~Acosta}{fajardo@ipac.caltech.edu}{ }{Caltech}{IPAC/NExScI}{Pasadena}{CA}{91125}{USA}
+\paperauthor{B.~.J~Fulton}{bjfulton@ipac.caltech.edu}{ }{Caltech}{IPAC/NExScI}{Pasadena}{CA}{91125}{USA}
+\paperauthor{J.~Meshkat}{meshkat@ipac.caltech.edu}{ }{Caltech}{IPAC/NExScI}{Pasadena}{CA}{91125}{USA}
+\paperauthor{T.~ Oluyide}{toluyide@ipac.caltech.edu}{ }{Caltech}{IPAC/NExScI}{Pasadena}{CA}{91125}{USA}
+\paperauthor{R.~Moseley}{moseley@ipac.caltech.edu}{0000-0002-0759-0475}{Caltech}{IPAC/NExScI}{Pasadena}{CA}{91125}{USA}
+\paperauthor{M.~ Brodheim}{brodheim@keck.hawaii.edu}{0009-0008-9808-0411}{W. M. Keck Observatory}{ }{Kamuela}{HI}{96743}{USA}
+\paperauthor{J.~ Mader}{jmader@keck.hawaii.edu}{ }{W. M. Keck Observatory}{ }{Kamuela}{HI}{96743}{USA}
+\paperauthor{T.~ Coda}{tcoda@keck.hawaii.edu}{ }{W. M. Keck Observatory}{ }{Kamuela}{HI}{96743}{USA}
+\paperauthor{L.~ Fuhrman}{lfuhrman@keck.hawaii.edu}{ }{W. M. Keck Observatory}{ }{Kamuela}{HI}{96743}{USA}
+
 
 % There should be one \aindex line (commented out) for each author. These are used to
 % build up the author index for the Proceedings. The surname must come first, followed by
@@ -72,15 +96,18 @@
 
 
 \begin{abstract}
-This is the ADASS 2025 author template file.  This is based on the
-Astronomical Society of the Pacific (ASP) 2021 template, but has been
-modified to reflect the specific ADASS requirements.
+
+The Keck Observatory Archive (KOA)is undergoing an ambitious architectural transformation scheduled for completion in Summer 2027, intended to support accelerating data volumes, efficient and automated operations, and new user services to meet the needs of modern analysis. Some components have been discussed at earlier ADASS meetings: this presentation will give an holistic view of the architecture, and the benefits of new technologies in developing it.
+Automated real-time ingestion of newly acquired data is being extended to include a dedicated data transfer node to support ingestion of large data volumes (>100 GB nightly) created by new instruments (LIGER, SCALES, and HISPEC) under development. They that will propel archive holdings from 200 TB to 1 PB, held on-premises at NExScI . At the same time, management of metadata, creation of database schema - including TAP compliant schema - and creation of the database tables themselves have been fully automated, with AI support. The creation and management of user accounts for Keck Investigators have also been fully automated. A new interactive dashboard-based metrics system will report archive content and usage.
+The archive services are under active migration to a query infrastructure based on the Open Source "low-code" Plotly-Dash framework widely used in business, augmented with R-tree based indexing and interfacing with a TAP-server. Altogether, this new query infrastructure is x20 faster than is the case now, and is much more compact and sustainable. It will sit beneath a new landing page. KOA is participating in an institutional effort to investigate the value of use Agentic AI in new, natural language end-user services. Thus far, KOA has investigated the use of harness engineering in building AI applications and in synthesizing documentation for users: the harness includes doom loop detection, a deterministic rule engine and a self-improving verifier training corpus. The harness has proved to take up 80\% of the effort in delivering a prototype LLM interface.
+Underpinning the effort just described are migrations to Red Hat Enterprise and PostgreSQL, support for archive security and access controls, and installations of new hardware. These efforts are coordinated at an institutional level. Given that KOA is operated by a small team, we will summarize the management approach and lessons learned in managing this ambitious enterprise. 
+
 \end{abstract}
 
 % These lines show examples of subject index entries. At this stage these have to commented
 % out, and need to be on separate lines. Eventually, they will be automatically uncommented
 % and used to generate entries in the Subject Index at the end of the Proceedings volume.
-% Don't leave these in! - replace them with ones relevant to your paper.
+% Don't leave these in! - replace them with ones relevant to your paper.Same people!
 %\ssindex{FOOBAR!conference!ADASS 2019}
 %\ssindex{FOOBAR!organisations!ASP}
 
@@ -92,136 +119,68 @@ modified to reflect the specific ADASS requirements.
 %\ooindex{FOOBAR, ascl:1101.010}
 
 
-\section{The Template}
-To fill in this template, make sure that you read and follow the ASPCS Instructions for Authors and Editors available for download online. Further hints and tips for including graphics, tables, citations, and other formatting helps are available there. With this template, you should have received a copy of the specific ADASS manuscript instructions, and you should also read these.
+\section{Introduction}
 
-\subsection{The Author Checklist}
-The following checklist should be followed when writing a submission to a conference proceedings to be published by the ASP for ADASS. The references are to sections in the ADASS manuscript instructions.\footnote{Most URLs should be in a footnote like this one.  In this case, you can download the online material from \url{http://www.adass.org}.} 
+As of late 2026, the Keck Observatory Archive\footnote{\url {https://koa/ipac.caltech.edu}} curates 31,000+ nights of observations from 11 active instruments, 2 decommissioned instruments, and a guider camera. New observations are ingested on acquisition, and are subject to an 18-month period of exclusive use by the observer (12 months for time awarded by NASA). The archive contains 7 million public raw science files, and 6 million pipeline processed files.
 
+In the next three years, three new instruments at the W. M. Keck Observatory\footnote{\url {https://keckobservatory.org/}} will propel the holdings at the Keck Observatory Archive (KOA)from 150 TB into the  PB range. Figure 1a illustrates the anticipated growth for the three instruments: SCALES, LIGER and HISPEC. These new instruments will deliver data at faster cadences and create much larger files (up to 3 TB) than is the case now. The archive infrastructure, while adequate for ingestion for the current suite of instruments will be overwhelmed by the new additions.
+
+This paper summarizes the approaches that are being take to address challenges imposed by the new instruments. A detailed presentation of the work summarized here is available\footnote{\url {https://zenodo.org/records/22803185}}, as is a presentation dedicated to use of AI in KOA operations\footnote{\url{https://zenodo.org/records/22803509}}.
+
+Several components are in place and have been described elsewhere: 
 \begin{itemize}
-\checklistitemize
-
-\item References must all use BibTeX entries in a .bib file. No use of \verb"\bibitem"! (Even though some older ASP templates have them.) (See References.)
-\item All references must be cited in the text, usually using \verb"\citet" or \verb"\citep".  Do not use \verb"\cite". (See References.)
-\item No LaTeX warnings. Particularly, no overfull hboxes or unresolved references. (See LaTeX warnings and errors.)
-\item No use of \verb"\usepackage" except for \verb"\usepackage{asp2023}". (See LaTeX packages and commands.)
-\item No use of \verb"\renewcommand" or \verb"\renewenvironment". (See LaTeX packages and commands.)
-\item Arguments to \verb"\citep" etc., should use ADS type references where possible, fall back on <author><year> or something suitably unique if not. (See References.)
-\item References in the text are all generated automatically (using \verb"\citep" etc), not put in explicitly as ordinary text that just looks like a generated reference. (See References.)
-\item Definitely no LaTeX errors. (See LaTeX warnings and errors.)
-\item Paper is the right length. References don't spill over into one more page. (See Length of Paper.)
-\item Paper has an abstract. (See Length of Paper.)
-\item References are to things that actually exist and can be expected to continue to exist. Not papers ``in preparation'' or URLs for blog items. (See References.)
-\item Graphics files have to be .eps encapsulated Postscript format. Yes they do! Sorry, but they do. (See Figures.)
-\item Name all the files properly:- figures are <paper>\_f<n>.eps, eg O1-3\_f1.eps. Paper names use dashes not periods, O1-3.tex not O1.3.tex. Posters now use the same naming convention as oral papers, e.g.\ X3-21. (See File names and Paper IDs.)
-\item Figure captions should make sense if the figure is printed in monochrome - because it will be! (See Figures.)
-\item Figures are legible at the size ADASS Proceedings volumes are printed, which is quite small. (See Figures.)
-\item Copyright forms signed and filled out - don't use electronic signatures. (See Miscellany.)
-\item Author lists follow the correct format: comma separated, with an `and' for the final author. (See Authors and Affiliations.)
-\item The first author of the paper must be the person who presented the paper at the conference. (See Authors and Affiliations.)
-\item No repetition of affiliations - list each organisation once, with multiple e-mail addresses if you really must. (See Authors and Affiliations.)
-\item Running heads should fit in the same horizontal space as the text does, not pushing the page numbers over to the right. (See LaTeX warnings and errors.)
-\item Run through a spelling checker. (I know that can be tricky with LaTeX.) (See Content and Typesetting.)
-\item Proofread, or have the text proofread, to check for proper English usage. In particular, note that ``allows to'' is not conventional English, and English uses articles (`a',`an',`the') in places where other languages, particularly Eastern European languages, don't have them. (See Content and Typesetting.)
+    \item Real time ingestion of data to support current instruments \citep{2025ASPC..538..169B}; 
+    \item A  Data Access Portal gives observers immediate authenticated access to new data \citep{2025ASPC..541..324O}; and 
+    \item A query infrastructure based on Plotly-Dash and spatio-temporal R-tree indices that provide fast access to the entire archive \citep{2026arXiv260215057M}.
 \end{itemize}
 
-\section{Compiling}
-It is highly recommended that all figures be non-`eps' format, i.e., `png' or `jpg.'  For this case, compiling this article is done simply by using the command \texttt{pdflatex} at least twice on the command line from inside the same folder as the article LaTeX `.tex' file.  If there are references to `eps' image files, pdfLaTeX will not work, and the images should be converted to a non-`eps' type of image file format.
+This paper describes ingestion from the new instruments, an example of how automation makes operations more efficient, and the use of agentic AI in developing new user services.
 
-\section{Text}
-Sometimes you just need to have different styles of fonts.  \emph{Sometimes you just need to have different styles of fonts.} \textbf{Sometimes you just need to have different styles of fonts.}
+\section{Managing high volume, high cadence observing: Dedicated Data Transfer Node}
 
-Sometimes you just need to have different sizes of fonts.  {\small Sometimes you just need to have different sizes of fonts.} {\footnotesize Sometimes you just need to have different sizes of fonts.}  It would be very rare to require larger fonts within an ASP volume.
+The current ingestion mechanism has has been expanded with a Fast Data Transfer node - a term borrowed from the energy industry -  dedicated to ingesting data from the new instruments. It takes advantage of expertise gained at IPAC in development of such a node for the transfer of Gemini speckle data from Hawaii to IPAC.
 
-Do \emph{not} reduce the size of the main text font to try to squeeze more content into the paper. It will be restored by the editors and the paper will be rejected as too long.
+The hardware architecture is an HP machine running RHEL 9.6 with 24 cores (2.6 GHz), 263 GB RAM, solid-state disks, and a 40 Gbit/s bandwidth that is currently undergoing further performance upgrades. Using the Fast Data Transfer (FDT) protocol \footnote{\url{https://fast-data-transfer.github.io/under}} under Internet2. The system logs transfer errors and rigorously verifies completeness prior to database commits. 
 
-\section{Math}
-Sometimes authors include formulas inside the main text which should always be enclosed within \$ signs.  Look at the Pythagorean Formula $a^2 + b^2 = c^2$.
+\articlefiguretwo{Figure 1.png}{Figure 2.png}{ex_fig1}
+{  \emph{Left:} (a)The Anticipated Data Growth at KOA due to the commissioning of the SCALES, LIGER and HISPEC instruments  \emph{Right:} (b) The performance of the Data Transfer Node Compared with the current real-time ingestion system. Top frame: variation of ingestion times file size; bottom frame: variation of data data transfer rates with file size}
 
-Sometimes authors include formulas on their own lines.  This example uses the \verb"displaymath" environment which does not include an equation number.  To include an equation number, use the \verb"equation" environment.
-\begin{displaymath}
-c = \sqrt{a^2 + b^2} \qquad \textrm{Pythagorean Theorem}
-\end{displaymath}
+We have experimented with various modes of operation to understand the trade-offs between latencies  and transfer performance. These trade-offs are summarized in Figure 1b. At optimum performance, we can ingest a 30 GB files in 2 minutes, a x7 improvement over current performance.
 
-\section{Lists}
-\label{ex_lists}
-There are a lot of ways to make lists including itemized lists with bullets, for which you use  (\verb"\begin{itemize}"), numbered lists (\verb"\begin{enumerate}"), and description lists (\verb"\begin{description}").  This is an example of an itemized list.
+\section {Automated of Operations: Synchronization of Keywords }
 
-\subsection{Itemized Lists}
-Here is an itemized list:
+KOA has used Gemini AI to support automated the synchronization of its Keyword Git Repository with the KOA Oracle Database, replacing, error-prone manual SQL scripts. 
+
+The automated operational deployment pipeline consists of five key steps:
 \begin{itemize}
-\item Item 1
-\item Item 2
+\item Pull: Fetching schema and keyword definitions directly from Git.
+\item Compare: Identifying live structural differences between Git and the database.
+\item Plan: Building a deterministic database migration path.
+\item Dry Run: Simulating execution to test and confirm safety.
+\item Deploy: Applying updates directly to the live production data dictionary.
+
 \end{itemize}
 
+\section{Natural Language Queries: Exploring Agentic AI}
 
-\section{Table}
-Here is an example table that has three colums with various justification and row spacing.
+A significant modernization effort at KOA involves the exploration of agentic AI through "KOkuA," (Hawaiian for "assistant"), a tool  enabling natural language queries to KOA (e.g., asking for specific spectra from certain years). KOkuA translates these natural language questions into valid Astronomical Data Query Language (ADQL).
 
-\begin{table}[!ht]
-\caption{Tables in \LaTeXe}
-\smallskip
-\begin{center}
-{\small
-\begin{tabular}{llc}  % l = left, c = centered
-\tableline
-\noalign{\smallskip}
-First Column & Second Column & Third Column:\\
-\noalign{\smallskip}
-\tableline
-\noalign{\smallskip}
-First Row, First Column & First Row, Second Column & First Row, Third Column \\
-Second Row, First Column & Second Row, Second Column & Second Row, Third Column \\
-Third Row, First Column & Third Row, Second Column & Third Row, Third Column \\
-\noalign{\smallskip}
-\tableline % Sometimes you just need a line between table rows
-\noalign{\smallskip}
-Fourth Row, First Column & ~ & Fourth Row, Third Column \\ % Sometimes you have empty cells
-\noalign{\smallskip} % Sometimes you just need space between table rows
-Fifth Row First Column & Fifth Row, Second Column & Fifth Row, Third Column\\ % No \\ if the last row
-\noalign{\smallskip}
-\tableline\
-\end{tabular}
-}
-\end{center}
-\end{table}
-\noindent These tables can get a little messy, but this format is the most common.
+KOKuA is underpinned by the NExScI TAP server\footnote{\url {https://caltech-ipac.github.io/nexsciTAP/}} . It validates schema constraints and astronomical coordinate targets before executing data retrieval operations. To eliminate hallucinations and structural failures, it utilizes a strict 3-Layer Harness:
 
-\section{Images}
-For some figures, see Figures \ref{ex_fig1}- \ref{ex_fig3}.
+\begin{itemize}
+\item Engineering Harness: Enforces schema, protocol, and boundary conditions.
+\item Context Layer: Injects domain-specific metadata, telescope attributes, and astronomical conventions.
+\item Prompt Layer: Directs LLM generation toward exact ADQL execution.
+\end{itemize}
 
-These figures have been converted to the `png' image format.  Notice
-that the references to the figures do not need to include the file
-extension and that the pdfLaTeX compiler recognizes the non-`eps'
-image files.
+Once executed, the ecosystem presents users with full results as well direct links back to the KOA Data Discovery Service \footnote{\url{ https://koa.ipac.caltech.edu/apps/KOADiscoveryPage/}}. The service is planned for public release in 2027 as part of a redesign of the KOAwebpage.
 
- 
-\articlefigure[width=0.65\textwidth]{example.jpg}{ex_fig1}{Welcome to 1365.  Size adjusted to be a little smaller than full.}
-% It is possible to reduce the size of a figure among other changes (see the instructions).  Here is an example:
-% \articlefigure[width=.5\textwidth]{example_image}{ex_fig1_reduced}{Welcome to 1953 a little smaller.}
+\acknowledgements The Keck Observatory Archive (KOA) is a collaboration between
+the NASA Exoplanet Science Institute (NExScI) and the W. M. Keck Observatory (WMKO). NExScI is sponsored by NASA’s Exoplanet Exploration Program and operated by the California Institute of Technology in coordination with the Jet Propulsion Laboratory (JPL).
 
-\articlefiguretwo{example}{example}{ex_fig2}{Now there are two of them.  \emph{Left:} An image from long ago.  \emph{Right:} The same exact thing.}
-% There is a figure command allowing for three figures:
-% \articlefigurethree{example.eps}{example.eps}{example.eps}{ex_fig1_triple}{Now there are three of them.}
+The observatory was made possible by the generous financial support of the W. M. Keck Foundation. The authors wish to recognize and acknowledge the very significant cultural role and reverence that the summit of Mauna Kea has always had within the indigenous Hawaiian community. We are most fortunate to have the opportunity to conduct observations from this mountain.
 
-\articlefigurefour{example}{example}{example}{example}{ex_fig3}{Now four of them?}
 
-\clearpage % To force this stuff to happen by this point in the text, otherwise these will probably end up after the references.
-
-There are also the landscape versions \verb"\articlelandscapefigure" and \\
-\verb"\articlelandscapefiguretwo" which are further described in the instructions.
-
-\section{References}
-References must be provided in BibTeX format, in a .bib file, and should usually be referenced using \verb"\citet" or \verb"\citep". The file example.bib supplied with this template is taken from an ADASS 2015 paper, and includes references to previous ADASS proceedings 
-\citep[such as][]{1999ASPC..172..487P} and to papers in what was then the current 2015 proceedings (e.g.\ \citet{O11-4_adassxxv}). Note that the `TBD' entries that appear for papers in the current proceedings will be dealt with by the ADASS editors when the final volume is produced. The example .bib file has a large number of references unused by this template file; such unused references have been left in as an example, but should be removed before a paper is submitted.
-
-\section{Conference Photographs}
-
-At the end of this template you may find a commented line with the bookpartphoto where the editors could decided to add a conference photo,
-might there be enough room at the end of your paper. Leave this comment in, do not supply your own photos in this paper but contact the editors
-if you have some interesting shots.
-
-\acknowledgements The ASP would like to thank the dedicated researchers who are publishing with the ASP.  It will make things a lot easier if you keep this text on the same line as the \verb"\acknowledgements" command. Place it just before the bibliography. It's optional of course.
 
 
 \bibliography{P811}  % For BibTex
