@@ -3,7 +3,8 @@ name: PaperCheck
 # The ADASS PaperCheck ("make check"): PID and file names, packages, unprintable
 # characters, BibTeX references against citations, figures, author index and
 # running heads. It reads only the source files, so it needs no LaTeX build.
-# The signed copyright form is the one check left out (see below).
+# The signed copyright form is the one check left out (see below), and figures
+# may be in any format pdflatex reads, not only .eps (see ci/papercheck.py).
 
 on:
   pull_request:
@@ -40,7 +41,7 @@ jobs:
           form="copyrightForm_${{ matrix.pid }}_${author}.pdf"
           [ -f "$form" ] || cp copyrightform.pdf "$form"
 
-          if ! make check; then
+          if ! python3 -W ignore::SyntaxWarning ../../ci/papercheck.py "${{ matrix.pid }}" "$author"; then
             echo "::error file=papers/${{ matrix.pid }}/${{ matrix.pid }}.tex::PaperCheck reported problems for ${{ matrix.pid }}; the job log lists them"
             exit 1
           fi
