@@ -1,230 +1,251 @@
-% This is the ADASS_template.tex LaTeX file, 24 Oct 2025.
-% It is based on the ASP general author template file, but modified to reflect the specific
-% requirements of the ADASS proceedings.
-
-% This is the aspauthor.tex LaTeX file
-% Copyright 2021, Astronomical Society of the Pacific Conference Series
-% Revision:  29 November 2021
-
-% To compile, at the command line positioned at this folder, type:
-% pdflatex ADASS_template
-% pdflatex ADASS_template
-% This will create a file called ADASS_template.pdf
+% ADASS XXXVI (2026) Proceedings -- Tutorial T801
+% Based on the ADASS_template.tex LaTeX file, 24 Oct 2025.
 
 \documentclass[11pt,twoside]{article}
 
-% Do NOT use ANY packages other than asp2023. 
+% Do NOT use ANY packages other than asp2023.
 \usepackage{asp2023}
 
 \aspSuppressVolSlug
 \resetcounters
 
-% References must all use BibTeX entries in a .bibfile.
-% References must be cited in the text using \citet{} or \citep{}.
-% Do not use \cite{}.
-% See ManuscriptInstructions.pdf for more details
 \bibliographystyle{asp2021}
 
-% The ``markboth'' line sets up the running heads for the paper.
-% 1 author: "Surname"
-% 2 authors: "Surname1 and Surname2"
-% 3 authors: "Surname1, Surname2, and Surname3"
-% >3 authors: "Surname1 et al."
-% Replace ``Short Title'' with the actual paper title, shortened if necessary.
-% Use mixed case type for the shortened title
-% Ensure shortened title does not cause an overfull hbox LaTeX error
-% See ASPmanual2010.pdf 2.1.4  and ManuscriptInstructions.pdf for more details
-\markboth{Author1, Author2, and Author3}{Short Title}
+\markboth{Barrett}{An Introduction to Julia}
 
 \begin{document}
 
-\title{ADASS Author Template with Long Title}
+\title{An Introduction to the Julia Programming Language}
 
-% Note the position of the comma between the author name and the 
-% affiliation number.
-% Authors surnames should come after first names or initials, eg John Smith, or J. Smith.
-% Author names should be separated by commas.
-% The final author should be preceded by "and".
-% Affiliations should not be repeated across multiple \affil commands. If several
-% authors share an affiliation this should be in a single \affil which can then
-% be referenced for several author names. If only one affiliation, no footnotes are needed.
-% See ManuscriptInstructions.pdf and ASP's manual2010.pdf 3.1.4 for more details
-\author{Sample~Author1,$^1$ Sample~Author2,$^2$ and Sample~Author3$^2$}
-\affil{$^1$Institution Name, Institution City, State/Province, Country; \email{AuthorEmail@email.edu}}
-\affil{$^2$Institution Name, Institution City, State/Province, Country}
+\author{Paul~E.~Barrett}
+\affil{The George Washington University, Washington, DC, USA; \email{pebarrett@gwu.edu}}
 
 % This section is for ADS Processing.  There must be one line per author. paperauthor has 9 arguments.
-\paperauthor{Sample~Author1}{Author1Email@email.edu}{ORCID_Or_Blank}{Author1 Institution}{Author1 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author2}{Author2Email@email.edu}{ORCID_Or_Blank}{Author2 Institution}{Author2 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author3}{Author3Email@email.edu}{ORCID_Or_Blank}{Author3 Institution}{Author3 Department}{City}{State/Province}{Postal Code}{Country}
+\paperauthor{Paul~E.~Barrett}{pebarrett@gwu.edu}{}{The George Washington University}{Department of Physics}{Washington}{DC}{20052}{USA}
 
-% There should be one \aindex line (commented out) for each author. These are used to
-% build up the author index for the Proceedings. The surname must come first, followed by
-% initials. Note the use of ~ before each initial to control spacing.
-% The \author entries (see above) have surname last. These \aindex entries have
-% surname first.
-% The Aindex.py command willl create them for you after you have constructed the \author
-% The first entry should be the first author, for bold-facing the author index page-reference
-
-%\aindex{FistAuthor1,~S.~A.}
-%\aindex{Author2,~S.~B.}
-%\aindex{Author3,~S.}
-
+%\aindex{Barrett,~P.~E.}
 
 \begin{abstract}
-This is the ADASS 2025 author template file.  This is based on the
-Astronomical Society of the Pacific (ASP) 2021 template, but has been
-modified to reflect the specific ADASS requirements.
+The tutorial gave a brief overview of the high-performance scientific
+programming language Julia. It showed how Julia solves the ``two language
+problem'' by compiling command-line expressions directly to machine code. It
+touched on performing calculations using measurements (i.e., value-error
+pairs), units, symbolic manipulation, and GPU programming. It concluded by
+showing how the combination of multiple dispatch and abstract types results in
+concise, generic, and high-performance software. The tutorial assumed a basic
+knowledge of scientific programming.
 \end{abstract}
 
-% These lines show examples of subject index entries. At this stage these have to commented
-% out, and need to be on separate lines. Eventually, they will be automatically uncommented
-% and used to generate entries in the Subject Index at the end of the Proceedings volume.
-% Don't leave these in! - replace them with ones relevant to your paper.
-%\ssindex{FOOBAR!conference!ADASS 2019}
-%\ssindex{FOOBAR!organisations!ASP}
+%\ssindex{programming languages!Julia}
+%\ssindex{software!tutorials}
+%\ssindex{coordinates!world coordinate system}
+%\ssindex{FITS!WCS}
 
-% These lines show examples of ASCL index entries. At this stage these have to commented
-% out, and need to be on separate lines. Eventually, they will be automatically uncommented
-% and used to generate entries in the ASCL Index at the end of the Proceedings volume.
-% The ascl.py command will scan your paper on possible code names.
-% Don't leave these in! - replace them with ones relevant to your paper.
-%\ooindex{FOOBAR, ascl:1101.010}
+\section{Introduction}
 
+Thirty years ago, at ADASS VI in Charlottesville, \citet{1997ASPC..125...69H}
+hosted a Birds-of-a-Feather session that compared 21 interpreted languages
+and environments, among them Glish, IDL, IRAF, MATLAB, Perl, Python, and
+Tcl. They recommended Python as the primary language for astronomical data
+analysis because it was simple to learn yet powerful, well supported, and
+had FORTRAN-like arrays. Good performance, however, required that the array
+library be written in C. Scientific Python therefore inherited the
+\emph{two-language problem}: an interpreted language for interactive use
+and a compiled language for performance.
 
-\section{The Template}
-To fill in this template, make sure that you read and follow the ASPCS Instructions for Authors and Editors available for download online. Further hints and tips for including graphics, tables, citations, and other formatting helps are available there. With this template, you should have received a copy of the specific ADASS manuscript instructions, and you should also read these.
+Julia was conceived at MIT in 2009 to remove that problem, and version~1.0
+was released in August 2018 \citep{2017SIAMR..59...65B}. It is an open-source,
+dynamic language whose code is compiled on the fly to native machine code.
+Julia programs are concise, composable, and fast, and they remain easy to
+maintain. This tutorial, presented at ADASS XXXVI, introduces the language
+to astronomers who are already familiar with Python. It is delivered as an
+interactive Pluto notebook in which participants fill in empty cells. The
+notebook and supporting material are available from the tutorial
+repository.\footnote{\url{https://github.com/barrettp/ADASS-36}} The
+tutorial has two parts: a short survey of Julia's capabilities
+(Section~\ref{sec:tour}) and a hands-on implementation of a cartographic
+projection (Section~\ref{sec:wcs}).
 
-\subsection{The Author Checklist}
-The following checklist should be followed when writing a submission to a conference proceedings to be published by the ASP for ADASS. The references are to sections in the ADASS manuscript instructions.\footnote{Most URLs should be in a footnote like this one.  In this case, you can download the online material from \url{http://www.adass.org}.} 
+\section{A Brief Tour of Julia}
+\label{sec:tour}
 
-\begin{itemize}
-\checklistitemize
+The first part of the tutorial starts the Julia REPL with
+\texttt{julia -{}-threads=auto} and evaluates a few simple expressions.
+Each expression is compiled the first time it is called, cached, and then
+executed; there is no separate build step. Packages are added with the
+built-in package manager. 
 
-\item References must all use BibTeX entries in a .bib file. No use of \verb"\bibitem"! (Even though some older ASP templates have them.) (See References.)
-\item All references must be cited in the text, usually using \verb"\citet" or \verb"\citep".  Do not use \verb"\cite". (See References.)
-\item No LaTeX warnings. Particularly, no overfull hboxes or unresolved references. (See LaTeX warnings and errors.)
-\item No use of \verb"\usepackage" except for \verb"\usepackage{asp2023}". (See LaTeX packages and commands.)
-\item No use of \verb"\renewcommand" or \verb"\renewenvironment". (See LaTeX packages and commands.)
-\item Arguments to \verb"\citep" etc., should use ADS type references where possible, fall back on <author><year> or something suitably unique if not. (See References.)
-\item References in the text are all generated automatically (using \verb"\citep" etc), not put in explicitly as ordinary text that just looks like a generated reference. (See References.)
-\item Definitely no LaTeX errors. (See LaTeX warnings and errors.)
-\item Paper is the right length. References don't spill over into one more page. (See Length of Paper.)
-\item Paper has an abstract. (See Length of Paper.)
-\item References are to things that actually exist and can be expected to continue to exist. Not papers ``in preparation'' or URLs for blog items. (See References.)
-\item Graphics files have to be .eps encapsulated Postscript format. Yes they do! Sorry, but they do. (See Figures.)
-\item Name all the files properly:- figures are <paper>\_f<n>.eps, eg O1-3\_f1.eps. Paper names use dashes not periods, O1-3.tex not O1.3.tex. Posters now use the same naming convention as oral papers, e.g.\ X3-21. (See File names and Paper IDs.)
-\item Figure captions should make sense if the figure is printed in monochrome - because it will be! (See Figures.)
-\item Figures are legible at the size ADASS Proceedings volumes are printed, which is quite small. (See Figures.)
-\item Copyright forms signed and filled out - don't use electronic signatures. (See Miscellany.)
-\item Author lists follow the correct format: comma separated, with an `and' for the final author. (See Authors and Affiliations.)
-\item The first author of the paper must be the person who presented the paper at the conference. (See Authors and Affiliations.)
-\item No repetition of affiliations - list each organisation once, with multiple e-mail addresses if you really must. (See Authors and Affiliations.)
-\item Running heads should fit in the same horizontal space as the text does, not pushing the page numbers over to the right. (See LaTeX warnings and errors.)
-\item Run through a spelling checker. (I know that can be tricky with LaTeX.) (See Content and Typesetting.)
-\item Proofread, or have the text proofread, to check for proper English usage. In particular, note that ``allows to'' is not conventional English, and English uses articles (`a',`an',`the') in places where other languages, particularly Eastern European languages, don't have them. (See Content and Typesetting.)
-\end{itemize}
+\textbf{Uncertainties, units, and Unicode.} The \texttt{Measurements.jl}
+package \citep{2016arXiv161008716G} attaches uncertainties to numbers and
+propagates them through calculations. The \texttt{Unitful.jl} package
+attaches physical units. Because Julia accepts Unicode identifiers and
+operators (entered with \LaTeX\ abbreviations followed by the tab key),
+code can match the notation of a printed paper. The expression
+\texttt{(32 $\pm$ 0.1)u"m/s" * (9.8 $\pm$ 0.3)u"s"} returns a length in
+metres together with its propagated uncertainty. The two packages were
+developed independently, yet they compose without modification.
 
-\section{Compiling}
-It is highly recommended that all figures be non-`eps' format, i.e., `png' or `jpg.'  For this case, compiling this article is done simply by using the command \texttt{pdflatex} at least twice on the command line from inside the same folder as the article LaTeX `.tex' file.  If there are references to `eps' image files, pdfLaTeX will not work, and the images should be converted to a non-`eps' type of image file format.
+\textbf{Broadcasting.} A dot placed before an operator, or after the name
+of a function, applies it element by element, so \texttt{f.(A,~B)} evaluates a scalar function
+\texttt{f(a, b)} over arrays \texttt{A} and \texttt{B} in a single fused
+loop. No vectorized version of \texttt{f} is needed. In contrast to NumPy,
+the plain operator \texttt{*} denotes matrix multiplication.
 
-\section{Text}
-Sometimes you just need to have different styles of fonts.  \emph{Sometimes you just need to have different styles of fonts.} \textbf{Sometimes you just need to have different styles of fonts.}
+\textbf{Symbolic mathematics.} Using \texttt{Symbolics.jl}
+\citep{2022ACMCA..55...92G}, participants define the three rotation matrices
+$R_x(\theta)$, $R_y(\theta)$, and $R_z(\theta)$ as one-line functions,
+declare the precession angles $z$, $\theta$, and $\zeta$ of
+\citet{1977A&A....58....1L} as symbolic variables, and evaluate
+$R_z(-z)\,R_y(\theta)\,R_z(-\zeta)$ to obtain the analytical precession
+matrix. The same functions return a numerical matrix when they are given
+numbers.
 
-Sometimes you just need to have different sizes of fonts.  {\small Sometimes you just need to have different sizes of fonts.} {\footnotesize Sometimes you just need to have different sizes of fonts.}  It would be very rare to require larger fonts within an ASP volume.
+\textbf{GPU programming.} With the package for the local GPU vendor
+(\texttt{CUDA}, \texttt{AMDGPU}, \texttt{oneAPI}, or \texttt{Metal}),
+arrays are moved to the device, combined with the same broadcast syntax
+used on the CPU, and copied back \citep{2019ITPDS..30..827B}. Functions
+written for the CPU also run on the GPU, without any C or C++.
 
-Do \emph{not} reduce the size of the main text font to try to squeeze more content into the paper. It will be restored by the editors and the paper will be rejected as too long.
+\section{Multiple Dispatch}
 
-\section{Math}
-Sometimes authors include formulas inside the main text which should always be enclosed within \$ signs.  Look at the Pythagorean Formula $a^2 + b^2 = c^2$.
+A function in Julia is a collection of \emph{methods}, each for a
+different number and type of arguments. Object-oriented languages such as
+Python use \emph{single dispatch}: the method is chosen from the type of
+the first argument only. Julia uses \emph{multiple dispatch}: the method is
+chosen from the types of all arguments. For example, to integrate a new
+type \texttt{Float256} with the built-in \texttt{Float64}, one defines
+\texttt{+(x::Float256, y::Float64)} and \texttt{+(x::Float64, y::Float256)},
+and the correct method is called whatever the order of the operands.
+Combined with Julia's type hierarchy, multiple dispatch shrinks the
+code base and improves performance.
 
-Sometimes authors include formulas on their own lines.  This example uses the \verb"displaymath" environment which does not include an equation number.  To include an equation number, use the \verb"equation" environment.
-\begin{displaymath}
-c = \sqrt{a^2 + b^2} \qquad \textrm{Pythagorean Theorem}
-\end{displaymath}
+\section{Hands-on Example: a Cartographic Projection}
+\label{sec:wcs}
 
-\section{Lists}
-\label{ex_lists}
-There are a lot of ways to make lists including itemized lists with bullets, for which you use  (\verb"\begin{itemize}"), numbered lists (\verb"\begin{enumerate}"), and description lists (\verb"\begin{description}").  This is an example of an itemized list.
+\subsection{The World Coordinate System}
 
-\subsection{Itemized Lists}
-Here is an itemized list:
-\begin{itemize}
-\item Item 1
-\item Item 2
-\end{itemize}
-
-
-\section{Table}
-Here is an example table that has three colums with various justification and row spacing.
-
-\begin{table}[!ht]
-\caption{Tables in \LaTeXe}
-\smallskip
+The FITS World Coordinate System (WCS) transforms pixel coordinates to
+celestial coordinates in three steps \citep{2002A&A...395.1061G,
+2002A&A...395.1077C}: an affine transformation of pixel coordinates, a
+cartographic projection from the plane to the native sphere, and a
+spherical rotation to celestial coordinates. Because each step feeds the
+next, the steps should compose easily. Instead of nesting function calls,
+Julia offers the pipe operator and the mathematical composition operator:
 \begin{center}
-{\small
-\begin{tabular}{llc}  % l = left, c = centered
-\tableline
-\noalign{\smallskip}
-First Column & Second Column & Third Column:\\
-\noalign{\smallskip}
-\tableline
-\noalign{\smallskip}
-First Row, First Column & First Row, Second Column & First Row, Third Column \\
-Second Row, First Column & Second Row, Second Column & Second Row, Third Column \\
-Third Row, First Column & Third Row, Second Column & Third Row, Third Column \\
-\noalign{\smallskip}
-\tableline % Sometimes you just need a line between table rows
-\noalign{\smallskip}
-Fourth Row, First Column & ~ & Fourth Row, Third Column \\ % Sometimes you have empty cells
-\noalign{\smallskip} % Sometimes you just need space between table rows
-Fifth Row First Column & Fifth Row, Second Column & Fifth Row, Third Column\\ % No \\ if the last row
-\noalign{\smallskip}
-\tableline\
-\end{tabular}
-}
+\texttt{pixel |> affine |> deproject |> rotate}\quad or\\[2pt]
+\texttt{(rotate} $\circ$ \texttt{deproject} $\circ$ \texttt{affine)(pixel)}.
 \end{center}
-\end{table}
-\noindent These tables can get a little messy, but this format is the most common.
 
-\section{Images}
-For some figures, see Figures \ref{ex_fig1}- \ref{ex_fig3}.
+\citet{2002A&A...395.1077C} define 26 projections, each with a forward
+(sphere to plane) and a reverse (plane to sphere) algorithm and each
+identified by a three-letter code such as \texttt{AZP} or \texttt{TAN}.
+In C, the 52 algorithms are typically selected by a \texttt{switch}
+statement, which must be edited and recompiled whenever a projection is
+added. In Python, each projection is a class looked up in a dictionary.
+The tutorial shows how Julia handles this with types and dispatch.
 
-These figures have been converted to the `png' image format.  Notice
-that the references to the figures do not need to include the file
-extension and that the pdfLaTeX compiler recognizes the non-`eps'
-image files.
+\subsection{The Azimuthal Projection}
 
- 
-\articlefigure[width=0.65\textwidth]{example.jpg}{ex_fig1}{Welcome to 1365.  Size adjusted to be a little smaller than full.}
-% It is possible to reduce the size of a figure among other changes (see the instructions).  Here is an example:
-% \articlefigure[width=.5\textwidth]{example_image}{ex_fig1_reduced}{Welcome to 1953 a little smaller.}
+Participants implement the zenithal perspective projection (\texttt{AZP}),
+which has two parameters: $\mu$, the distance of the point of projection
+from the centre of the sphere in spherical radii, and $\gamma$, the tilt
+of the plane of projection. The forward projection from native spherical
+coordinates $(\phi, \theta)$ is \citep[Eqs.~20--22]{2002A&A...395.1077C}
+\begin{displaymath}
+x = R_\theta \sin\phi, \qquad
+y = -R_\theta \sec\gamma \cos\phi, \qquad
+R_\theta = \frac{180^\circ}{\pi}\,
+           \frac{(\mu + 1)\cos\theta}
+                {(\mu + \sin\theta) + \cos\theta\cos\phi\tan\gamma}.
+\end{displaymath}
+The reverse projection (Eqs.~23--28 of the same paper) recovers $\phi$
+with a two-argument arctangent and $\theta$ from two candidate roots. The
+notebook keeps the root that lies within $\pm90^\circ$, or the one closer
+to $90^\circ$ if both are valid.
 
-\articlefiguretwo{example}{example}{ex_fig2}{Now there are two of them.  \emph{Left:} An image from long ago.  \emph{Right:} The same exact thing.}
-% There is a figure command allowing for three figures:
-% \articlefigurethree{example.eps}{example.eps}{example.eps}{ex_fig1_triple}{Now there are three of them.}
+The implementation proceeds in steps, each in a single notebook cell that
+participants revise. They first define a \texttt{struct} holding $\mu$ and
+$\gamma$, and then add the two projections as \emph{functors}, that is,
+methods that make an instance of a type callable. The arguments are first
+typed as \texttt{Float64}. This works, but an \texttt{Int64} or
+\texttt{Float32} argument then raises a \texttt{MethodError}. Rather than
+copying each method for every combination of argument types, the fields and arguments are declared with the
+\emph{abstract type} \texttt{AbstractFloat}, and, for best performance, the
+struct is made parametric in its field type (see the listing below). One generic method now serves \texttt{Float16},
+\texttt{Float32}, \texttt{Float64}, \texttt{BigFloat}, and any other
+subtype, and Julia compiles and caches a specialized version for each
+concrete type it encounters.
 
-\articlefigurefour{example}{example}{example}{example}{ex_fig3}{Now four of them?}
+Next, the abstract type \texttt{AbstractProjection} is introduced. It is
+the parent of \texttt{Azimuthal} and, eventually, of \texttt{Gnomonic},
+\texttt{Conic}, \texttt{Orthographic}, and the other projections. Any
+function that takes an \texttt{AbstractProjection} argument then accepts
+all 26 projections and nothing else. Finally, the wrapper types
+\texttt{project} and \texttt{deproject} each hold a projection, and an
+instance of either is a function that can be placed in a composition.
+The forward half of the code follows, with the notebook's Greek
+identifiers spelled out.
+{\small
+\begin{verbatim}
+abstract type AbstractProjection end
 
-\clearpage % To force this stuff to happen by this point in the text, otherwise these will probably end up after the references.
+struct Azimuthal{T<:AbstractFloat} <: AbstractProjection
+    mu::T
+    gamma::T
+end
 
-There are also the landscape versions \verb"\articlelandscapefigure" and \\
-\verb"\articlelandscapefiguretwo" which are further described in the instructions.
+struct project{T<:AbstractProjection};   projection::T end
+struct deproject{T<:AbstractProjection}; projection::T end
 
-\section{References}
-References must be provided in BibTeX format, in a .bib file, and should usually be referenced using \verb"\citet" or \verb"\citep". The file example.bib supplied with this template is taken from an ADASS 2015 paper, and includes references to previous ADASS proceedings 
-\citep[such as][]{1999ASPC..172..487P} and to papers in what was then the current 2015 proceedings (e.g.\ \citet{O11-4_adassxxv}). Note that the `TBD' entries that appear for papers in the current proceedings will be dealt with by the ADASS editors when the final volume is produced. The example .bib file has a large number of references unused by this template file; such unused references have been left in as an example, but should be removed before a paper is submitted.
+function (t::project{<:Azimuthal})(phi::AbstractFloat,
+                                   theta::AbstractFloat)
+    p = t.projection
+    R = (180/pi)*(p.mu + 1)*cosd(theta) /
+        ((p.mu + sind(theta)) + cosd(theta)*cosd(phi)*tand(p.gamma))
+    return (x = R*sind(phi), y = -R*cosd(phi)/cosd(p.gamma))
+end
 
-\section{Conference Photographs}
+const PROJECTIONS = Dict("AZP" => Azimuthal, Azimuthal => "AZP")
+\end{verbatim}
+}
+\noindent For a projection \texttt{azp = Azimuthal(0.0, 0.0)}, arrays of
+coordinates are handled with the dot syntax, as in
+\texttt{project(azp).(phis, thetas)}. The final line of the listing maps
+the FITS keyword to the type and back. Because of this dictionary, the
+\texttt{WorldCoordinates.jl} package needs no knowledge of the FITS WCS or
+ASDF GWCS keyword conventions; reading and writing those is left to the
+file-format packages. A new projection can be added at any time, without
+editing or recompiling existing code: one defines a new subtype and its
+two functors, and dispatch does the rest.
 
-At the end of this template you may find a commented line with the bookpartphoto where the editors could decided to add a conference photo,
-might there be enough room at the end of your paper. Leave this comment in, do not supply your own photos in this paper but contact the editors
-if you have some interesting shots.
+In all, the forward and reverse \texttt{AZP} projections, together with
+the supporting types and dictionary, take 36 lines of code. They work
+with any floating-point type and run at the speed of compiled C. The same
+design underlies the \texttt{WorldCoordinates.jl} package, which
+implements a superset of the WCSLIB transformations, including spline
+distortions and ASDF-compatible frames, in about 2\,950 source lines,
+compared with about 23\,000 for WCSLIB.
 
-\acknowledgements The ASP would like to thank the dedicated researchers who are publishing with the ASP.  It will make things a lot easier if you keep this text on the same line as the \verb"\acknowledgements" command. Place it just before the bibliography. It's optional of course.
+%\ooindex{WCSLIB, ascl:1108.003}
 
+\section{Summary}
 
-\bibliography{T801}  % For BibTex
+The tutorial shows that Julia has a built-in package manager, understands
+Unicode, is concise and therefore productive, and has packages that
+compose without modification. It can perform symbolic mathematics and GPU
+computation without resorting to C or C++. Above all, it combines multiple
+dispatch with a hierarchy of abstract types, so that an algorithm is
+written once and applies to every suitable type.
+
+The JuliaAstro project (\url{https://github.com/JuliaAstro}) is intended to
+support the development of the Julia programming language for astronomy. It
+contains numerous packages that support and enable astronomical data
+analysis and simulation, such as \texttt{ASDF.jl}, \texttt{AURIS.jl},
+\texttt{FITSFiles.jl}, \texttt{SOFA.jl}, and \texttt{SpectralFitting.jl}.
+The Pluto notebook for this tutorial is available at
+\url{https://github.com/barrettp/ADASS-36}.
+
+\bibliography{T801}
 
 % if we have space left, we might add a conference photograph here. Leave commented for now.
 % \bookpartphoto[width=1.0\textwidth]{foobar.eps}{FooBar Photo (Photo: Any Photographer)}
