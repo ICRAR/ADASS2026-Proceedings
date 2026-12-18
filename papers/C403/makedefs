@@ -2,6 +2,6 @@
 P = C403
 V = 1
 A = Borra
-E = you@example.edu
+E = sagar.borra@dzastro.de
 # your figures, named C403_f1.eps, C403_f2.png, ...
 FIGS = $(filter-out C403_inc.tex,$(wildcard C403_*))
