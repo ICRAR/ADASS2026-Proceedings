@@ -2,6 +2,6 @@
 P = C104
 V = 1
 A = Danehkar
-E = you@example.edu
+E = adanehkar@usra.edu
 # your figures, named C104_f1.eps, C104_f2.png, ...
-FIGS = $(filter-out C104_inc.tex,$(wildcard C104_*))
+FIGS = fig1_AstroAKD.eps
