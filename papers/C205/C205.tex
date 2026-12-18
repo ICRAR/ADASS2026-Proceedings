@@ -34,11 +34,11 @@
 % Use mixed case type for the shortened title
 % Ensure shortened title does not cause an overfull hbox LaTeX error
 % See ASPmanual2010.pdf 2.1.4  and ManuscriptInstructions.pdf for more details
-\markboth{Author1, Author2, and Author3}{Short Title}
+\markboth{Tan et al.}{TransformerRIM}
 
 \begin{document}
 
-\title{ADASS Author Template with Long Title}
+\title{TransformerRIM: A Data-Driven Transformer-based Radio Interferometric Imager with Uncertainty Quantification}
 
 % Note the position of the comma between the author name and the 
 % affiliation number.
@@ -49,14 +49,37 @@
 % authors share an affiliation this should be in a single \affil which can then
 % be referenced for several author names. If only one affiliation, no footnotes are needed.
 % See ManuscriptInstructions.pdf and ASP's manual2010.pdf 3.1.4 for more details
-\author{Sample~Author1,$^1$ Sample~Author2,$^2$ and Sample~Author3$^2$}
-\affil{$^1$Institution Name, Institution City, State/Province, Country; \email{AuthorEmail@email.edu}}
-\affil{$^2$Institution Name, Institution City, State/Province, Country}
+\author{Qitong Anabel Tan,$^{1,2,3}$ Julie Hlavacek-Larrondo,$^{1,2}$ Sarath Chandar,$^{2,4,5}$ David Heurtel-Depeiges,$^{2,4}$ Charles-Antoine Parent,$^{1,3,2,6}$ Michael J. Yantovski-Barth,$^{1,3,2,7}$ Alexandre Adam,$^{8,1,3,2}$ Reinout J. van Weeren,$^9$ Marie-Lou Gendron-Marsolais,$^6$ Carter Rhea,$^{10}$ Toby Brown,$^{11,12}$ Mathieu Marquis,$^{1,3,2}$ Lawrence Rudnick,$^{13}$ and Kristine Spekkens$^{14}$
+\affil{$^1$Université de Montréal, Montréal, QC, Canada; \email{anabel.tan@outlook.com}}
+\affil{$^2$Mila - Quebec Artificial Intelligence Institute, Montréal, QC, Canada}
+\affil{$^3$Ciela Institute, Montréal, QC, Canada}
+\affil{$^4$Polytechnique Montréal, Montréal, QC, Canada}
+\affil{$^5$Canada CIFAR AI Chair, Montréal, QC, Canada}
+\affil{$^6$Université Laval, Québec, QC, Canada}
+\affil{$^7$University of Oxford, Oxford, UK}
+\affil{$^8$Flatiron Institute, New York, NY, USA}
+\affil{$^9$Leiden University, Leiden, The Netherlands}
+\affil{$^{10}$Dragonfly Focused Research Organization, Santa Fe, NM, USA}
+\affil{$^{11}$Deutsches Zentrum für Astrophysik, Görlitz, Saxony, Germany}
+\affil{$^{12}$University of Victoria, Victoria, BC, Canada}
+\affil{$^{13}$Minnesota Institute for Astrophysics, Minneapolis, MN, USA}
+\affil{$^{14}$Queen's University, Kingston, ON, Canada}}
 
 % This section is for ADS Processing.  There must be one line per author. paperauthor has 9 arguments.
-\paperauthor{Sample~Author1}{Author1Email@email.edu}{ORCID_Or_Blank}{Author1 Institution}{Author1 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author2}{Author2Email@email.edu}{ORCID_Or_Blank}{Author2 Institution}{Author2 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author3}{Author3Email@email.edu}{ORCID_Or_Blank}{Author3 Institution}{Author3 Department}{City}{State/Province}{Postal Code}{Country}
+\paperauthor{Qitong Anabel Tan}{qitong.anabel.tan@umontreal.ca}{0009-0000-1878-2061}{Université de Montréal}{Department of Physics}{Montréal}{QC}{H2V 0B3}{Canada}
+\paperauthor{Julie Hlavacek-Larrondo}{j.larrondo@umontreal.ca}{0000-0001-7271-7340}{Université de Montréal}{Department of Physics}{Montréal}{QC}{H2V 0B3}{Canada}
+\paperauthor{Sarath Chandar}{sarath.chandar@mila.quebec}{}{Mila - Quebec Artificial Intelligence Institute}{Chandar Research Lab}{Montréal}{QC}{H2S 3H1}{Canada}
+\paperauthor{David Heurtel-Depeiges}{david.heurtel-depeiges@mila.quebec}{}{Mila - Quebec Artificial Intelligence Institute}{Chandar Research Lab}{Montréal}{QC}{H2S 3H1}{Canada}
+\paperauthor{Charles-Antoine Parent}{charles-antoine.parent@umontreal.ca}{}{Université de Montréal}{Department of Physics}{Montréal}{QC}{H2V 0B3}{Canada}
+\paperauthor{Michael J. Yantovski-Barth}{michael.barth@umontreal.ca}{}{Université de Montréal}{Department of Physics}{Montréal}{QC}{H2V 0B3}{Canada}
+\paperauthor{Alexandre Adam}{alexandre.adam@umontreal.ca}{}{Flatiron Institute}{Center for Computational Astrophysics}{New York}{NY}{10010}{USA}
+\paperauthor{Reinout J. van Weeren}{rvweeren@strw.leidenuniv.nl}{}{Leiden University}{Leiden Observatory}{Leiden}{}{2300 RA}{The Netherlands}
+\paperauthor{Marie-Lou Gendron-Marsolais}{marie-lou.gendron-marsolais@phy.ulaval.ca}{}{Université Laval}{Département de physique, de génie physique et d’optique}{Québec}{QC}{G1V 0A6}{Canada}
+\paperauthor{Carter Rhea}{carterrhea93@proton.me}{}{Dragonfly Focused Research Organization}{}{Santa Fe}{NM}{87501}{USA}
+\paperauthor{Toby Brown}{tobias.brown@dzastro.de}{}{Deutsches Zentrum für Astrophysik}{}{Görlitz}{Saxony}{02826}{Germany}
+\paperauthor{Mathieu Marquis}{mathieu.marquis@umontreal.ca}{}{Université de Montréal}{Department of Physics}{Montréal}{QC}{H2V 0B3}{Canada}
+\paperauthor{Lawrence Rudnick}{larry@umn.edu}{}{Minnesota Institute for Astrophysics, University of Minnesota}{School of Physics and Astronomy}{Minneapolis}{MN}{55455}{USA}
+\paperauthor{Kristine Spekkens}{kristine.spekkens@queensu.ca}{}{Queen's University}{Department of Physics, Engineering Physics and Astronomy}{Kingston}{ON}{K7L 3N6}{Canada}
 
 % There should be one \aindex line (commented out) for each author. These are used to
 % build up the author index for the Proceedings. The surname must come first, followed by
@@ -66,23 +89,31 @@
 % The Aindex.py command willl create them for you after you have constructed the \author
 % The first entry should be the first author, for bold-facing the author index page-reference
 
-%\aindex{FistAuthor1,~S.~A.}
-%\aindex{Author2,~S.~B.}
-%\aindex{Author3,~S.}
-
+%\aindex{Tan,~Q.~A.}
+%\aindex{Hlavacek-Larrondo,~J.}
+%\aindex{Chandar,~S.}
+%\aindex{Heurtel-Depeiges,~D.}
+%\aindex{Parent,~C.-A.}
+%\aindex{Yantovski-Barth,~M.~J.}
+%\aindex{Adam,~A.}
+%\aindex{van Weeren,~R.~J.}
+%\aindex{Gendron-Marsolais,~M.-L.}
+%\aindex{Rhea,~C.}
+%\aindex{Brown,~T.}
+%\aindex{Marquis,~M.}
+%\aindex{Rudnick,~L.}
+%\aindex{Spekkens,~K.}
 
 \begin{abstract}
-This is the ADASS 2025 author template file.  This is based on the
-Astronomical Society of the Pacific (ASP) 2021 template, but has been
-modified to reflect the specific ADASS requirements.
+Radio interferometric imaging is a highly ill-posed inverse problem due to incomplete Fourier sampling, leading to significant challenges in achieving high image resolution and dynamic range while maintaining computational efficiency for next-generation telescopes such as the Square Kilometre Array Observatory (SKAO). We propose \texttt{TransformerRIM}, a scalable transformer-based imager that integrates physics-informed visibility constraints and uncertainty quantification. Trained on simulated LOFAR-based radio continuum datasets, \texttt{TransformerRIM} reconstructs images up to 8192$^2$ pixels over a 3.4-deg field of view, using a patch-based training strategy that reduces the dependence of memory requirements on the full image resolution. Inference using the trained \texttt{TransformerRIM} model takes only 15.20 sec on a single A100 GPU (averaged over 30 runs across ten simulated fields), \textasciitilde170 times faster than the standard imaging algorithm, CLEAN, while achieving a \textasciitilde150-fold improvement in dynamic range in an example. These results demonstrate the potential of \texttt{TransformerRIM} for scalable and reliable interferometric imaging with next-generation radio telescopes.
 \end{abstract}
 
 % These lines show examples of subject index entries. At this stage these have to commented
 % out, and need to be on separate lines. Eventually, they will be automatically uncommented
 % and used to generate entries in the Subject Index at the end of the Proceedings volume.
 % Don't leave these in! - replace them with ones relevant to your paper.
-%\ssindex{FOOBAR!conference!ADASS 2019}
-%\ssindex{FOOBAR!organisations!ASP}
+%\ssindex{algorithm!imaging}
+%\ssindex{techniques!machine learning}
 
 % These lines show examples of ASCL index entries. At this stage these have to commented
 % out, and need to be on separate lines. Eventually, they will be automatically uncommented
@@ -91,138 +122,41 @@ modified to reflect the specific ADASS requirements.
 % Don't leave these in! - replace them with ones relevant to your paper.
 %\ooindex{FOOBAR, ascl:1101.010}
 
+\section{Introduction}
 
-\section{The Template}
-To fill in this template, make sure that you read and follow the ASPCS Instructions for Authors and Editors available for download online. Further hints and tips for including graphics, tables, citations, and other formatting helps are available there. With this template, you should have received a copy of the specific ADASS manuscript instructions, and you should also read these.
+Radio observations of extended sources are essential to understand physical processes in the intracluster medium \citep{fabian_2012}. However, resolving faint extended emission alongside bright compact structures requires high-dynamic-range imaging \citep{gendron-marsolais_2020}, whereas next-generation telescopes such as the Square Kilometre Array Observatory (SKAO) introduce significant computational challenges due to high data throughput \citep{src}. Reconstructing the sky brightness distribution (SBD) from incomplete and noisy visibility measurements is an ill-posed inverse problem. Traditional methods, such as CLEAN and its variants \citep{hogbom_1974,cornwell_2008a}, struggle to recover faint diffuse emission across a wide range of spatial scales. Alternative approaches based on Maximum Entropy Methods \citep{skilling_1984}, compressed sensing \citep{carrillo_2014}, and machine learning (ML; \citet{r2d2}), offer promising solutions, but remain challenged by computational efficiency and reliable uncertainty quantification. Therefore, we propose \texttt{TransformerRIM}, a Shifted-window (Swin) Transformer-based Radio Interferometric iMager.
 
-\subsection{The Author Checklist}
-The following checklist should be followed when writing a submission to a conference proceedings to be published by the ASP for ADASS. The references are to sections in the ADASS manuscript instructions.\footnote{Most URLs should be in a footnote like this one.  In this case, you can download the online material from \url{http://www.adass.org}.} 
+\section{Methodology}
 
-\begin{itemize}
-\checklistitemize
+The methodology of \texttt{TransformerRIM} is shown in Figure \ref{methodology}.
+\articlefigure[width=.9\textwidth]{C205_f1.eps}{methodology}{\texttt{TransformerRIM}, from simulated data generation and ML-based deconvolution to multi-resolution reconstruction and uncertainty quantification.}
 
-\item References must all use BibTeX entries in a .bib file. No use of \verb"\bibitem"! (Even though some older ASP templates have them.) (See References.)
-\item All references must be cited in the text, usually using \verb"\citet" or \verb"\citep".  Do not use \verb"\cite". (See References.)
-\item No LaTeX warnings. Particularly, no overfull hboxes or unresolved references. (See LaTeX warnings and errors.)
-\item No use of \verb"\usepackage" except for \verb"\usepackage{asp2023}". (See LaTeX packages and commands.)
-\item No use of \verb"\renewcommand" or \verb"\renewenvironment". (See LaTeX packages and commands.)
-\item Arguments to \verb"\citep" etc., should use ADS type references where possible, fall back on <author><year> or something suitably unique if not. (See References.)
-\item References in the text are all generated automatically (using \verb"\citep" etc), not put in explicitly as ordinary text that just looks like a generated reference. (See References.)
-\item Definitely no LaTeX errors. (See LaTeX warnings and errors.)
-\item Paper is the right length. References don't spill over into one more page. (See Length of Paper.)
-\item Paper has an abstract. (See Length of Paper.)
-\item References are to things that actually exist and can be expected to continue to exist. Not papers ``in preparation'' or URLs for blog items. (See References.)
-\item Graphics files have to be .eps encapsulated Postscript format. Yes they do! Sorry, but they do. (See Figures.)
-\item Name all the files properly:- figures are <paper>\_f<n>.eps, eg O1-3\_f1.eps. Paper names use dashes not periods, O1-3.tex not O1.3.tex. Posters now use the same naming convention as oral papers, e.g.\ X3-21. (See File names and Paper IDs.)
-\item Figure captions should make sense if the figure is printed in monochrome - because it will be! (See Figures.)
-\item Figures are legible at the size ADASS Proceedings volumes are printed, which is quite small. (See Figures.)
-\item Copyright forms signed and filled out - don't use electronic signatures. (See Miscellany.)
-\item Author lists follow the correct format: comma separated, with an `and' for the final author. (See Authors and Affiliations.)
-\item The first author of the paper must be the person who presented the paper at the conference. (See Authors and Affiliations.)
-\item No repetition of affiliations - list each organisation once, with multiple e-mail addresses if you really must. (See Authors and Affiliations.)
-\item Running heads should fit in the same horizontal space as the text does, not pushing the page numbers over to the right. (See LaTeX warnings and errors.)
-\item Run through a spelling checker. (I know that can be tricky with LaTeX.) (See Content and Typesetting.)
-\item Proofread, or have the text proofread, to check for proper English usage. In particular, note that ``allows to'' is not conventional English, and English uses articles (`a',`an',`the') in places where other languages, particularly Eastern European languages, don't have them. (See Content and Typesetting.)
-\end{itemize}
+\textbf{Data.} To our knowledge, no publicly available observational datasets readily provide the combination of data products required for training ML-based radio interferometric imaging algorithms over large fields of view (FOVs). We therefore generate our own datasets using the SKAO simulator, \texttt{OSKAR} \citep{OSKAR1}, with sky models constructed from \texttt{PROBES} \citep{probes}, an optical dataset containing more than a thousand galaxies. High-resolution optical images are used to represent the continuous SBD before telescope sampling, allowing us to simulate interferometric observations without introducing CLEAN-based priors. We generate sky models with a 3.4-deg FOV and 1.5-arcsec pixel size, augmenting \texttt{PROBES} galaxies through randomised positions, rotations, brightness adjustments, and variations in source numbers. All sky models are noise-free. We then use \texttt{OSKAR} to simulate observations with the Dutch LOFAR High-Band Antenna (HBA) configuration \citep{lofar}, varying the observing frequency, channel spacing, observation start time, and phase centre to increase data diversity. The resulting Measurement Sets (MSs) are used for training, validation, and testing of \texttt{TransformerRIM}.
 
-\section{Compiling}
-It is highly recommended that all figures be non-`eps' format, i.e., `png' or `jpg.'  For this case, compiling this article is done simply by using the command \texttt{pdflatex} at least twice on the command line from inside the same folder as the article LaTeX `.tex' file.  If there are references to `eps' image files, pdfLaTeX will not work, and the images should be converted to a non-`eps' type of image file format.
+\textbf{Deconvolution.} We build the deconvolution core based on the Swin Transformer \citep{swin}, which captures local and long-range spatial dependencies through its self-attention mechanism and shifted-window strategy. Custom CUDA-based forward-adjoint (F/A) loops are integrated with the Transformer to incorporate residual information that may otherwise be lost during pre-processing and network training. For each training sample, the first loop generates a dirty image $d$ from the corresponding visibilities $y$ using the adjoint operator $\Phi^\dagger$ with Briggs weighting $W$ (robust = -0.5). A Swin-UNet $f_\theta$, with parameters $\theta$, then predicts the restored image $\hat{x}=f_\theta(d)$, which is then transformed back into the visibility domain using the forward operator $\Phi$, yielding predicted visibilities $\hat{y}$. The residual between the predicted and original visibilities is used to update the dirty image, producing an updated estimate $\hat{d}$ that is fed into the Swin-UNet for further training. This design progressively improves the reconstruction while maintaining consistency with the original visibilities.
 
-\section{Text}
-Sometimes you just need to have different styles of fonts.  \emph{Sometimes you just need to have different styles of fonts.} \textbf{Sometimes you just need to have different styles of fonts.}
+\textbf{Coarse-to-fine multi-resolution cascade.} To reach an image size of 8192$^2$ pixels, we keep the FOV fixed at 3.4 deg while halving the pixel size across six resolution levels, from 256$^2$ pixels at 48 arcsec/pixel to 8192$^2$ pixels at 1.5 arcsec/pixel. At the coarsest level, the Swin-UNet reconstructs the entire field to establish a global solution, while convolutional UNets refine local details at finer levels. At 4096$^2$ and 8192$^2$-pixel levels, we enforce flux conservation (FC) by ensuring that the total flux within each 2 $\times$ 2 block equals that of the corresponding pixel at the coarser level, preventing compact-source flux loss. We omit further F/A iterations at these finest levels, as they provide limited additional information. Since networks at resolutions of 512$^2$ and above are trained on fixed-size (256 $\times$ 256) patches, training memory requirements grow only weakly with the full image size, demonstrating the scalability of \texttt{TransformerRIM}.
 
-Sometimes you just need to have different sizes of fonts.  {\small Sometimes you just need to have different sizes of fonts.} {\footnotesize Sometimes you just need to have different sizes of fonts.}  It would be very rare to require larger fonts within an ASP volume.
+\textbf{Uncertainty quantification.} \texttt{TransformerRIM} quantifies uncertainty using Monte Carlo (MC) visibility perturbations. Specifically, each visibility is perturbed according to its estimated noise level, which can be obtained either from the SIGMA column of the MS or from the temporal variability of nearby measurements acquired on the same baseline and within the same scan. Each of the resulting $M$ perturbed visibility sets is then passed through the full inference pipeline, yielding $M$ possible reconstructions of the same measurement. We then statistically analyse these reconstructions to obtain pixel-wise mean and standard deviation (StD) maps. Finally, the visibility-domain $\chi^2$ is computed to assess the consistency of the reconstructions with the measurements.
 
-Do \emph{not} reduce the size of the main text font to try to squeeze more content into the paper. It will be restored by the editors and the paper will be rejected as too long.
+\section{Results}
 
-\section{Math}
-Sometimes authors include formulas inside the main text which should always be enclosed within \$ signs.  Look at the Pythagorean Formula $a^2 + b^2 = c^2$.
+Figure \ref{restored8192} shows example images reconstructed by \texttt{WSClean} \citep{w6} and \texttt{TransformerRIM} for a validation field, whose sky model was not included in the training data. \texttt{WSClean} runs multi-scale CLEAN with the same image size, pixel size, and weighting mode as \texttt{TransformerRIM}, with a 7$\sigma$ auto-masking threshold and a 0.5$\sigma$ auto-threshold. The major cycle gain is set to 0.8, with a maximum of 10000 iterations.
 
-Sometimes authors include formulas on their own lines.  This example uses the \verb"displaymath" environment which does not include an equation number.  To include an equation number, use the \verb"equation" environment.
-\begin{displaymath}
-c = \sqrt{a^2 + b^2} \qquad \textrm{Pythagorean Theorem}
-\end{displaymath}
+\articlefigure[width=\textwidth]{C205_f2.eps}{restored8192}{Example reconstructed 8192$^2$-pixel images using \emph{Middle:} \texttt{WSClean} and \emph{Right:} \texttt{TransformerRIM}, with \emph{Left:} Ground Truth (GT). Each extended source is enlarged to show details (small extended sources may look like compact sources which are not enlarged). Each panel is normalised to its maximum over the full field and shown on a logarithmic scale, with a deeper scale for fainter sources.}
 
-\section{Lists}
-\label{ex_lists}
-There are a lot of ways to make lists including itemized lists with bullets, for which you use  (\verb"\begin{itemize}"), numbered lists (\verb"\begin{enumerate}"), and description lists (\verb"\begin{description}").  This is an example of an itemized list.
+\textbf{Image quality and dynamic range.} We compare reconstructed images with GT using \texttt{augLISI} \citep{iqara}, which measures extended-structure similarity, and \texttt{LISI} \citep{Wider}, which is more sensitive to noise (1 indicates identical images). Both CLEAN and \texttt{TransformerRIM} achieve \texttt{augLISI} of 0.9997, while their \texttt{LISI} are 0.5194 and 0.6500, respectively. The noise root mean square (RMS) values are 3.5e-6 and 4.7e-8 Jy/pixel, while the dynamic ranges are 6.1e3 and 9.4e5, respectively.
 
-\subsection{Itemized Lists}
-Here is an itemized list:
-\begin{itemize}
-\item Item 1
-\item Item 2
-\end{itemize}
+\textbf{Computational efficiency.} Reconstructing the full 8192$^2$ image from the visibilities with \texttt{TransformerRIM} takes an average of $15.20$ sec on a single A100 GPU (80 GiB), compared to \textasciitilde43 min with \texttt{WSClean} on the example. \texttt{TransformerRIM} requires at most about 20 GiB of GPU memory during training and 12.3 GiB during inference. 
 
+\textbf{Uncertainty.} For uncertainty-aware inference, we run the trained model on noisy MS, with Gaussian noise (RMS = 0.2825 Jy/correlation) added to the visibilities using \texttt{OSKAR}. Figure \ref{uncertainty} shows the MC results, using noise levels estimated from temporal visibility variability. The mean reconstruction closely matches the nominal one (obtained from unperturbed noisy visibilities), with \texttt{augLISI} of 1.0000 and \texttt{LISI} of 0.9964. The StD is concentrated on the sources, with a maximum of 4.0e-5 Jy/pixel (versus 0.04 Jy/pixel for the mean). All 20 reconstructions remain consistent with the nominal visibilities, yielding a $\chi^2$ per visibility of 1.313 $\pm$ 0.003, compared to 1.231 for the nominal reconstruction. Values near unity indicate agreement at the noise level, as $\chi^2$ is normalised by the noise variance and the total number of real and imaginary components.
 
-\section{Table}
-Here is an example table that has three colums with various justification and row spacing.
+\articlefigure[width=.7\textwidth]{C205_f3.eps}{uncertainty}{Example uncertainty results ($M=20$) from \texttt{TransformerRIM} for the extended sources highlighted in Figure \ref{restored8192}.}
 
-\begin{table}[!ht]
-\caption{Tables in \LaTeXe}
-\smallskip
-\begin{center}
-{\small
-\begin{tabular}{llc}  % l = left, c = centered
-\tableline
-\noalign{\smallskip}
-First Column & Second Column & Third Column:\\
-\noalign{\smallskip}
-\tableline
-\noalign{\smallskip}
-First Row, First Column & First Row, Second Column & First Row, Third Column \\
-Second Row, First Column & Second Row, Second Column & Second Row, Third Column \\
-Third Row, First Column & Third Row, Second Column & Third Row, Third Column \\
-\noalign{\smallskip}
-\tableline % Sometimes you just need a line between table rows
-\noalign{\smallskip}
-Fourth Row, First Column & ~ & Fourth Row, Third Column \\ % Sometimes you have empty cells
-\noalign{\smallskip} % Sometimes you just need space between table rows
-Fifth Row First Column & Fifth Row, Second Column & Fifth Row, Third Column\\ % No \\ if the last row
-\noalign{\smallskip}
-\tableline\
-\end{tabular}
-}
-\end{center}
-\end{table}
-\noindent These tables can get a little messy, but this format is the most common.
+\section{Conclusion}
+The results demonstrate that \texttt{TransformerRIM} achieves improved image fidelity and dynamic range over CLEAN, with a higher \texttt{LISI} score, \textasciitilde75 times lower RMS noise, and \textasciitilde150 times higher dynamic range in the example. It also reconstructs the 8192$^2$-pixel image in just 15.20 sec on a single A100 GPU, \textasciitilde170 times faster than \texttt{WSClean}. Furthermore, uncertainty-aware inference demonstrates its robustness to noise. These results highlight the potential of \texttt{TransformerRIM} as an accurate, computationally efficient, and uncertainty-aware alternative to conventional large-scale radio imagers. Future work should investigate the robustness of \texttt{TransformerRIM} to systematic effects, such as calibration errors and instrumental imperfections, which often limit the achievable dynamic range in practice. Training and evaluating the model on real observational data will also be an important next step.
 
-\section{Images}
-For some figures, see Figures \ref{ex_fig1}- \ref{ex_fig3}.
-
-These figures have been converted to the `png' image format.  Notice
-that the references to the figures do not need to include the file
-extension and that the pdfLaTeX compiler recognizes the non-`eps'
-image files.
-
- 
-\articlefigure[width=0.65\textwidth]{example.jpg}{ex_fig1}{Welcome to 1365.  Size adjusted to be a little smaller than full.}
-% It is possible to reduce the size of a figure among other changes (see the instructions).  Here is an example:
-% \articlefigure[width=.5\textwidth]{example_image}{ex_fig1_reduced}{Welcome to 1953 a little smaller.}
-
-\articlefiguretwo{example}{example}{ex_fig2}{Now there are two of them.  \emph{Left:} An image from long ago.  \emph{Right:} The same exact thing.}
-% There is a figure command allowing for three figures:
-% \articlefigurethree{example.eps}{example.eps}{example.eps}{ex_fig1_triple}{Now there are three of them.}
-
-\articlefigurefour{example}{example}{example}{example}{ex_fig3}{Now four of them?}
-
-\clearpage % To force this stuff to happen by this point in the text, otherwise these will probably end up after the references.
-
-There are also the landscape versions \verb"\articlelandscapefigure" and \\
-\verb"\articlelandscapefiguretwo" which are further described in the instructions.
-
-\section{References}
-References must be provided in BibTeX format, in a .bib file, and should usually be referenced using \verb"\citet" or \verb"\citep". The file example.bib supplied with this template is taken from an ADASS 2015 paper, and includes references to previous ADASS proceedings 
-\citep[such as][]{1999ASPC..172..487P} and to papers in what was then the current 2015 proceedings (e.g.\ \citet{O11-4_adassxxv}). Note that the `TBD' entries that appear for papers in the current proceedings will be dealt with by the ADASS editors when the final volume is produced. The example .bib file has a large number of references unused by this template file; such unused references have been left in as an example, but should be removed before a paper is submitted.
-
-\section{Conference Photographs}
-
-At the end of this template you may find a commented line with the bookpartphoto where the editors could decided to add a conference photo,
-might there be enough room at the end of your paper. Leave this comment in, do not supply your own photos in this paper but contact the editors
-if you have some interesting shots.
-
-\acknowledgements The ASP would like to thank the dedicated researchers who are publishing with the ASP.  It will make things a lot easier if you keep this text on the same line as the \verb"\acknowledgements" command. Place it just before the bibliography. It's optional of course.
-
+\acknowledgements This project was supported by an IVADO Exploratory Grant through its R³AI initiative, funded by the Canada First Research Excellence Fund (CFREF). SC is supported by the Canada CIFAR AI Chairs program, the Canada Research Chair in Lifelong Machine Learning, and a NSERC Discovery Grant. We acknowledge Siamak Ravanbakhsh, Gonçalo Mordido, Tracy Clarke, and Laurence Perreault-Levasseur for their contributions to the project proposal, with special thanks to Tracy Clarke and Michele Delli Veneri for valuable discussions. 
 
 \bibliography{C205}  % For BibTex
 

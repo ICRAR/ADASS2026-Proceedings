@@ -2,6 +2,6 @@
 P = C205
 V = 1
 A = Tan
-E = you@example.edu
+E = anabel.tan@outlook.com
 # your figures, named C205_f1.eps, C205_f2.png, ...
 FIGS = $(filter-out C205_inc.tex,$(wildcard C205_*))
