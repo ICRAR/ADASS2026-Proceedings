@@ -2,6 +2,6 @@
 P = C804
 V = 1
 A = Gianotto
-E = you@example.edu
+E = francesco.gianotto@ext.esa.int
 # your figures, named C804_f1.eps, C804_f2.png, ...
 FIGS = $(filter-out C804_inc.tex,$(wildcard C804_*))
