@@ -1,232 +1,122 @@
-% This is the ADASS_template.tex LaTeX file, 24 Oct 2025.
-% It is based on the ASP general author template file, but modified to reflect the specific
-% requirements of the ADASS proceedings.
-
-% This is the aspauthor.tex LaTeX file
-% Copyright 2021, Astronomical Society of the Pacific Conference Series
-% Revision:  29 November 2021
-
-% To compile, at the command line positioned at this folder, type:
-% pdflatex ADASS_template
-% pdflatex ADASS_template
-% This will create a file called ADASS_template.pdf
-
 \documentclass[11pt,twoside]{article}
-
-% Do NOT use ANY packages other than asp2023. 
 \usepackage{asp2023}
 
 \aspSuppressVolSlug
 \resetcounters
 
-% References must all use BibTeX entries in a .bibfile.
-% References must be cited in the text using \citet{} or \citep{}.
-% Do not use \cite{}.
-% See ManuscriptInstructions.pdf for more details
 \bibliographystyle{asp2021}
 
-% The ``markboth'' line sets up the running heads for the paper.
-% 1 author: "Surname"
-% 2 authors: "Surname1 and Surname2"
-% 3 authors: "Surname1, Surname2, and Surname3"
-% >3 authors: "Surname1 et al."
-% Replace ``Short Title'' with the actual paper title, shortened if necessary.
-% Use mixed case type for the shortened title
-% Ensure shortened title does not cause an overfull hbox LaTeX error
-% See ASPmanual2010.pdf 2.1.4  and ManuscriptInstructions.pdf for more details
-\markboth{Author1, Author2, and Author3}{Short Title}
+\markboth{McCormick, Plunkett, and Stoehr}{Natural Language Search in the ALMA Archive}
 
 \begin{document}
 
-\title{ADASS Author Template with Long Title}
+\title{Toward Natural Language Search in the ALMA Science Archive Using LLM Source Descriptions}
 
-% Note the position of the comma between the author name and the 
-% affiliation number.
-% Authors surnames should come after first names or initials, eg John Smith, or J. Smith.
-% Author names should be separated by commas.
-% The final author should be preceded by "and".
-% Affiliations should not be repeated across multiple \affil commands. If several
-% authors share an affiliation this should be in a single \affil which can then
-% be referenced for several author names. If only one affiliation, no footnotes are needed.
-% See ManuscriptInstructions.pdf and ASP's manual2010.pdf 3.1.4 for more details
-\author{Sample~Author1,$^1$ Sample~Author2,$^2$ and Sample~Author3$^2$}
-\affil{$^1$Institution Name, Institution City, State/Province, Country; \email{AuthorEmail@email.edu}}
-\affil{$^2$Institution Name, Institution City, State/Province, Country}
+\author{Kiera~McCormick,$^1$ Adele~Plunkett,$^2$ and Felix~Stoehr$^3$}
+\affil{$^1$Johns Hopkins University, Baltimore, MD, USA; \email{kmccor23@jh.edu}}
+\affil{$^2$National Radio Astronomy Observatory, Charlottesville, VA, USA}
+\affil{$^3$European Southern Observatory, Garching bei M\"unchen, Germany}
 
-% This section is for ADS Processing.  There must be one line per author. paperauthor has 9 arguments.
-\paperauthor{Sample~Author1}{Author1Email@email.edu}{ORCID_Or_Blank}{Author1 Institution}{Author1 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author2}{Author2Email@email.edu}{ORCID_Or_Blank}{Author2 Institution}{Author2 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author3}{Author3Email@email.edu}{ORCID_Or_Blank}{Author3 Institution}{Author3 Department}{City}{State/Province}{Postal Code}{Country}
+\paperauthor{Kiera~McCormick}{kmccor23@jh.edu}{}{Johns Hopkins University}{Department of Computer Science}{Baltimore}{MD}{21218}{USA}
+\paperauthor{Adele~Plunkett}{aplunket@nrao.edu}{}{National Radio Astronomy Observatory}{}{Charlottesville}{VA}{22903}{USA}
+\paperauthor{Felix~Stoehr}{fstoehr@eso.org}{}{European Southern Observatory}{}{Garching bei M\"unchen}{}{85748}{Germany}
 
-% There should be one \aindex line (commented out) for each author. These are used to
-% build up the author index for the Proceedings. The surname must come first, followed by
-% initials. Note the use of ~ before each initial to control spacing.
-% The \author entries (see above) have surname last. These \aindex entries have
-% surname first.
-% The Aindex.py command willl create them for you after you have constructed the \author
-% The first entry should be the first author, for bold-facing the author index page-reference
-
-%\aindex{FistAuthor1,~S.~A.}
-%\aindex{Author2,~S.~B.}
-%\aindex{Author3,~S.}
-
+%\aindex{McCormick,~K.}
+%\aindex{Plunkett,~A.}
+%\aindex{Stoehr,~F.}
 
 \begin{abstract}
-This is the ADASS 2025 author template file.  This is based on the
-Astronomical Society of the Pacific (ASP) 2021 template, but has been
-modified to reflect the specific ADASS requirements.
+The ALMA Science Archive offers many search fields, including object type and string search over abstracts, and can list projects, publications, or images similar to a selected one, but it offers no way to search semantically with a free-text query. We present a proof of concept that works at the level of individual sources. For each source name we collect every proposal and publication abstract linked to it anywhere in the archive and ask gpt-4o-mini, offline, to write a description optimized for BM25 retrieval rather than for human readers. Of 54,060 source names, 10,815 have at least one abstract; after excluding 57 likely calibrators, 8,609 sources received a description and 2,149 were marked Unknown. The descriptions are indexed in Elasticsearch, so no language model is needed at query time. On 20 test queries, BM25 over LLM summaries and BM25 over raw abstracts share on average 2 of their top 5 results, and they diverge most for some descriptive queries. We also test an image-text bridge that assigns a description to an image only when its 30 most visually similar images carry semantically consistent descriptions. Coverage ranges from 35\% to 98\% of the 455,448 archive images with visual similarity scores, depending on the consistency threshold.
 \end{abstract}
 
-% These lines show examples of subject index entries. At this stage these have to commented
-% out, and need to be on separate lines. Eventually, they will be automatically uncommented
-% and used to generate entries in the Subject Index at the end of the Proceedings volume.
-% Don't leave these in! - replace them with ones relevant to your paper.
-%\ssindex{FOOBAR!conference!ADASS 2019}
-%\ssindex{FOOBAR!organisations!ASP}
+%\ssindex{archives!individual!ALMA Science Archive}
+%\ssindex{archives!searching}
+%\ssindex{language!natural}
+%\ssindex{Artificial intelligence}
+%\ssindex{packages!Elasticsearch}
 
-% These lines show examples of ASCL index entries. At this stage these have to commented
-% out, and need to be on separate lines. Eventually, they will be automatically uncommented
-% and used to generate entries in the ASCL Index at the end of the Proceedings volume.
-% The ascl.py command will scan your paper on possible code names.
-% Don't leave these in! - replace them with ones relevant to your paper.
-%\ooindex{FOOBAR, ascl:1101.010}
+\section{Introduction}
 
+The ALMA Science Archive contains more than 90,000 science observations. It can be searched by position, frequency, project metadata, object type, and abstract text, and can list visually similar images \citep{Stoehr2025} or projects and publications similar to a selected one, but it cannot be searched semantically with a free-text query, such as ``face-on disks that show asymmetrical brightness enhancements''.
 
-\section{The Template}
-To fill in this template, make sure that you read and follow the ASPCS Instructions for Authors and Editors available for download online. Further hints and tips for including graphics, tables, citations, and other formatting helps are available there. With this template, you should have received a copy of the specific ADASS manuscript instructions, and you should also read these.
+A prior proof of concept attached short text snippets to images. It scanned abstracts for terms from a curated list of 884 morphology terms, kept a small window of text around each match, and transferred snippets between visually similar images. Running its snippet extraction over the 3,617 member observation unit sets (MOUS) that have a proposal or publication abstract, we found that 1,127 (31\%) receive no snippet at all and that only 236 of the 884 terms ever match.
 
-\subsection{The Author Checklist}
-The following checklist should be followed when writing a submission to a conference proceedings to be published by the ASP for ADASS. The references are to sections in the ADASS manuscript instructions.\footnote{Most URLs should be in a footnote like this one.  In this case, you can download the online material from \url{http://www.adass.org}.} 
+Two constraints shape our improved approach. First, the text is only loosely linked to the images. ALMA projects are hierarchical: a project has one or more science goals, which are observed through group and member observation unit sets, among other levels. A single MOUS can contain several targets, and each target can have many images. An abstract may say little about a particular image, and the same source can look very different at different frequencies or in different spectral lines. Second, the archive is deployed at several sites and cannot run a language model or GPU at each of them, but it already runs Elasticsearch. We therefore use a language model only offline, to produce text, and use BM25 ranking \citep{Robertson2009} at query time.
 
-\begin{itemize}
-\checklistitemize
+\section{Source-level Descriptions}
 
-\item References must all use BibTeX entries in a .bib file. No use of \verb"\bibitem"! (Even though some older ASP templates have them.) (See References.)
-\item All references must be cited in the text, usually using \verb"\citet" or \verb"\citep".  Do not use \verb"\cite". (See References.)
-\item No LaTeX warnings. Particularly, no overfull hboxes or unresolved references. (See LaTeX warnings and errors.)
-\item No use of \verb"\usepackage" except for \verb"\usepackage{asp2023}". (See LaTeX packages and commands.)
-\item No use of \verb"\renewcommand" or \verb"\renewenvironment". (See LaTeX packages and commands.)
-\item Arguments to \verb"\citep" etc., should use ADS type references where possible, fall back on <author><year> or something suitably unique if not. (See References.)
-\item References in the text are all generated automatically (using \verb"\citep" etc), not put in explicitly as ordinary text that just looks like a generated reference. (See References.)
-\item Definitely no LaTeX errors. (See LaTeX warnings and errors.)
-\item Paper is the right length. References don't spill over into one more page. (See Length of Paper.)
-\item Paper has an abstract. (See Length of Paper.)
-\item References are to things that actually exist and can be expected to continue to exist. Not papers ``in preparation'' or URLs for blog items. (See References.)
-\item Graphics files have to be .eps encapsulated Postscript format. Yes they do! Sorry, but they do. (See Figures.)
-\item Name all the files properly:- figures are <paper>\_f<n>.eps, eg O1-3\_f1.eps. Paper names use dashes not periods, O1-3.tex not O1.3.tex. Posters now use the same naming convention as oral papers, e.g.\ X3-21. (See File names and Paper IDs.)
-\item Figure captions should make sense if the figure is printed in monochrome - because it will be! (See Figures.)
-\item Figures are legible at the size ADASS Proceedings volumes are printed, which is quite small. (See Figures.)
-\item Copyright forms signed and filled out - don't use electronic signatures. (See Miscellany.)
-\item Author lists follow the correct format: comma separated, with an `and' for the final author. (See Authors and Affiliations.)
-\item The first author of the paper must be the person who presented the paper at the conference. (See Authors and Affiliations.)
-\item No repetition of affiliations - list each organisation once, with multiple e-mail addresses if you really must. (See Authors and Affiliations.)
-\item Running heads should fit in the same horizontal space as the text does, not pushing the page numbers over to the right. (See LaTeX warnings and errors.)
-\item Run through a spelling checker. (I know that can be tricky with LaTeX.) (See Content and Typesetting.)
-\item Proofread, or have the text proofread, to check for proper English usage. In particular, note that ``allows to'' is not conventional English, and English uses articles (`a',`an',`the') in places where other languages, particularly Eastern European languages, don't have them. (See Content and Typesetting.)
-\end{itemize}
+We used three inputs supplied by the archive: proposal abstracts for 1,577 MOUS, publication abstracts associated with 2,157 MOUS, and a table mapping each MOUS to its astronomical target names, which contains 54,060 distinct names. For each source name, we gathered the abstracts of every MOUS in which that name appears and removed duplicates. 10,815 sources have at least one abstract. Some names appear in many unrelated projects. These are usually calibrators, whose abstracts describe other targets; an early test on one such name produced a description that mixed the science of several unrelated projects. We therefore excluded the 57 names that appear in more than 10 of the MOUS with a proposal abstract. Most are quasars of the form Jhhmm$\pm$ddmm, plus solar-system flux calibrators such as Titan, Neptune, and Ceres.
 
-\section{Compiling}
-It is highly recommended that all figures be non-`eps' format, i.e., `png' or `jpg.'  For this case, compiling this article is done simply by using the command \texttt{pdflatex} at least twice on the command line from inside the same folder as the article LaTeX `.tex' file.  If there are references to `eps' image files, pdfLaTeX will not work, and the images should be converted to a non-`eps' type of image file format.
+Following \citet{McCormick2025}, who used gpt-4o-mini to summarize the literature on Chandra X-ray sources, we sent the labeled abstracts to gpt-4o-mini \citep{OpenAI2024} with a prompt asking for the source type and classification, physical properties (with numbers and units where the abstracts give them), morphology, and key findings. The prompt states that the text will be used for BM25 search with free-form queries, asks for one to ten sentences, forbids information not present in the abstracts, and asks for the single word ``Unknown'' when nothing useful is available. 8,609 sources received a description, with a mean length of 159 words, and 2,149 were marked Unknown. Generating all descriptions and the embeddings used in Section~\ref{P102_sec_bridge} cost about US\$3. The descriptions are stored in an Elasticsearch index with the English analyzer and queried with a plain match query (Figure~\ref{P102_fig_pipeline}).
 
-\section{Text}
-Sometimes you just need to have different styles of fonts.  \emph{Sometimes you just need to have different styles of fonts.} \textbf{Sometimes you just need to have different styles of fonts.}
+\articlefigure[width=0.7\textwidth]{P102_f1.png}{P102_fig_pipeline}{Source-level pipeline. Abstracts are grouped by source name and summarized offline; at query time Elasticsearch ranks the stored descriptions with BM25.}
 
-Sometimes you just need to have different sizes of fonts.  {\small Sometimes you just need to have different sizes of fonts.} {\footnotesize Sometimes you just need to have different sizes of fonts.}  It would be very rare to require larger fonts within an ASP volume.
+\section{Comparison with BM25 on Raw Abstracts}
 
-Do \emph{not} reduce the size of the main text font to try to squeeze more content into the paper. It will be restored by the editors and the paper will be rejected as too long.
+The archive's free-text fields use string matching rather than BM25 ranking, so the first question is whether BM25 over LLM text returns anything different from BM25 over the raw abstracts. We made this comparison at the MOUS level, where both kinds of text exist for the same documents. An earlier run of gpt-4o-mini with a morphology-focused prompt, adapted from the pipeline of \citet{McCormick2025}, over the 1,577 proposal abstracts produced summaries for 485 MOUS; the rest contained no morphological information. We indexed the raw abstract and the summary as separate fields and ran 20 queries written by two of us (AP and FS), recording how many of the top five MOUS the two fields share.
 
-\section{Math}
-Sometimes authors include formulas inside the main text which should always be enclosed within \$ signs.  Look at the Pythagorean Formula $a^2 + b^2 = c^2$.
-
-Sometimes authors include formulas on their own lines.  This example uses the \verb"displaymath" environment which does not include an equation number.  To include an equation number, use the \verb"equation" environment.
-\begin{displaymath}
-c = \sqrt{a^2 + b^2} \qquad \textrm{Pythagorean Theorem}
-\end{displaymath}
-
-\section{Lists}
-\label{ex_lists}
-There are a lot of ways to make lists including itemized lists with bullets, for which you use  (\verb"\begin{itemize}"), numbered lists (\verb"\begin{enumerate}"), and description lists (\verb"\begin{description}").  This is an example of an itemized list.
-
-\subsection{Itemized Lists}
-Here is an itemized list:
-\begin{itemize}
-\item Item 1
-\item Item 2
-\end{itemize}
-
-
-\section{Table}
-Here is an example table that has three colums with various justification and row spacing.
+The mean overlap is 2.05 of 5 (Table~\ref{P102_tab_overlap}). Queries phrased in the vocabulary that abstracts themselves use, such as ``gravitational arc'' or ``filamentary hub-like structures'', return the same top five from both fields. Descriptive queries, such as ``clumpy galaxies'' or ``blob-like or knotty structures along a protostellar jet axis'', return entirely different results. A low overlap shows only that the two fields return different documents, not which field is better. We do not yet have relevance judgments, and because the summary field covers only 485 of the 1,577 MOUS, some divergence is expected.
 
 \begin{table}[!ht]
-\caption{Tables in \LaTeXe}
 \smallskip
 \begin{center}
 {\small
-\begin{tabular}{llc}  % l = left, c = centered
-\tableline
-\noalign{\smallskip}
-First Column & Second Column & Third Column:\\
-\noalign{\smallskip}
-\tableline
-\noalign{\smallskip}
-First Row, First Column & First Row, Second Column & First Row, Third Column \\
-Second Row, First Column & Second Row, Second Column & Second Row, Third Column \\
-Third Row, First Column & Third Row, Second Column & Third Row, Third Column \\
-\noalign{\smallskip}
-\tableline % Sometimes you just need a line between table rows
-\noalign{\smallskip}
-Fourth Row, First Column & ~ & Fourth Row, Third Column \\ % Sometimes you have empty cells
-\noalign{\smallskip} % Sometimes you just need space between table rows
-Fifth Row First Column & Fifth Row, Second Column & Fifth Row, Third Column\\ % No \\ if the last row
-\noalign{\smallskip}
-\tableline\
+\begin{tabular}{lclc}
+\hline
+Query (abbreviated) & Overlap & Query (abbreviated) & Overlap \\
+\hline
+Filamentary hubs & 5 & Magnetic filament structure & 2 \\
+Gravitational arc & 5 & Disk with compact emission & 1 \\
+Bipolar outflows with infall & 4 & Criss-crossing outflows & 1 \\
+Warped disk & 4 & Monopolar outflows & 1 \\
+Barred spiral galaxy & 4 & Collimated jet & 1 \\
+Tidal gas streams & 3 & Knots along a jet & 0 \\
+Disks with clear gaps & 3 & Curved lensing arcs & 0 \\
+Post-merger remnants & 3 & Bulge-dominated galaxy & 0 \\
+Face-on asymmetric disks & 2 & Clumpy galaxies & 0 \\
+Outflow overlapping dust source & 2 & Complex sunspot & 0 \\
+\hline
 \end{tabular}
 }
+\caption{Top-five overlap, LLM summaries vs.\ raw abstracts (MOUS level).}
+\label{P102_tab_overlap}
 \end{center}
 \end{table}
-\noindent These tables can get a little messy, but this format is the most common.
 
-\section{Images}
-For some figures, see Figures \ref{ex_fig1}- \ref{ex_fig3}.
+At the source level, results are named objects, which are easier to check by hand. ``Warped disk'' returns L1527\_IRS and L1489\_IRS, and ``monopolar outflows'' returns L1551\_IRS5 and OphN\_02. Some results are clearly wrong. In 11 of the 20 queries, at least one of the top five results has a name in the form Jhhmm$\pm$ddmm, the pattern used for ALMA calibrators, which suggests that the ten-MOUS filter misses many of them (933 names of this form remain among the 10,758 sources we summarized). ``Complex sunspot'' does not return the Sun: it appears under 34 source names, only six have abstracts, and none of those six descriptions uses the word ``sunspot''.
 
-These figures have been converted to the `png' image format.  Notice
-that the references to the figures do not need to include the file
-extension and that the pdfLaTeX compiler recognizes the non-`eps'
-image files.
+\section{Image-text Bridge}
+\label{P102_sec_bridge}
 
- 
-\articlefigure[width=0.65\textwidth]{example.jpg}{ex_fig1}{Welcome to 1365.  Size adjusted to be a little smaller than full.}
-% It is possible to reduce the size of a figure among other changes (see the instructions).  Here is an example:
-% \articlefigure[width=.5\textwidth]{example_image}{ex_fig1_reduced}{Welcome to 1953 a little smaller.}
+Source descriptions reach only the images of described sources, 31\% of the 455,448 images. To go further, we used the visual similarity of \citet{Stoehr2025}, which lists the most similar images for each image. For an image whose own source has no description, we take its 30 nearest neighbors, keep those whose sources have descriptions, and compute the mean pairwise cosine similarity of their ada-002 embeddings \citep{OpenAI2022}. If this reaches a threshold, the image receives the description of the neighbor closest to the centroid; otherwise the image is rejected and receives nothing.
 
-\articlefiguretwo{example}{example}{ex_fig2}{Now there are two of them.  \emph{Left:} An image from long ago.  \emph{Right:} The same exact thing.}
-% There is a figure command allowing for three figures:
-% \articlefigurethree{example.eps}{example.eps}{example.eps}{ex_fig1_triple}{Now there are three of them.}
+\begin{table}[!ht]
+\smallskip
+\begin{center}
+{\small
+\begin{tabular}{ccccc}
+\hline
+Threshold & Direct & Neighbor (consistent) & Rejected & Total coverage \\
+\hline
+0.78 & 31.0\% & 67.1\% & 0.0\% & 98.1\% \\
+0.90 & 31.0\% & 13.0\% & 54.1\% & 44.1\% \\
+0.95 & 31.0\% & 4.2\% & 62.9\% & 35.2\% \\
+\hline
+\end{tabular}
+}
+\caption{Fraction of the 455,448 images described directly (own source described) or via a consistent neighbor set, or rejected. Total coverage is Direct plus Neighbor; with the 1.9\% that have no described neighbor, each row sums to 100\%.}
+\label{P102_tab_bridge}
+\end{center}
+\end{table}
 
-\articlefigurefour{example}{example}{example}{example}{ex_fig3}{Now four of them?}
+Coverage depends strongly on the threshold (Table~\ref{P102_tab_bridge}). At 0.78 only 6 images are rejected, so that setting does almost no filtering; at 0.90 more than half are rejected, which shows that many visual neighborhoods mix different kinds of sources. Two caveats apply. When all described neighbors belong to a single source, the consistency test is passed trivially. This happens for 14,237 images (3.1\%), about three quarters of the neighbor assignments at 0.95. An assigned description always belongs to a different, similar-looking source. Choosing a threshold will require visual inspection.
 
-\clearpage % To force this stuff to happen by this point in the text, otherwise these will probably end up after the references.
+\section{Next Steps}
 
-There are also the landscape versions \verb"\articlelandscapefigure" and \\
-\verb"\articlelandscapefiguretwo" which are further described in the instructions.
+We have discussed several changes to the prompt: longer and more complete descriptions, explicit descriptions of substructure within a source, and synonyms and alternative phrasings to help BM25. In earlier work on Chandra sources, a more structured and specific prompt clearly improved how well the summary embeddings tracked measured physical properties \citep{McCormick2025}. The model should also stop adding markdown formatting (bold headings and bullet lists), which appears in 1,902 of the current descriptions. Large or complex targets such as the Sun need finer granularity than one description per source name, and calibrators should be removed using archive metadata rather than a count of MOUS. After these changes, we plan a scientific validation with relevance judgments, then a run over all of the roughly 92,000 archive sources using a locally hosted model. If the results are robust, we will bring the method to the ALMA Science Archive Working Group.
 
-\section{References}
-References must be provided in BibTeX format, in a .bib file, and should usually be referenced using \verb"\citet" or \verb"\citep". The file example.bib supplied with this template is taken from an ADASS 2015 paper, and includes references to previous ADASS proceedings 
-\citep[such as][]{1999ASPC..172..487P} and to papers in what was then the current 2015 proceedings (e.g.\ \citet{O11-4_adassxxv}). Note that the `TBD' entries that appear for papers in the current proceedings will be dealt with by the ADASS editors when the final volume is produced. The example .bib file has a large number of references unused by this template file; such unused references have been left in as an example, but should be removed before a paper is submitted.
+\acknowledgements We thank the ALMA Science Archive team for providing the abstracts, source tables, and visual similarity data. NRAO supported the conference registration. ALMA is a partnership of ESO (representing its member states), NSF (USA) and NINS (Japan), together with NRC (Canada), NSTC and ASIAA (Taiwan), and KASI (Republic of Korea), in cooperation with the Republic of Chile. The Joint ALMA Observatory is operated by ESO, AUI/NRAO and NAOJ. The National Radio Astronomy Observatory is a facility of the National Science Foundation operated under cooperative agreement by Associated Universities, Inc.
 
-\section{Conference Photographs}
-
-At the end of this template you may find a commented line with the bookpartphoto where the editors could decided to add a conference photo,
-might there be enough room at the end of your paper. Leave this comment in, do not supply your own photos in this paper but contact the editors
-if you have some interesting shots.
-
-\acknowledgements The ASP would like to thank the dedicated researchers who are publishing with the ASP.  It will make things a lot easier if you keep this text on the same line as the \verb"\acknowledgements" command. Place it just before the bibliography. It's optional of course.
-
-
-\bibliography{P102}  % For BibTex
-
-% if we have space left, we might add a conference photograph here. Leave commented for now.
-% \bookpartphoto[width=1.0\textwidth]{foobar.eps}{FooBar Photo (Photo: Any Photographer)}
+\bibliography{P102}
 
 \end{document}
