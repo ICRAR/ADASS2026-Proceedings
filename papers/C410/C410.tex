@@ -15,6 +15,7 @@
 
 % Do NOT use ANY packages other than asp2023. 
 \usepackage{asp2023}
+\raggedbottom
 
 \aspSuppressVolSlug
 \resetcounters
@@ -34,11 +35,16 @@
 % Use mixed case type for the shortened title
 % Ensure shortened title does not cause an overfull hbox LaTeX error
 % See ASPmanual2010.pdf 2.1.4  and ManuscriptInstructions.pdf for more details
-\markboth{Author1, Author2, and Author3}{Short Title}
+\markboth{Sokolowski et al.}{Visualising Massive Astronomical Datasets with CARTA}
+
+\newcommand{\todo}[1]{\textbf{#1}}
+
+% Smaller gap above/below floats placed in the text ([h]).
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
 
 \begin{document}
 
-\title{ADASS Author Template with Long Title}
+\title{Visualising Massive Astronomical Datasets with CARTA}
 
 % Note the position of the comma between the author name and the 
 % affiliation number.
@@ -49,14 +55,21 @@
 % authors share an affiliation this should be in a single \affil which can then
 % be referenced for several author names. If only one affiliation, no footnotes are needed.
 % See ManuscriptInstructions.pdf and ASP's manual2010.pdf 3.1.4 for more details
-\author{Sample~Author1,$^1$ Sample~Author2,$^2$ and Sample~Author3$^2$}
-\affil{$^1$Institution Name, Institution City, State/Province, Country; \email{AuthorEmail@email.edu}}
-\affil{$^2$Institution Name, Institution City, State/Province, Country}
+\author{M. Sokolowski,$^1$ J. Collier,$^{2,3,4}$ A. Pi\'nska,$^2$ and A. Comrie$^2$} % % Sample~Author3$^4$
+% \affil{$^1$Australian SKA Regional Centre (AusSRC), University of Western Australia, Crawley, Western Australia, Australia; \email{marcin.sokolowski@uwa.edu.au}}
+\affil{$^1$Australian SKA Regional Centre (AusSRC), University of Western Australia, 35 Stirling Hwy, Crawley, WA 6009, Australia; \email{marcin.sokolowski@uwa.edu.au}}
+\affil{$^2$Australian SKA Regional Centre (AusSRC), Curtin University, Kent Street, Bentley, WA 6102, Australia}
+\affil{$^3$The Inter-University Institute for Data Intensive Astronomy (IDIA), Department of Astronomy, University of Cape Town, Private Bag X3, Rondebosch, 7701, South Africa}
+\affil{$^4$School of Science, Western Sydney University, Locked Bag 1797, Penrith, NSW 2751, Australia}
 
 % This section is for ADS Processing.  There must be one line per author. paperauthor has 9 arguments.
-\paperauthor{Sample~Author1}{Author1Email@email.edu}{ORCID_Or_Blank}{Author1 Institution}{Author1 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author2}{Author2Email@email.edu}{ORCID_Or_Blank}{Author2 Institution}{Author2 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author3}{Author3Email@email.edu}{ORCID_Or_Blank}{Author3 Institution}{Author3 Department}{City}{State/Province}{Postal Code}{Country}
+% \paperauthor{Sample~Author1}{Author1Email@email.edu}{ORCID_Or_Blank}{Author1 Institution}{Author1 Department}{City}{State/Province}{Postal Code}{Country}
+% \paperauthor{Sample~Author2}{Author2Email@email.edu}{ORCID_Or_Blank}{Author2 Institution}{Author2 Department}{City}{State/Province}{Postal Code}{Country}
+% \paperauthor{Sample~Author3}{Author3Email@email.edu}{ORCID_Or_Blank}{Author3 Institution}{Author3 Department}{City}{State/Province}{Postal Code}{Country}
+\paperauthor{Marcin~Sokolowski}{marcin.sokolowski@uwa.edu.au}{0000-0001-5772-338X}{Australian SKA Regional Centre}{Curtin University}{Perth}{WA}{}{Australia}
+\paperauthor{Jordan~Collier}{}{}{Australian SKA Regional Centre}{Curtin University}{Perth}{WA}{}{Australia}
+\paperauthor{Adrianna~Pi\'nska}{}{}{The Inter-University Institute for Data Intensive Astronomy}{University of Cape Town}{Cape Town}{Rondebosch}{}{South Africa}
+\paperauthor{Angus~Comrie}{}{}{The Inter-University Institute for Data Intensive Astronomy}{University of Cape Town}{Cape Town}{Rondebosch}{}{South Africa}
 
 % There should be one \aindex line (commented out) for each author. These are used to
 % build up the author index for the Proceedings. The surname must come first, followed by
@@ -71,158 +84,183 @@
 %\aindex{Author3,~S.}
 
 
+% Original abstract: https://docs.google.com/document/d/1hyTbY-n_kfqtEOQIbPuMEDj3MFgde3To7J6NrxdWjiI/edit?tab=t.0
 \begin{abstract}
-This is the ADASS 2025 author template file.  This is based on the
-Astronomical Society of the Pacific (ASP) 2021 template, but has been
-modified to reflect the specific ADASS requirements.
+Astronomy is firmly entrenched in the big data era, with modern surveys routinely generating terabyte-scale image cubes. 
+The visualisation and inspection of these massive datasets present significant challenges---bottlenecks that will only intensify with the advent of petabyte-scale facilities such as the SKA, ngVLA, and LSST. 
+CARTA was developed to overcome these barriers. This paper presents a new version of the FITS-to-HDF5 conversion software which enables smooth, interactive inspection of TB-scale image cubes along different dimensions.
+The software automatically selects the optimal conversion algorithm and its parameters to minimise the processing time according to the input data size, dimensions and memory limitations.
+% Finally, I will highlight ongoing efforts to implement a multi-server architecture to visualise datasets stored in different locations across the globe.
 \end{abstract}
 
 % These lines show examples of subject index entries. At this stage these have to commented
 % out, and need to be on separate lines. Eventually, they will be automatically uncommented
 % and used to generate entries in the Subject Index at the end of the Proceedings volume.
 % Don't leave these in! - replace them with ones relevant to your paper.
-%\ssindex{FOOBAR!conference!ADASS 2019}
-%\ssindex{FOOBAR!organisations!ASP}
+%\ssindex{applications!CARTA}
+%\ssindex{data formats!FITS}
+%\ssindex{data formats!HDF5}
+%\ssindex{visualisation!multi-dimensional}
+%\ssindex{visualisation!web-based}
+%\ssindex{Big Data}
+%\ssindex{computer languages!C++}
+%\ssindex{computers!hardware!I/O performance}
 
 % These lines show examples of ASCL index entries. At this stage these have to commented
 % out, and need to be on separate lines. Eventually, they will be automatically uncommented
 % and used to generate entries in the ASCL Index at the end of the Proceedings volume.
 % The ascl.py command will scan your paper on possible code names.
 % Don't leave these in! - replace them with ones relevant to your paper.
-%\ooindex{FOOBAR, ascl:1101.010}
+% \ooindex{FOOBAR, ascl:1101.010}
 
 
-\section{The Template}
-To fill in this template, make sure that you read and follow the ASPCS Instructions for Authors and Editors available for download online. Further hints and tips for including graphics, tables, citations, and other formatting helps are available there. With this template, you should have received a copy of the specific ADASS manuscript instructions, and you should also read these.
+\section{Introduction}
+% Motivation for CARTA why we need a new approach, avoid copying data etc etc 
+% Data layout on harddrive matters for smooth visusalisations etc
 
-\subsection{The Author Checklist}
-The following checklist should be followed when writing a submission to a conference proceedings to be published by the ASP for ADASS. The references are to sections in the ADASS manuscript instructions.\footnote{Most URLs should be in a footnote like this one.  In this case, you can download the online material from \url{http://www.adass.org}.} 
+% TODO: example FITS viewers
+Advances in technology enable the development of new astronomical facilities, which produce ever-increasing data volumes.
+The images are typically stored as multi-dimensional cubes in FITS format \citep{Wells1981}. Visual inspection of such large images becomes increasingly challenging
+as they can reach TB scales and are expected to reach even hundreds of TBs as the new generation of astronomical telescopes comes online. 
+Traditionally, astronomers would copy final images to their local computers, and inspect data in locally executed FITS viewers. 
+However, this approach is no longer applicable to TB-scale images, and instead of ``bringing the data to the users'', a new paradigm of ``bringing the users to the data'' is being widely adopted.
+Additionally, visualisation of such large image cubes with older-generation FITS viewers typically requires much more memory than available on desktop or laptop computers.
 
-\begin{itemize}
-\checklistitemize
+The Cube Analysis and Rendering Tool for Astronomy \citep[CARTA;][]{2026PASP..138b4506W} was developed to overcome these limitations, and enable remote visualisation of arbitrarily large image cubes without copying them to local storage.
+CARTA's client/server architecture enables scientists to remotely inspect massive datasets in situ, with a memory footprint far smaller than the image size.
+The CARTA server (backend) reads small portions of data (``tiles'') requested by the CARTA client (frontend) based on what is being inspected. These tiles are compressed and sent to the CARTA frontend running in a web browser.
+This solves two main problems with visualisation of TB-scale images: (i) the data can be visualised in situ without transferring them anywhere, and (ii) the required memory is significantly smaller than the cube sizes.
 
-\item References must all use BibTeX entries in a .bib file. No use of \verb"\bibitem"! (Even though some older ASP templates have them.) (See References.)
-\item All references must be cited in the text, usually using \verb"\citet" or \verb"\citep".  Do not use \verb"\cite". (See References.)
-\item No LaTeX warnings. Particularly, no overfull hboxes or unresolved references. (See LaTeX warnings and errors.)
-\item No use of \verb"\usepackage" except for \verb"\usepackage{asp2023}". (See LaTeX packages and commands.)
-\item No use of \verb"\renewcommand" or \verb"\renewenvironment". (See LaTeX packages and commands.)
-\item Arguments to \verb"\citep" etc., should use ADS type references where possible, fall back on <author><year> or something suitably unique if not. (See References.)
-\item References in the text are all generated automatically (using \verb"\citep" etc), not put in explicitly as ordinary text that just looks like a generated reference. (See References.)
-\item Definitely no LaTeX errors. (See LaTeX warnings and errors.)
-\item Paper is the right length. References don't spill over into one more page. (See Length of Paper.)
-\item Paper has an abstract. (See Length of Paper.)
-\item References are to things that actually exist and can be expected to continue to exist. Not papers ``in preparation'' or URLs for blog items. (See References.)
-\item Graphics files have to be .eps encapsulated Postscript format. Yes they do! Sorry, but they do. (See Figures.)
-\item Name all the files properly:- figures are <paper>\_f<n>.eps, eg O1-3\_f1.eps. Paper names use dashes not periods, O1-3.tex not O1.3.tex. Posters now use the same naming convention as oral papers, e.g.\ X3-21. (See File names and Paper IDs.)
-\item Figure captions should make sense if the figure is printed in monochrome - because it will be! (See Figures.)
-\item Figures are legible at the size ADASS Proceedings volumes are printed, which is quite small. (See Figures.)
-\item Copyright forms signed and filled out - don't use electronic signatures. (See Miscellany.)
-\item Author lists follow the correct format: comma separated, with an `and' for the final author. (See Authors and Affiliations.)
-\item The first author of the paper must be the person who presented the paper at the conference. (See Authors and Affiliations.)
-\item No repetition of affiliations - list each organisation once, with multiple e-mail addresses if you really must. (See Authors and Affiliations.)
-\item Running heads should fit in the same horizontal space as the text does, not pushing the page numbers over to the right. (See LaTeX warnings and errors.)
-\item Run through a spelling checker. (I know that can be tricky with LaTeX.) (See Content and Typesetting.)
-\item Proofread, or have the text proofread, to check for proper English usage. In particular, note that ``allows to'' is not conventional English, and English uses articles (`a',`an',`the') in places where other languages, particularly Eastern European languages, don't have them. (See Content and Typesetting.)
+% [!t] = top of a page only; the "!" lets a large figure ignore LaTeX's top-fraction limit.
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.8\textwidth]{C410_f1.eps} % was 0.95
+\caption{High-level diagram of the \textsc{fits2idia} converter program.}
+\label{fig_converter_high_level}
+\end{figure}
+
+\subsection{Remaining challenges}
+
+Nevertheless, certain science-case-specific visualisations of large image cubes stored in FITS format may still be challenging. 
+The physical size of data saved in FITS format as 32-bit floats is $P \times F \times Y \times X \times 4$ bytes, where $P$ is the number of polarisations (1 if absent), $F$ the number of frequency channels and $(X,Y)$ are the spatial dimensions of the image.
+Data are stored contiguously along the spatial dimension $X$, while polarisation ($P$) is grouped at the highest level.
+Channel images are stored as subsequent blocks of $N_{\rm chimg} = Y \times X \times 4$ bytes.
+Therefore, visualisation of the spectral profile of a single pixel requires reading of $F$ values per pixel, which is $F$ seek and $F$ read operations.
+This is further multiplied by the number of pixels in a region if a spectral profile averaged over multiple pixels is requested.
+For instance, for the $3842 \times 8847 \times 10371$ image cube of $\sim$1.4\,TB, this leads to very slow rendering of spectral profiles as the CARTA server performs $2 \times 3842$ seek/read operations to assemble the spectrum of a single pixel.
+
+\subsection{Preparing data for visualisation}
+
+Our solution to this is to save the data in a different layout, with the fastest-changing index along the frequency axis, followed by spatial dimensions and polarisation.
+Such a layout enables reading of the entire spectrum in a single seek/read transaction, as the values for all frequency channels form a single block of $F \times 4$ bytes.
+This motivated the development of the IDIA\footnote{The Inter-University Institute for Data Intensive Astronomy (\url{https://www.idia.ac.za/}).} HDF5 schema, accompanied by the \textsc{fits2idia} C++ converter software \citep{2020A&C....3200389C}, which calculates several precomputed datasets and saves them to an HDF5 file to improve the user experience.
+Besides the dataset in the original orientation, there is also a so-called ``rotated dataset'' with the fastest-changing index along the frequency axis.
+Additionally, the HDF5 file stores down-sampled maps (mipmaps), histograms of individual channels and the entire image cube along with other pre-computed statistics for efficient image loading.
+The CARTA backend reads such an HDF5 file and uses the pre-computed datasets, which significantly improves certain aspects of visualisation (e.g. spectral profiles, adjusting colour scale etc.) in comparison to using the original FITS files.
+
+This, however, comes at the cost of an HDF5 file $\sim$2.5 times larger than the input and processing time of the conversion. 
+The initially developed converter program \textsc{fits2idia} turned out to be relatively slow, especially when applied to TB-scale files, which do not fit into memory and have to be processed one channel image at a time.
+Therefore, it was recently re-designed to enable fast conversion of large FITS files of various dimensions, optimised according to the available resources (memory etc.).
+
+\section{Upgraded \textsc{fits2idia} converter}
+
+The review and testing of the originally developed converter revealed that a single conversion algorithm cannot be optimal for a wide range of data sizes, dimensions and available resources. 
+Therefore, the converter was re-designed and currently implements four different conversion algorithms as different C++ classes:
+
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item \textbf{SmartFastTwoPass}: optimised for cubes with a large number of channels, performs two passes over data and parallelises over channels.
+\item \textbf{MicroMemory}: for systems with a very small amount of memory (insufficient to read a single channel image). It reads small portions of data at a time ($\ge$1 image row), and parallelises over groups of image columns.
+\item \textbf{FastMemoryLimited}: for systems with a very large amount of memory or small image cubes (i.e. the entire cube fits into memory). It parallelises over channels.
+\item \textbf{SmartConverter}: designed for spatially large images with few channels and parallelised over spatial regions. Because testing has shown no convincing benefits, it is being considered for removal.
 \end{itemize}
 
-\section{Compiling}
-It is highly recommended that all figures be non-`eps' format, i.e., `png' or `jpg.'  For this case, compiling this article is done simply by using the command \texttt{pdflatex} at least twice on the command line from inside the same folder as the article LaTeX `.tex' file.  If there are references to `eps' image files, pdfLaTeX will not work, and the images should be converted to a non-`eps' type of image file format.
+The selection of the algorithm can be either manual (via the \texttt{-T} option) or automatic, based on the predicted execution time for different algorithms.
+Each converter class overrides four key virtual functions from the base class: CalculateMemoryUsage (estimates memory needed), ReduceMemoryUsage (tunes parameters to fit the memory limit), EstimateIO (estimates I/O cost from storage benchmarks), and copyAndCalculate (executes the conversion).
+% Each converter algorithm class implements several virtual functions overriding the implementation in the base class, especially:
+% \begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+% \item \textbf{CalculateMemoryUsage}: estimates the required amount of memory
+% \item \textbf{ReduceMemoryUsage}: finds algorithm parameters to perform the conversion within the specified memory limit
+% \item \textbf{EstimateIO}: estimates I/O cost using I/O benchmarks of the storage system.
+% \item \textbf{copyAndCalculate}: executes the specific algorithm implemented by this class.
+% \end{itemize}
 
-\section{Text}
-Sometimes you just need to have different styles of fonts.  \emph{Sometimes you just need to have different styles of fonts.} \textbf{Sometimes you just need to have different styles of fonts.}
+A high-level diagram of the \textsc{fits2idia} converter\footnote{In the branch \url{github.com/CARTAvis/fits2idia/tree/msok/smartconverter_clean}} is shown in Fig.~\ref{fig_converter_high_level}. 
+The conversion process is I/O bound. Hence, the execution time can be estimated from the number of I/O operations, and used to automatically select the optimal conversion algorithm and its parameters.
+Also, the main principle of the new implementation was to limit the number of I/O operations.
+In particular, the original converter algorithm performed three passes over the input FITS file resulting in reading the entire file three times for calculation/saving of the original dataset, rotated dataset and 3D histogram. 
+In the new version of the converter, the number of passes has been limited to two in SmartConverter, SmartFastTwoPass, and MicroMemory converters.
+Typically, in the first pass per-channel statistics and mipmaps are calculated and saved to the HDF5 file along with the original dataset, while the second pass calculates and saves the rotated dataset and the histogram of the entire cube.
+Example benchmarks of the algorithms are summarised in Tables~\ref{tab_exec_times} and~\ref{tab_io_times}.
 
-Sometimes you just need to have different sizes of fonts.  {\small Sometimes you just need to have different sizes of fonts.} {\footnotesize Sometimes you just need to have different sizes of fonts.}  It would be very rare to require larger fonts within an ASP volume.
+% Although it is possible to limit the process to a single pass, it requires calculation of an approximate 3D cube histogram from the channel histograms, and this possibilty has been delegated to the future versions of the backend.
+% Furthermore, saving the rotated dataset is much slower in a single-pass version of the algorithm.
 
-Do \emph{not} reduce the size of the main text font to try to squeeze more content into the paper. It will be restored by the editors and the paper will be rejected as too long.
+% Although it is possible to limit the process to a single pass, it requires calculation of an approximate 3D cube histogram from the channel histograms, as the global minimum and maximum values are not known until the first pass is completed.
+% Given that one of the main principles of the conversion is to avoid any approximations, the use of approximate histogram for purely visualisation purposes is considered for future versions of the CARTA backend. 
+% Furthermore, saving the rotated dataset is much slower in a single-pass version of the algorithm, making it a less attractive alternative. 
+% In the FastMemoryLimited converter the entire input FITS file is read into memory. Hence, the number of passes over the input data is not as critical as in the other converters.
+% However, this algorithm can only be used if the available memory is greater than the size of the input file.
 
-\section{Math}
-Sometimes authors include formulas inside the main text which should always be enclosed within \$ signs.  Look at the Pythagorean Formula $a^2 + b^2 = c^2$.
-
-Sometimes authors include formulas on their own lines.  This example uses the \verb"displaymath" environment which does not include an equation number.  To include an equation number, use the \verb"equation" environment.
-\begin{displaymath}
-c = \sqrt{a^2 + b^2} \qquad \textrm{Pythagorean Theorem}
-\end{displaymath}
-
-\section{Lists}
-\label{ex_lists}
-There are a lot of ways to make lists including itemized lists with bullets, for which you use  (\verb"\begin{itemize}"), numbered lists (\verb"\begin{enumerate}"), and description lists (\verb"\begin{description}").  This is an example of an itemized list.
-
-\subsection{Itemized Lists}
-Here is an itemized list:
-\begin{itemize}
-\item Item 1
-\item Item 2
-\end{itemize}
-
-
-\section{Table}
-Here is an example table that has three colums with various justification and row spacing.
-
+% Both tables in one float: saves the float spacing between them.
 \begin{table}[!ht]
-\caption{Tables in \LaTeXe}
-\smallskip
-\begin{center}
+\centering
+% \caption{Execution times for different conversion algorithms for the $3842 \times 8847 \times 10371$ ($\sim$1.4\,TB) image cube on the SSD partition of the Setonix supercomputer at the Pawsey Supercomputing Research Centre, and for $5120 \times 512 \times 512$ and $8 \times 12800 \times 12800$ ($\sim$5\,GB) on an ASUS laptop with 16\,GB RAM and 20 cores.
+% FastMemoryLimited converter is the fastest whenever there is enough memory for it, while SmartConverter is the least efficient and considered for removal.} % in comparison to all but MicroMemory one
+\caption{Execution times for the $\sim$1.4\,TB cube$^a$ on the Setonix SSD partition (Pawsey Supercomputing Research Centre) and the two $\sim$5\,GB cubes$^b$ on an ASUS laptop (16\,GB RAM, 20 cores). 
+FastMemoryLimited is the fastest when memory permits, while SmartConverter provides no meaningful benefit over SmartFastTwoPass and MicroMemory, making it a candidate for removal.}
+\vspace{3pt}
 {\small
-\begin{tabular}{llc}  % l = left, c = centered
+\begin{tabular}{ccccc}  % l = left, c = centered
+\tableline
+% \noalign{\smallskip}
+\textbf{Image size} & \textbf{SmartFast-} & \textbf{Micro-} & \textbf{FastMemory-} & \textbf{Smart-} \\
+                    & \textbf{TwoPass}    & \textbf{Memory} & \textbf{Limited}     & \textbf{Converter} \\
 \tableline
 \noalign{\smallskip}
-First Column & Second Column & Third Column:\\
-\noalign{\smallskip}
+$3842 \times 8847 \times 10371^a$ & 7.6 [h]   & 7.6 [h]   & N/A       & 12.9 [h]  \\
+$5120 \times 512 \times 512^b$    & 8.5 [min] & 9.0 [min] & 6.7 [min] & 8.2 [min] \\
+$8 \times 12800 \times 12800^b$   & 7.7 [min] & 7.7 [min] & 4.3 [min] & 7.6 [min] \\
 \tableline
-\noalign{\smallskip}
-First Row, First Column & First Row, Second Column & First Row, Third Column \\
-Second Row, First Column & Second Row, Second Column & Second Row, Third Column \\
-Third Row, First Column & Third Row, Second Column & Third Row, Third Column \\
-\noalign{\smallskip}
-\tableline % Sometimes you just need a line between table rows
-\noalign{\smallskip}
-Fourth Row, First Column & ~ & Fourth Row, Third Column \\ % Sometimes you have empty cells
-\noalign{\smallskip} % Sometimes you just need space between table rows
-Fifth Row First Column & Fifth Row, Second Column & Fifth Row, Third Column\\ % No \\ if the last row
-\noalign{\smallskip}
-\tableline\
 \end{tabular}
 }
-\end{center}
+\label{tab_exec_times}
+
+\vspace{8pt}
+% \smallskip
+% \caption{Measured / predicted I/O times for the $3842 \times 8847 \times 10371$ ($\sim$1.4\,TB) image cube on the SSD partition of Setonix, and for $5120 \times 512 \times 512$ and $8 \times 12800 \times 12800$ ($\sim$5\,GB) on an external HDD connected to the same ASUS laptop.}
+\caption{Measured / predicted I/O times for the $\sim$1.4\,TB cube$^a$ on Setonix SSD and the two $\sim$5\,GB cubes$^b$ on an external HDD connected to the same laptop.}
+\vspace{3pt}
+{\small
+\begin{tabular}{ccccc}  % l = left, c = centered
+\tableline
+% \noalign{\smallskip}
+\textbf{Image size} & \textbf{SmartFast-} & \textbf{Micro-} & \textbf{FastMemory-} & \textbf{Smart-} \\
+                    & \textbf{TwoPass}    & \textbf{Memory} & \textbf{Limited}     & \textbf{Converter} \\
+\tableline
+\noalign{\smallskip}
+$3842 \times 8847 \times 10371^a$ & 7.4 / 2.4 [h]   & 3.7 / 2.2 [h]   & N/A             & 4.8 / 2.2 [h]   \\
+$5120 \times 512 \times 512^b$    & 8.3 / 4.2 [min] & 8.2 / 4.5 [min] & 6.6 / 3.2 [min] & 7.8 / 4.5 [min] \\
+$8 \times 12800 \times 12800^b$   & 7.3 / 5.6 [min] & 7.1 / 5.9 [min] & 4.0 / 3.9 [min] & 7.2 / 5.9 [min] \\
+% seconds:
+% $5120 \times 512 \times 512$ & 498 / 251 [s] & 493 / 270 [s] & 393 / 192 [s] & 470 / 271 [s] \\
+% $8 \times 12800 \times 12800$ & 440 / 333 [s] & 427 / 351 [s] & 238 / 231 [s] & 431 / 351 [s] \\
+\tableline
+\end{tabular}
+}
+\label{tab_io_times}
 \end{table}
-\noindent These tables can get a little messy, but this format is the most common.
 
-\section{Images}
-For some figures, see Figures \ref{ex_fig1}- \ref{ex_fig3}.
 
-These figures have been converted to the `png' image format.  Notice
-that the references to the figures do not need to include the file
-extension and that the pdfLaTeX compiler recognizes the non-`eps'
-image files.
+\section{Summary}
+% \enlargethispage{2\baselineskip}
 
- 
-\articlefigure[width=0.65\textwidth]{example.jpg}{ex_fig1}{Welcome to 1365.  Size adjusted to be a little smaller than full.}
-% It is possible to reduce the size of a figure among other changes (see the instructions).  Here is an example:
-% \articlefigure[width=.5\textwidth]{example_image}{ex_fig1_reduced}{Welcome to 1953 a little smaller.}
+The new version of the FITS-to-HDF5 converter enables faster conversion of large FITS image cubes to the IDIA HDF5 schema.
+It automatically selects the optimal conversion algorithm and its parameters based on the dimensions of the input data and available resources (mainly
+memory), and can be executed even on computers with very small amounts of memory ($\sim$few GB). Once the ongoing refactoring, extensive testing, and benchmarking are complete, the new version will be released as the recommended final step in workflows producing large FITS files for visualisation.
 
-\articlefiguretwo{example}{example}{ex_fig2}{Now there are two of them.  \emph{Left:} An image from long ago.  \emph{Right:} The same exact thing.}
-% There is a figure command allowing for three figures:
-% \articlefigurethree{example.eps}{example.eps}{example.eps}{ex_fig1_triple}{Now there are three of them.}
-
-\articlefigurefour{example}{example}{example}{example}{ex_fig3}{Now four of them?}
-
-\clearpage % To force this stuff to happen by this point in the text, otherwise these will probably end up after the references.
-
-There are also the landscape versions \verb"\articlelandscapefigure" and \\
-\verb"\articlelandscapefiguretwo" which are further described in the instructions.
-
-\section{References}
-References must be provided in BibTeX format, in a .bib file, and should usually be referenced using \verb"\citet" or \verb"\citep". The file example.bib supplied with this template is taken from an ADASS 2015 paper, and includes references to previous ADASS proceedings 
-\citep[such as][]{1999ASPC..172..487P} and to papers in what was then the current 2015 proceedings (e.g.\ \citet{O11-4_adassxxv}). Note that the `TBD' entries that appear for papers in the current proceedings will be dealt with by the ADASS editors when the final volume is produced. The example .bib file has a large number of references unused by this template file; such unused references have been left in as an example, but should be removed before a paper is submitted.
-
-\section{Conference Photographs}
-
-At the end of this template you may find a commented line with the bookpartphoto where the editors could decided to add a conference photo,
-might there be enough room at the end of your paper. Leave this comment in, do not supply your own photos in this paper but contact the editors
-if you have some interesting shots.
-
-\acknowledgements The ASP would like to thank the dedicated researchers who are publishing with the ASP.  It will make things a lot easier if you keep this text on the same line as the \verb"\acknowledgements" command. Place it just before the bibliography. It's optional of course.
-
+\acknowledgements
+{\small This work was supported by the Australian SKA Regional Centre (AusSRC), Australia's portion of the international SKA Regional Centre Network (SRCNet), funded by the Australian Government through the Department of Industry, Science, and Resources (DISR; grant SKARC000001). AusSRC is an equal collaboration between CSIRO -- Australia's national science agency, Curtin University, the Pawsey Supercomputing Research Centre, and the University of Western Australia. This work was further supported by resources provided by the Pawsey Supercomputing Research Centre with funding from the Australian Government and the Government of Western Australia.\par}
+% This work was further supported by resources provided by the Pawsey Supercomputing Research Centre with funding from the Australian Government and the Government of Western Australia
 
 \bibliography{C410}  % For BibTex
 
