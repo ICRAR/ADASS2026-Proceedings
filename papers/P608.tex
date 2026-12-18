@@ -1,0 +1,189 @@
+% This is the ADASS_template.tex LaTeX file, 24 Oct 2025.
+% It is based on the ASP general author template file, but modified to reflect the specific
+% requirements of the ADASS proceedings.
+
+% This is the aspauthor.tex LaTeX file
+% Copyright 2021, Astronomical Society of the Pacific Conference Series
+% Revision:  29 November 2021
+
+% To compile, at the command line positioned at this folder, type:
+% pdflatex ADASS_template
+% pdflatex ADASS_template
+% This will create a file called ADASS_template.pdf
+
+\documentclass[11pt,twoside]{article}
+
+% Do NOT use ANY packages other than asp2023. 
+\usepackage{asp2023}
+
+\aspSuppressVolSlug
+\resetcounters
+
+% References must all use BibTeX entries in a .bibfile.
+% References must be cited in the text using \citet{} or \citep{}.
+% Do not use \cite{}.
+% See ManuscriptInstructions.pdf for more details
+\bibliographystyle{asp2021}
+
+% The ``markboth'' line sets up the running heads for the paper.
+% 1 author: "Surname"
+% 2 authors: "Surname1 and Surname2"
+% 3 authors: "Surname1, Surname2, and Surname3"
+% >3 authors: "Surname1 et al."
+% Replace ``Short Title'' with the actual paper title, shortened if necessary.
+% Use mixed case type for the shortened title
+% Ensure shortened title does not cause an overfull hbox LaTeX error
+% See ASPmanual2010.pdf 2.1.4  and ManuscriptInstructions.pdf for more details
+\markboth{Allen et al.}{Sharing best practices}
+
+\begin{document}
+
+\title{Sharing best practices for astronomical software, services and infrastructure}
+
+% Note the position of the comma between the author name and the 
+% affiliation number.
+% Authors surnames should come after first names or initials, eg John Smith, or J. Smith.
+% Author names should be separated by commas.
+% The final author should be preceded by "and".
+% Affiliations should not be repeated across multiple \affil commands. If several
+% authors share an affiliation this should be in a single \affil which can then
+% be referenced for several author names. If only one affiliation, no footnotes are needed.
+% See ManuscriptInstructions.pdf and ASP's manual2010.pdf 3.1.4 for more details
+\author{Mark~Allen,$^1$ Manon~Marchand,$^1$ Marco~Molinaro,$^2$ Hendrik~Heinl,$^2$ Baptiste Cecconi,$^3$ Pierre~Le~Sidaner,$^3$ Enrique~Solano,$^4$ Markus Demleitner,$^5$ Margarida~Castro~Neves,$^5$ Martino Romaniello,$^6$ and Mark Taylor$^7$ }
+\affil{$^1$Université de Strasbourg, CNRS, Observatoire astronomique de Strasbourg, UMR 7550, Strasbourg, France; \email{mark.allen@cnrs.fr}}
+\affil{$^2$Istituto Nazionale di Astrofisica - Osservatorio Astronomico di Trieste (INAF-OATS)}
+\affil{$^3$Observatoire de Paris, Universit\'{e} PSL, Paris, France}
+\affil{$^4$Centro de Astrobiolog\'{i}a (CSIC-INTA), Camino Bajo del Castillo s/n, ESAC
+Campus, E-28692 Villanueva de la Ca\~{n}ada, Spain}
+\affil{$^5$Universit\"{a}t Heidelberg, Zentrum f\"{u}r Astronomie, Heidelberg, Germany}
+\affil{$^6$ESO, Germany}
+\affil{$^7$University of Bristol, UK}
+
+% This section is for ADS Processing.  There must be one line per author. paperauthor has 9 arguments.
+\paperauthor{Mark~Allen}{mark.allen@cnrs.fr}{0000-0003-2168-0087}{Universit\'{e} de Strasbourg, CNRS, Observatoire astronomique de Strasbourg, UMR 7550}{Strasbourg Astronomical Data Centre}{Strasbourg}{Bas-Rhin}{67000}{France}
+\paperauthor{Manon~Marchand}{manon.marchand@astro.unistra.fr}{0000-0001-5713-0998}{Université de Strasbourg, CNRS, Observatoire astronomique de Strasbourg, UMR 7550}{Strasbourg Astronomical Data Centre}{Strasbourg}{Bas-Rhin}{67000}{France}
+
+\paperauthor{Marco~Molinaro}{marco.molinaro@inaf.it}{}{Istituto Nazionale di Astrofisica - Osservatorio Astronomico di Trieste}{}{Trieste}{}{34143}{Italy}
+
+\paperauthor{Hendrik~Heinl}{hendrik.heinl@inaf.it}{}{Istituto Nazionale di Astrofisica - Osservatorio Astronomico di Trieste}{}{Trieste}{}{34143}{Italy}
+
+\paperauthor{Baptiste Cecconi}{baptiste.cecconi@obspm.fr}{0000-0001-7915-5571}{LIRA, Observatoire de Paris, Universit\'{e} PSL, Sorbonne Universit\'{e}, Université Paris Cit\'{e}, CY Cergy Paris Universit\'{e}, CNRS}{}{Meudon}{}{92190}{France}
+
+\paperauthor{Pierre~Le~Sidaner}{pierre.lesidaner@obspm.fr}{0000-0001-9629-2922}{Observatoire de Paris, Universit\'{e} PSL}{PADC}{Paris}{}{75014}{France}
+
+\paperauthor{Enrique~Solano}{esm@cab.inta-csic.es}{0000-0003-1885-5130}{Centro de Astrobiolog\'{i}a (INTA-CSIC)}{Departamento de Astrofísica}{Villanueva de la Ca\~{n}ada}{Madrid}{28692}{Spain}
+
+\paperauthor{Markus Demleitner}{msdemlei@ari.uni-heidelberg.de}{}{Universit\"{a}t Heidelberg}{Zentrum f\"{u}r Astronomie}{Heidelberg}{Baden W\"{u}rttemberg}{}{Germany}
+
+\paperauthor{Margarida~Castro~Neves}{margarida@g-vo.org}{0000-0001-9934-9234}{University of Heidelberg}{ZAH/ARI}{Heidelberg}{Baden W\"{u}rttemberg}{}{Germany}
+
+\paperauthor{Martino Romaniello}{martino.romaniello@eso.org}{0000-0002-5527-6317}{ESO}{}{Garching bei M\"unchen}{}{85748}{Germany}
+
+\paperauthor{Mark Taylor}{m.b.taylor@bristol.ac.uk}{0000-0002-4209-1479}{University of Bristol}{H~H~Wills Physics Laboratory}{}{}{BS8~1TL}{UK}
+
+
+
+% There should be one \aindex line (commented out) for each author. These are used to
+% build up the author index for the Proceedings. The surname must come first, followed by
+% initials. Note the use of ~ before each initial to control spacing.
+% The \author entries (see above) have surname last. These \aindex entries have
+% surname first.
+% The Aindex.py command willl create them for you after you have constructed the \author
+% The first entry should be the first author, for bold-facing the author index page-reference
+
+\aindex{Allen,~M.~G.}
+\aindex{Marchand,~M.}
+\aindex{Molinaro,~M.}
+\aindex{Heinl,~H.}
+\aindex{Cecconi,~B.}
+\aindex{Le~Sidaner,~P.}
+\aindex{Solano,~E.}
+\aindex{Demleitner,~M.}
+\aindex{Castro~Neves,~M.}
+\aindex{Romaniello,~M.}
+\aindex{Taylor,~M.}
+
+
+\begin{abstract}
+The interoperability of astronomical software and services relies on the development of Virtual Observatory (VO) aware software. In practice this requires supporting structures that facilitate coordination of the software developers and scientists who build these systems and the underlying infrastructure. We emphasize the importance of in-person events to break down barriers and provide an environment for efficient exchanges of ideas and problem solving in hack-a-thon activities. We present the results of the Astro-CC Pilot project, in particular the series of events that has enabled collaboration in the European astronomical community on the topic of implementing VO standards. The Astro-CC Technology Forums, Data Provider Forum and Scientific Training events have reached a wide range of technical and scientific participants, and the results are helping us to define the requirements for a Competence Centre that would be integrated into an eventual Astronomy node of the European Open Science Cloud (EOSC).
+\end{abstract}
+
+% These lines show examples of subject index entries. At this stage these have to commented
+% out, and need to be on separate lines. Eventually, they will be automatically uncommented
+% and used to generate entries in the Subject Index at the end of the Proceedings volume.
+% Don't leave these in! - replace them with ones relevant to your paper.
+%\ssindex{FOOBAR!conference!ADASS 2019}
+%\ssindex{FOOBAR!organisations!ASP}
+
+% These lines show examples of ASCL index entries. At this stage these have to commented
+% out, and need to be on separate lines. Eventually, they will be automatically uncommented
+% and used to generate entries in the ASCL Index at the end of the Proceedings volume.
+% The ascl.py command will scan your paper on possible code names.
+% Don't leave these in! - replace them with ones relevant to your paper.
+%\ooindex{FOOBAR, ascl:1101.010}
+
+
+\section{Astronomy Open Science Competence Centre Pilot project (Astro-CC)}
+
+The Astro-CC project has the goal of expanding the use of Virtual Observatory (VO) standards, tools and services in the astronomy and space sciences communities. Following the plan outlined in \citet{C186_adassxxxv} the project has completed a series of 'Competence Centre events' engaging researchers, software developers, and data providers on the topic of astronomical data and service interoperability. Here we report on the events and how the results contribute to the requirements for a competence centre in the context of the European Open Science Cloud (EOSC\footnote{\url{https://eosc.eu}}) initiative.
+
+
+\section{The challenge}
+
+The VO is a framework of standards that enables data sharing in many areas of astronomy. It is coordinated by the International Virtual Observatory Alliance (IVOA\footnote{\url{https://ivoa.net}}) and within Europe by Euro-VO\footnote{\url{https://www.euro-vo.org}}. Established in $\sim2002$, the VO has undergone many evolutions, and participation in the bi-annual 'Interoperability Meetings' drives the updates and new developments that address the needs of the community. Continued engagement of the community is key to the success of the VO, in particular to ensure maintenance, growth and relevance of the systems. The Astro-CC Pilot project seeks to address the challenges to increase awareness and skills for implementing FAIR data services in astronomy, and extends beyond astrophysics to include the planetary science and heliophysics communities. Astro-CC is also intended to support researchers in their use of interoperable services and tools, as well as to map out the operations of an Astronomy and Space Sciences Competence Centre in Europe which could become part of EOSC.
+
+\section{Hands-on approach}
+
+The Astro-CC workshops are aimed at different audiences. Technology Forums are intended to gather the software developers of astronomy data services and tools, who implement the interoperability protocols, and who also participate in the definition of the standards. The Data Provider Forum is aimed at the publishers of data. Scientific training events are designed at early career researchers to help them use the astronomy data services and tools for their own research projects. A 'hands-on' approach is used in all events, where participants are encouraged to bring their expertise and competences so that their experience of implementing real solutions can be shared with wider groups who have similar challenges. Some participants attended all events in order to gather the needs of the data providers and of the scientific community so that the relevant questions can be raised at the tech forums. The event pages, including all of the presentation and tutorial materials are available on the Astro-CC Pilot section of the ESCAPE collaboration indico pages\footnote{Astro-CC Pilot event pages: \url{https://indico.in2p3.fr/category/1335/}}. Below we highlight the topic areas of the various events.
+
+\subsection{Technology Forums}
+
+The Technology forums provided a venue for gathering the community who have the technical and scientific expertise on the use of interoperability standards, primarily the IVOA standards but also those of IPDA\footnote{International Planetary Data Alliance \url{https://planetarydata.org}}, and IDHEA\footnote{International Heliophysics Data Environment Alliance \url{https://ihdea.net}}. The two Technology Forums of the Astro-CC project (with a total of 49 participants) were important for the coordination of the European support of the VO framework, and for the preparation of how the VO technologies fit within the new emerging open science initiatives such as the EOSC. In these events, the essential competences were shared with the community, in an interactive and collaborative environment.
+
+Some of the specific topics covered were: the management of the documentation of the IVOA where the standards are defined; the maintenance of the Simple Cone Search protocols;  data curation and preservation, in particular the use of metadata that describes the provenance of a set of data \citep{2026ivoa.spec.0331L}. Astronomy specific topics related to the publishing of simulation data were discussed, including the protocol for access to data on spectral emission/absorption line data, and embedding of metatdata in geometrical sky coverage metadata.
+
+Topics in Hack-a-thons included the use of AI in VO protocols and standards. Specific presentations and discussions were held on the Model Context Protocol (MCP) open standard for AI, and also the use of OpenAPI to describe web service interfaces. The use of FAIR assessment tools, such as those of the OSTRAILS project was presented, as well as the use of FAIR vocabularies with OntoPortal. 
+
+\subsection{Scientific Training Events}
+
+The two Astro-CC training events supported the use of VO services and tools for scientific research. The program included introductory lectures followed by hands-on tutorials and presentations of real scientific use-cases. Participants were selected via an application process in which they proposed a scientific research project to be pursued in the event with the help of VO experts. Each event attracted 48 participants. The hands-on tutorials were on the topics of:
+
+\begin{itemize}
+
+\item CDS services - a tutorial on web-based and Python-based access to the services SIMBAD, VizieR and Aladin.
+
+\item  The TOPCAT (Tool for OPerations on Catalogues And Tables) VO-friendly desktop application for manipulating tables in astronomy.
+
+\item VOSA (Virtual Observatory SED Analyzer), the Spanish Virtual Observatory (SVO) tool developed to estimate stellar physical parameters by fitting spectral energy distributions. 
+
+\item ADQL The Astronomical Data Query Language (ADQL) which provides a unified way of accessing tabular datasets across data archives.
+
+\item VESPA (Virtual European Solar and Planetary Access) tutorial on advanced methods for accessing and analyzing planetary science data.
+
+\item Space-Time Multi-Order Coverages (ST-MOCs) to access and combine datasets based on both spatial and temporal criteria, including the construction and manipulation of ST-MOCs to perform data discovery.
+    
+\end{itemize}
+
+There was an increased emphasis on the use of Python notebooks, and a demonstration of the EOSC EU Node notebook service. The participants were encouraged to apply the skills obtained toward their own projects. Dedicated time was allocated to assisting the participants in these projects, and also to feedback on the event and needs for new tutorials and functionalities.
+
+\subsection{European Data Provider Forum}
+
+The Data Provider Forum (38 participants) provided a space to discuss shared challenges in data publication, in particular to discuss different approaches, solutions, and lessons learned. Importantly it fostered engagement between peers and helped build connections across projects and infrastructures. 
+
+The hands-on sessions provided practical advice on various data publishing tools. This included the GAVO Data Center Helper Suite (DaCHS\footnote{\url{https://docs.g-vo.org/DaCHS/}}) which is a publishing suite that includes a flexible component for ingesting and mapping data, integrated metadata handling with a publishing registry, and support for many VO protocols and standards. A tutorial on
+the Hierarchical Progressive Survey (HiPS) systems shared expertise on how to create and publish sky survey data and introduced the new capabilities for the use of HiPS for 3-dimensional data. A tutorial showed participants how to set up an EPN-TAP service, to make solar or planetary data findable in the VO. A tutorial showed how to set up and publish a HAPI (Heliophysics Data Application Programmer's Interface) service, a simple heliophysics time-series access protocol. Another session was held on publishing data with Daiquiri, a Python based framework for the publication of astrophysical data. A general hands-on was also held on how to register your data in the VO.
+
+\section{Conclusions}
+
+We find that engaging the community works best when it is supported by in-person interactive events. In terms of 'competence centre' activities, we validate the importance of these events for maintaining and spreading the expertise. In terms of sustainability, we identify that these activities should be included as part of the astronomy and space sciences community efforts toward open science. In particular a continuing program should be part of a competence centre, or in some way integrated into an EOSC node.
+
+\acknowledgements The OSCARS project has received funding from the Euro- pean Commission’s Horizon Europe Research and Innovation programme under grant agreement No.101129751. The Astro-CC Pilot project has been funded through the first Cascading Grants call of the OSCARS project.
+
+
+
+\bibliography{P608}  % For BibTex
+
+% if we have space left, we might add a conference photograph here. Leave commented for now.
+% \bookpartphoto[width=1.0\textwidth]{foobar.eps}{FooBar Photo (Photo: Any Photographer)}
+
+\end{document}

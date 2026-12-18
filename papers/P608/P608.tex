@@ -34,11 +34,11 @@
 % Use mixed case type for the shortened title
 % Ensure shortened title does not cause an overfull hbox LaTeX error
 % See ASPmanual2010.pdf 2.1.4  and ManuscriptInstructions.pdf for more details
-\markboth{Author1, Author2, and Author3}{Short Title}
+\markboth{Allen et al.}{Sharing best practices}
 
 \begin{document}
 
-\title{ADASS Author Template with Long Title}
+\title{Sharing best practices for astronomical software, services and infrastructure}
 
 % Note the position of the comma between the author name and the 
 % affiliation number.
@@ -49,14 +49,39 @@
 % authors share an affiliation this should be in a single \affil which can then
 % be referenced for several author names. If only one affiliation, no footnotes are needed.
 % See ManuscriptInstructions.pdf and ASP's manual2010.pdf 3.1.4 for more details
-\author{Sample~Author1,$^1$ Sample~Author2,$^2$ and Sample~Author3$^2$}
-\affil{$^1$Institution Name, Institution City, State/Province, Country; \email{AuthorEmail@email.edu}}
-\affil{$^2$Institution Name, Institution City, State/Province, Country}
+\author{Mark~Allen,$^1$ Manon~Marchand,$^1$ Marco~Molinaro,$^2$ Hendrik~Heinl,$^2$ Baptiste Cecconi,$^3$ Pierre~Le~Sidaner,$^3$ Enrique~Solano,$^4$ Markus Demleitner,$^5$ Margarida~Castro~Neves,$^5$ Martino Romaniello,$^6$ and Mark Taylor$^7$ }
+\affil{$^1$Université de Strasbourg, CNRS, Observatoire astronomique de Strasbourg, UMR 7550, Strasbourg, France; \email{mark.allen@cnrs.fr}}
+\affil{$^2$Istituto Nazionale di Astrofisica - Osservatorio Astronomico di Trieste (INAF-OATS)}
+\affil{$^3$Observatoire de Paris, Universit\'{e} PSL, Paris, France}
+\affil{$^4$Centro de Astrobiolog\'{i}a (CSIC-INTA), Camino Bajo del Castillo s/n, ESAC
+Campus, E-28692 Villanueva de la Ca\~{n}ada, Spain}
+\affil{$^5$Universit\"{a}t Heidelberg, Zentrum f\"{u}r Astronomie, Heidelberg, Germany}
+\affil{$^6$ESO, Germany}
+\affil{$^7$University of Bristol, UK}
 
 % This section is for ADS Processing.  There must be one line per author. paperauthor has 9 arguments.
-\paperauthor{Sample~Author1}{Author1Email@email.edu}{ORCID_Or_Blank}{Author1 Institution}{Author1 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author2}{Author2Email@email.edu}{ORCID_Or_Blank}{Author2 Institution}{Author2 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author3}{Author3Email@email.edu}{ORCID_Or_Blank}{Author3 Institution}{Author3 Department}{City}{State/Province}{Postal Code}{Country}
+\paperauthor{Mark~Allen}{mark.allen@cnrs.fr}{0000-0003-2168-0087}{Universit\'{e} de Strasbourg, CNRS, Observatoire astronomique de Strasbourg, UMR 7550}{Strasbourg Astronomical Data Centre}{Strasbourg}{Bas-Rhin}{67000}{France}
+\paperauthor{Manon~Marchand}{manon.marchand@astro.unistra.fr}{0000-0001-5713-0998}{Université de Strasbourg, CNRS, Observatoire astronomique de Strasbourg, UMR 7550}{Strasbourg Astronomical Data Centre}{Strasbourg}{Bas-Rhin}{67000}{France}
+
+\paperauthor{Marco~Molinaro}{marco.molinaro@inaf.it}{}{Istituto Nazionale di Astrofisica - Osservatorio Astronomico di Trieste}{}{Trieste}{}{34143}{Italy}
+
+\paperauthor{Hendrik~Heinl}{hendrik.heinl@inaf.it}{}{Istituto Nazionale di Astrofisica - Osservatorio Astronomico di Trieste}{}{Trieste}{}{34143}{Italy}
+
+\paperauthor{Baptiste Cecconi}{baptiste.cecconi@obspm.fr}{0000-0001-7915-5571}{LIRA, Observatoire de Paris, Universit\'{e} PSL, Sorbonne Universit\'{e}, Université Paris Cit\'{e}, CY Cergy Paris Universit\'{e}, CNRS}{}{Meudon}{}{92190}{France}
+
+\paperauthor{Pierre~Le~Sidaner}{pierre.lesidaner@obspm.fr}{0000-0001-9629-2922}{Observatoire de Paris, Universit\'{e} PSL}{PADC}{Paris}{}{75014}{France}
+
+\paperauthor{Enrique~Solano}{esm@cab.inta-csic.es}{0000-0003-1885-5130}{Centro de Astrobiolog\'{i}a (INTA-CSIC)}{Departamento de Astrofísica}{Villanueva de la Ca\~{n}ada}{Madrid}{28692}{Spain}
+
+\paperauthor{Markus Demleitner}{msdemlei@ari.uni-heidelberg.de}{}{Universit\"{a}t Heidelberg}{Zentrum f\"{u}r Astronomie}{Heidelberg}{Baden W\"{u}rttemberg}{}{Germany}
+
+\paperauthor{Margarida~Castro~Neves}{margarida@g-vo.org}{0000-0001-9934-9234}{University of Heidelberg}{ZAH/ARI}{Heidelberg}{Baden W\"{u}rttemberg}{}{Germany}
+
+\paperauthor{Martino Romaniello}{martino.romaniello@eso.org}{0000-0002-5527-6317}{ESO}{}{Garching bei M\"unchen}{}{85748}{Germany}
+
+\paperauthor{Mark Taylor}{m.b.taylor@bristol.ac.uk}{0000-0002-4209-1479}{University of Bristol}{H~H~Wills Physics Laboratory}{}{}{BS8~1TL}{UK}
+
+
 
 % There should be one \aindex line (commented out) for each author. These are used to
 % build up the author index for the Proceedings. The surname must come first, followed by
@@ -66,162 +91,80 @@
 % The Aindex.py command willl create them for you after you have constructed the \author
 % The first entry should be the first author, for bold-facing the author index page-reference
 
-%\aindex{FistAuthor1,~S.~A.}
-%\aindex{Author2,~S.~B.}
-%\aindex{Author3,~S.}
+\aindex{Allen,~M.~G.}
+\aindex{Marchand,~M.}
+\aindex{Molinaro,~M.}
+\aindex{Heinl,~H.}
+\aindex{Cecconi,~B.}
+\aindex{Le~Sidaner,~P.}
+\aindex{Solano,~E.}
+\aindex{Demleitner,~M.}
+\aindex{Castro~Neves,~M.}
+\aindex{Romaniello,~M.}
+\aindex{Taylor,~M.}
 
 
 \begin{abstract}
-This is the ADASS 2025 author template file.  This is based on the
-Astronomical Society of the Pacific (ASP) 2021 template, but has been
-modified to reflect the specific ADASS requirements.
+The interoperability of astronomical software and services relies on the development of Virtual Observatory (VO) aware software. In practice this requires supporting structures that facilitate coordination of the software developers and scientists who build these systems and the underlying infrastructure. We emphasize the importance of in-person events to break down barriers and provide an environment for efficient exchanges of ideas and problem solving in hack-a-thon activities. We present the results of the Astro-CC Pilot project, in particular the series of events that has enabled collaboration in the European astronomical community on the topic of implementing VO standards. The Astro-CC Technology Forums, Data Provider Forum and Scientific Training events have reached a wide range of technical and scientific participants, and the results are helping us to define the requirements for a Competence Centre that would be integrated into an eventual Astronomy node of the European Open Science Cloud (EOSC).
 \end{abstract}
 
-% These lines show examples of subject index entries. At this stage these have to commented
-% out, and need to be on separate lines. Eventually, they will be automatically uncommented
-% and used to generate entries in the Subject Index at the end of the Proceedings volume.
-% Don't leave these in! - replace them with ones relevant to your paper.
-%\ssindex{FOOBAR!conference!ADASS 2019}
-%\ssindex{FOOBAR!organisations!ASP}
 
-% These lines show examples of ASCL index entries. At this stage these have to commented
-% out, and need to be on separate lines. Eventually, they will be automatically uncommented
-% and used to generate entries in the ASCL Index at the end of the Proceedings volume.
-% The ascl.py command will scan your paper on possible code names.
-% Don't leave these in! - replace them with ones relevant to your paper.
-%\ooindex{FOOBAR, ascl:1101.010}
+\section{Astronomy Open Science Competence Centre Pilot project (Astro-CC)}
+
+The Astro-CC project has the goal of expanding the use of Virtual Observatory (VO) standards, tools and services in the astronomy and space sciences communities. Following the plan outlined in \citet{C186_adassxxxv} the project has completed a series of 'Competence Centre events' engaging researchers, software developers, and data providers on the topic of astronomical data and service interoperability. Here we report on the events and how the results contribute to the requirements for a competence centre in the context of the European Open Science Cloud (EOSC\footnote{\url{https://eosc.eu}}) initiative.
 
 
-\section{The Template}
-To fill in this template, make sure that you read and follow the ASPCS Instructions for Authors and Editors available for download online. Further hints and tips for including graphics, tables, citations, and other formatting helps are available there. With this template, you should have received a copy of the specific ADASS manuscript instructions, and you should also read these.
+\section{The challenge}
 
-\subsection{The Author Checklist}
-The following checklist should be followed when writing a submission to a conference proceedings to be published by the ASP for ADASS. The references are to sections in the ADASS manuscript instructions.\footnote{Most URLs should be in a footnote like this one.  In this case, you can download the online material from \url{http://www.adass.org}.} 
+The VO is a framework of standards that enables data sharing in many areas of astronomy. It is coordinated by the International Virtual Observatory Alliance (IVOA\footnote{\url{https://ivoa.net}}) and within Europe by Euro-VO\footnote{\url{https://www.euro-vo.org}}. Established in $\sim2002$, the VO has undergone many evolutions, and participation in the bi-annual 'Interoperability Meetings' drives the updates and new developments that address the needs of the community. Continued engagement of the community is key to the success of the VO, in particular to ensure maintenance, growth and relevance of the systems. The Astro-CC Pilot project seeks to address the challenges to increase awareness and skills for implementing FAIR data services in astronomy, and extends beyond astrophysics to include the planetary science and heliophysics communities. Astro-CC is also intended to support researchers in their use of interoperable services and tools, as well as to map out the operations of an Astronomy and Space Sciences Competence Centre in Europe which could become part of EOSC.
+
+\section{Hands-on approach}
+
+The Astro-CC workshops are aimed at different audiences. Technology Forums are intended to gather the software developers of astronomy data services and tools, who implement the interoperability protocols, and who also participate in the definition of the standards. The Data Provider Forum is aimed at the publishers of data. Scientific training events are designed at early career researchers to help them use the astronomy data services and tools for their own research projects. A 'hands-on' approach is used in all events, where participants are encouraged to bring their expertise and competences so that their experience of implementing real solutions can be shared with wider groups who have similar challenges. Some participants attended all events in order to gather the needs of the data providers and of the scientific community so that the relevant questions can be raised at the tech forums. The event pages, including all of the presentation and tutorial materials are available on the Astro-CC Pilot section of the ESCAPE collaboration indico pages\footnote{Astro-CC Pilot event pages: \url{https://indico.in2p3.fr/category/1335/}}. Below we highlight the topic areas of the various events.
+
+\subsection{Technology Forums}
+
+The Technology forums provided a venue for gathering the community who have the technical and scientific expertise on the use of interoperability standards, primarily the IVOA standards but also those of IPDA\footnote{International Planetary Data Alliance \url{https://planetarydata.org}}, and IDHEA\footnote{International Heliophysics Data Environment Alliance \url{https://ihdea.net}}. The two Technology Forums of the Astro-CC project (with a total of 49 participants) were important for the coordination of the European support of the VO framework, and for the preparation of how the VO technologies fit within the new emerging open science initiatives such as the EOSC. In these events, the essential competences were shared with the community, in an interactive and collaborative environment.
+
+Some of the specific topics covered were: the management of the documentation of the IVOA where the standards are defined; the maintenance of the Simple Cone Search protocols;  data curation and preservation, in particular the use of metadata that describes the provenance of a set of data \citep{2026ivoa.spec.0331L}. Astronomy specific topics related to the publishing of simulation data were discussed, including the protocol for access to data on spectral emission/absorption line data, and embedding of metatdata in geometrical sky coverage metadata.
+
+Topics in Hack-a-thons included the use of AI in VO protocols and standards. Specific presentations and discussions were held on the Model Context Protocol (MCP) open standard for AI, and also the use of OpenAPI to describe web service interfaces. The use of FAIR assessment tools, such as those of the OSTRAILS project was presented, as well as the use of FAIR vocabularies with OntoPortal. 
+
+\subsection{Scientific Training Events}
+
+The two Astro-CC training events supported the use of VO services and tools for scientific research. The program included introductory lectures followed by hands-on tutorials and presentations of real scientific use-cases. Participants were selected via an application process in which they proposed a scientific research project to be pursued in the event with the help of VO experts. Each event attracted 48 participants. The hands-on tutorials were on the topics of:
 
 \begin{itemize}
-\checklistitemize
 
-\item References must all use BibTeX entries in a .bib file. No use of \verb"\bibitem"! (Even though some older ASP templates have them.) (See References.)
-\item All references must be cited in the text, usually using \verb"\citet" or \verb"\citep".  Do not use \verb"\cite". (See References.)
-\item No LaTeX warnings. Particularly, no overfull hboxes or unresolved references. (See LaTeX warnings and errors.)
-\item No use of \verb"\usepackage" except for \verb"\usepackage{asp2023}". (See LaTeX packages and commands.)
-\item No use of \verb"\renewcommand" or \verb"\renewenvironment". (See LaTeX packages and commands.)
-\item Arguments to \verb"\citep" etc., should use ADS type references where possible, fall back on <author><year> or something suitably unique if not. (See References.)
-\item References in the text are all generated automatically (using \verb"\citep" etc), not put in explicitly as ordinary text that just looks like a generated reference. (See References.)
-\item Definitely no LaTeX errors. (See LaTeX warnings and errors.)
-\item Paper is the right length. References don't spill over into one more page. (See Length of Paper.)
-\item Paper has an abstract. (See Length of Paper.)
-\item References are to things that actually exist and can be expected to continue to exist. Not papers ``in preparation'' or URLs for blog items. (See References.)
-\item Graphics files have to be .eps encapsulated Postscript format. Yes they do! Sorry, but they do. (See Figures.)
-\item Name all the files properly:- figures are <paper>\_f<n>.eps, eg O1-3\_f1.eps. Paper names use dashes not periods, O1-3.tex not O1.3.tex. Posters now use the same naming convention as oral papers, e.g.\ X3-21. (See File names and Paper IDs.)
-\item Figure captions should make sense if the figure is printed in monochrome - because it will be! (See Figures.)
-\item Figures are legible at the size ADASS Proceedings volumes are printed, which is quite small. (See Figures.)
-\item Copyright forms signed and filled out - don't use electronic signatures. (See Miscellany.)
-\item Author lists follow the correct format: comma separated, with an `and' for the final author. (See Authors and Affiliations.)
-\item The first author of the paper must be the person who presented the paper at the conference. (See Authors and Affiliations.)
-\item No repetition of affiliations - list each organisation once, with multiple e-mail addresses if you really must. (See Authors and Affiliations.)
-\item Running heads should fit in the same horizontal space as the text does, not pushing the page numbers over to the right. (See LaTeX warnings and errors.)
-\item Run through a spelling checker. (I know that can be tricky with LaTeX.) (See Content and Typesetting.)
-\item Proofread, or have the text proofread, to check for proper English usage. In particular, note that ``allows to'' is not conventional English, and English uses articles (`a',`an',`the') in places where other languages, particularly Eastern European languages, don't have them. (See Content and Typesetting.)
+\item CDS services - a tutorial on web-based and Python-based access to the services SIMBAD, VizieR and Aladin.
+
+\item  The TOPCAT (Tool for OPerations on Catalogues And Tables) VO-friendly desktop application for manipulating tables in astronomy.
+
+\item VOSA (Virtual Observatory SED Analyzer), the Spanish Virtual Observatory (SVO) tool developed to estimate stellar physical parameters by fitting spectral energy distributions. 
+
+\item ADQL The Astronomical Data Query Language (ADQL) which provides a unified way of accessing tabular datasets across data archives.
+
+\item VESPA (Virtual European Solar and Planetary Access) tutorial on advanced methods for accessing and analyzing planetary science data.
+
+\item Space-Time Multi-Order Coverages (ST-MOCs) to access and combine datasets based on both spatial and temporal criteria, including the construction and manipulation of ST-MOCs to perform data discovery.
+    
 \end{itemize}
 
-\section{Compiling}
-It is highly recommended that all figures be non-`eps' format, i.e., `png' or `jpg.'  For this case, compiling this article is done simply by using the command \texttt{pdflatex} at least twice on the command line from inside the same folder as the article LaTeX `.tex' file.  If there are references to `eps' image files, pdfLaTeX will not work, and the images should be converted to a non-`eps' type of image file format.
+There was an increased emphasis on the use of Python notebooks, and a demonstration of the EOSC EU Node notebook service. The participants were encouraged to apply the skills obtained toward their own projects. Dedicated time was allocated to assisting the participants in these projects, and also to feedback on the event and needs for new tutorials and functionalities.
 
-\section{Text}
-Sometimes you just need to have different styles of fonts.  \emph{Sometimes you just need to have different styles of fonts.} \textbf{Sometimes you just need to have different styles of fonts.}
+\subsection{European Data Provider Forum}
 
-Sometimes you just need to have different sizes of fonts.  {\small Sometimes you just need to have different sizes of fonts.} {\footnotesize Sometimes you just need to have different sizes of fonts.}  It would be very rare to require larger fonts within an ASP volume.
+The Data Provider Forum (38 participants) provided a space to discuss shared challenges in data publication, in particular to discuss different approaches, solutions, and lessons learned. Importantly it fostered engagement between peers and helped build connections across projects and infrastructures. 
 
-Do \emph{not} reduce the size of the main text font to try to squeeze more content into the paper. It will be restored by the editors and the paper will be rejected as too long.
+The hands-on sessions provided practical advice on various data publishing tools. This included the GAVO Data Center Helper Suite (DaCHS\footnote{\url{https://docs.g-vo.org/DaCHS/}}) which is a publishing suite that includes a flexible component for ingesting and mapping data, integrated metadata handling with a publishing registry, and support for many VO protocols and standards. A tutorial on
+the Hierarchical Progressive Survey (HiPS) systems shared expertise on how to create and publish sky survey data and introduced the new capabilities for the use of HiPS for 3-dimensional data. A tutorial showed participants how to set up an EPN-TAP service, to make solar or planetary data findable in the VO. A tutorial showed how to set up and publish a HAPI (Heliophysics Data Application Programmer's Interface) service, a simple heliophysics time-series access protocol. Another session was held on publishing data with Daiquiri, a Python based framework for the publication of astrophysical data. A general hands-on was also held on how to register your data in the VO.
 
-\section{Math}
-Sometimes authors include formulas inside the main text which should always be enclosed within \$ signs.  Look at the Pythagorean Formula $a^2 + b^2 = c^2$.
+\section{Conclusions}
 
-Sometimes authors include formulas on their own lines.  This example uses the \verb"displaymath" environment which does not include an equation number.  To include an equation number, use the \verb"equation" environment.
-\begin{displaymath}
-c = \sqrt{a^2 + b^2} \qquad \textrm{Pythagorean Theorem}
-\end{displaymath}
+We find that engaging the community works best when it is supported by in-person interactive events. In terms of 'competence centre' activities, we validate the importance of these events for maintaining and spreading the expertise. In terms of sustainability, we identify that these activities should be included as part of the astronomy and space sciences community efforts toward open science. In particular a continuing program should be part of a competence centre, or in some way integrated into an EOSC node.
 
-\section{Lists}
-\label{ex_lists}
-There are a lot of ways to make lists including itemized lists with bullets, for which you use  (\verb"\begin{itemize}"), numbered lists (\verb"\begin{enumerate}"), and description lists (\verb"\begin{description}").  This is an example of an itemized list.
+\acknowledgements The OSCARS project has received funding from the Euro- pean Commission’s Horizon Europe Research and Innovation programme under grant agreement No.101129751. The Astro-CC Pilot project has been funded through the first Cascading Grants call of the OSCARS project.
 
-\subsection{Itemized Lists}
-Here is an itemized list:
-\begin{itemize}
-\item Item 1
-\item Item 2
-\end{itemize}
-
-
-\section{Table}
-Here is an example table that has three colums with various justification and row spacing.
-
-\begin{table}[!ht]
-\caption{Tables in \LaTeXe}
-\smallskip
-\begin{center}
-{\small
-\begin{tabular}{llc}  % l = left, c = centered
-\tableline
-\noalign{\smallskip}
-First Column & Second Column & Third Column:\\
-\noalign{\smallskip}
-\tableline
-\noalign{\smallskip}
-First Row, First Column & First Row, Second Column & First Row, Third Column \\
-Second Row, First Column & Second Row, Second Column & Second Row, Third Column \\
-Third Row, First Column & Third Row, Second Column & Third Row, Third Column \\
-\noalign{\smallskip}
-\tableline % Sometimes you just need a line between table rows
-\noalign{\smallskip}
-Fourth Row, First Column & ~ & Fourth Row, Third Column \\ % Sometimes you have empty cells
-\noalign{\smallskip} % Sometimes you just need space between table rows
-Fifth Row First Column & Fifth Row, Second Column & Fifth Row, Third Column\\ % No \\ if the last row
-\noalign{\smallskip}
-\tableline\
-\end{tabular}
-}
-\end{center}
-\end{table}
-\noindent These tables can get a little messy, but this format is the most common.
-
-\section{Images}
-For some figures, see Figures \ref{ex_fig1}- \ref{ex_fig3}.
-
-These figures have been converted to the `png' image format.  Notice
-that the references to the figures do not need to include the file
-extension and that the pdfLaTeX compiler recognizes the non-`eps'
-image files.
-
- 
-\articlefigure[width=0.65\textwidth]{example.jpg}{ex_fig1}{Welcome to 1365.  Size adjusted to be a little smaller than full.}
-% It is possible to reduce the size of a figure among other changes (see the instructions).  Here is an example:
-% \articlefigure[width=.5\textwidth]{example_image}{ex_fig1_reduced}{Welcome to 1953 a little smaller.}
-
-\articlefiguretwo{example}{example}{ex_fig2}{Now there are two of them.  \emph{Left:} An image from long ago.  \emph{Right:} The same exact thing.}
-% There is a figure command allowing for three figures:
-% \articlefigurethree{example.eps}{example.eps}{example.eps}{ex_fig1_triple}{Now there are three of them.}
-
-\articlefigurefour{example}{example}{example}{example}{ex_fig3}{Now four of them?}
-
-\clearpage % To force this stuff to happen by this point in the text, otherwise these will probably end up after the references.
-
-There are also the landscape versions \verb"\articlelandscapefigure" and \\
-\verb"\articlelandscapefiguretwo" which are further described in the instructions.
-
-\section{References}
-References must be provided in BibTeX format, in a .bib file, and should usually be referenced using \verb"\citet" or \verb"\citep". The file example.bib supplied with this template is taken from an ADASS 2015 paper, and includes references to previous ADASS proceedings 
-\citep[such as][]{1999ASPC..172..487P} and to papers in what was then the current 2015 proceedings (e.g.\ \citet{O11-4_adassxxv}). Note that the `TBD' entries that appear for papers in the current proceedings will be dealt with by the ADASS editors when the final volume is produced. The example .bib file has a large number of references unused by this template file; such unused references have been left in as an example, but should be removed before a paper is submitted.
-
-\section{Conference Photographs}
-
-At the end of this template you may find a commented line with the bookpartphoto where the editors could decided to add a conference photo,
-might there be enough room at the end of your paper. Leave this comment in, do not supply your own photos in this paper but contact the editors
-if you have some interesting shots.
-
-\acknowledgements The ASP would like to thank the dedicated researchers who are publishing with the ASP.  It will make things a lot easier if you keep this text on the same line as the \verb"\acknowledgements" command. Place it just before the bibliography. It's optional of course.
 
 
 \bibliography{P608}  % For BibTex
