@@ -34,11 +34,11 @@
 % Use mixed case type for the shortened title
 % Ensure shortened title does not cause an overfull hbox LaTeX error
 % See ASPmanual2010.pdf 2.1.4  and ManuscriptInstructions.pdf for more details
-\markboth{Author1, Author2, and Author3}{Short Title}
+\markboth{Grange et al.}{keeping astronomical collaborations alive}
 
 \begin{document}
 
-\title{ADASS Author Template with Long Title}
+\title{Beyond the grant: keeping astronomical collaborations alive}
 
 % Note the position of the comma between the author name and the 
 % affiliation number.
@@ -49,14 +49,14 @@
 % authors share an affiliation this should be in a single \affil which can then
 % be referenced for several author names. If only one affiliation, no footnotes are needed.
 % See ManuscriptInstructions.pdf and ASP's manual2010.pdf 3.1.4 for more details
-\author{Sample~Author1,$^1$ Sample~Author2,$^2$ and Sample~Author3$^2$}
-\affil{$^1$Institution Name, Institution City, State/Province, Country; \email{AuthorEmail@email.edu}}
-\affil{$^2$Institution Name, Institution City, State/Province, Country}
+\author{Yan~G.~Grange}%,$^1$ Sample~Author2,$^2$ and Sample~Author3$^2$}
+\affil{$^1$ASTRON, The Netherlands Institute for Radio Astronomy, Postbus 2, 7990 AA Dwingeloo, The Netherlands; \email{grange@astron.nl}}
+%\affil{$^2$Institution Name, Institution City, State/Province, Country}
 
 % This section is for ADS Processing.  There must be one line per author. paperauthor has 9 arguments.
-\paperauthor{Sample~Author1}{Author1Email@email.edu}{ORCID_Or_Blank}{Author1 Institution}{Author1 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author2}{Author2Email@email.edu}{ORCID_Or_Blank}{Author2 Institution}{Author2 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author3}{Author3Email@email.edu}{ORCID_Or_Blank}{Author3 Institution}{Author3 Department}{City}{State/Province}{Postal Code}{Country}
+\paperauthor{Yan~G.~Grange}{grange@astron.nl}{0000-0001-5125-9539}{ASTRON}{Research and Development}{Dwingeloo}{}{7991PD}{The Netherlands}
+%\paperauthor{Sample~Author2}{Author2Email@email.edu}{ORCID_Or_Blank}{Author2 Institution}{Author2 Department}{City}{State/Province}{Postal Code}{Country}
+%\paperauthor{Sample~Author3}{Author3Email@email.edu}{ORCID_Or_Blank}{Author3 Institution}{Author3 Department}{City}{State/Province}{Postal Code}{Country}
 
 % There should be one \aindex line (commented out) for each author. These are used to
 % build up the author index for the Proceedings. The surname must come first, followed by
@@ -69,20 +69,19 @@
 %\aindex{FistAuthor1,~S.~A.}
 %\aindex{Author2,~S.~B.}
 %\aindex{Author3,~S.}
-
-
 \begin{abstract}
-This is the ADASS 2025 author template file.  This is based on the
-Astronomical Society of the Pacific (ASP) 2021 template, but has been
-modified to reflect the specific ADASS requirements.
+Many astronomical software systems are built by collaborations. Some collaborations, however, are created around funded projects and remain active only for as long as that funding continues. When the funding ends, the collaboration often ends with it. Software may become unmaintained, and cross-institutional networks that support discussion and provide grounds future collaboration may dissolve.
+\par In this Birds of a Feather session, held at ADASS XXXVI in Perth, we explored what makes such collaborations last and why others fail. The session was centred around a panel discussion with representatives from Astropy, the International Virtual Observatory Alliance (IVOA), and the SKA Regional Centre Network (SRCNet), together with the audience present at the session. In this paper we summarise the discussion and draw up some recommendations for running an effective, long-term collaborative development effort.
 \end{abstract}
-
 % These lines show examples of subject index entries. At this stage these have to commented
 % out, and need to be on separate lines. Eventually, they will be automatically uncommented
 % and used to generate entries in the Subject Index at the end of the Proceedings volume.
 % Don't leave these in! - replace them with ones relevant to your paper.
-%\ssindex{FOOBAR!conference!ADASS 2019}
-%\ssindex{FOOBAR!organisations!ASP}
+%\ssindex{international collaboration}
+%\ssindex{software!development!management}
+%\ssindex{software!project management}
+%\ssindex{libraries!Astropy}
+%\ssindex{International Virtual Observatory Alliance (IVOA)}
 
 % These lines show examples of ASCL index entries. At this stage these have to commented
 % out, and need to be on separate lines. Eventually, they will be automatically uncommented
@@ -90,138 +89,43 @@ modified to reflect the specific ADASS requirements.
 % The ascl.py command will scan your paper on possible code names.
 % Don't leave these in! - replace them with ones relevant to your paper.
 %\ooindex{FOOBAR, ascl:1101.010}
-
-
-\section{The Template}
-To fill in this template, make sure that you read and follow the ASPCS Instructions for Authors and Editors available for download online. Further hints and tips for including graphics, tables, citations, and other formatting helps are available there. With this template, you should have received a copy of the specific ADASS manuscript instructions, and you should also read these.
-
-\subsection{The Author Checklist}
-The following checklist should be followed when writing a submission to a conference proceedings to be published by the ASP for ADASS. The references are to sections in the ADASS manuscript instructions.\footnote{Most URLs should be in a footnote like this one.  In this case, you can download the online material from \url{http://www.adass.org}.} 
-
+\section{Introduction}
+Scientific software is very often the result of a collaborative development effort. In several cases, collaborations begin as funded projects with clear goals and deliverables, or as a group of enthusiastic volunteers gathering around a common goal. When the funding ends, or volunteers lose interest, collaborations may disband, and the software may cease to be centrally maintained.
+\par The end of a collaboration does not only affect the software itself. In the process of collaboration, valuable connections are formed. These networks help participants understand the broader context of their work, connect with developers of similar systems, develop common methodologies, reuse code across institutions and observatories, and find employment.
+\par Astropy, the IVOA, and SRCNet illustrate different approaches to sustaining astronomical software and infrastructure collaborations:
 \begin{itemize}
-\checklistitemize
-
-\item References must all use BibTeX entries in a .bib file. No use of \verb"\bibitem"! (Even though some older ASP templates have them.) (See References.)
-\item All references must be cited in the text, usually using \verb"\citet" or \verb"\citep".  Do not use \verb"\cite". (See References.)
-\item No LaTeX warnings. Particularly, no overfull hboxes or unresolved references. (See LaTeX warnings and errors.)
-\item No use of \verb"\usepackage" except for \verb"\usepackage{asp2023}". (See LaTeX packages and commands.)
-\item No use of \verb"\renewcommand" or \verb"\renewenvironment". (See LaTeX packages and commands.)
-\item Arguments to \verb"\citep" etc., should use ADS type references where possible, fall back on <author><year> or something suitably unique if not. (See References.)
-\item References in the text are all generated automatically (using \verb"\citep" etc), not put in explicitly as ordinary text that just looks like a generated reference. (See References.)
-\item Definitely no LaTeX errors. (See LaTeX warnings and errors.)
-\item Paper is the right length. References don't spill over into one more page. (See Length of Paper.)
-\item Paper has an abstract. (See Length of Paper.)
-\item References are to things that actually exist and can be expected to continue to exist. Not papers ``in preparation'' or URLs for blog items. (See References.)
-\item Graphics files have to be .eps encapsulated Postscript format. Yes they do! Sorry, but they do. (See Figures.)
-\item Name all the files properly:- figures are <paper>\_f<n>.eps, eg O1-3\_f1.eps. Paper names use dashes not periods, O1-3.tex not O1.3.tex. Posters now use the same naming convention as oral papers, e.g.\ X3-21. (See File names and Paper IDs.)
-\item Figure captions should make sense if the figure is printed in monochrome - because it will be! (See Figures.)
-\item Figures are legible at the size ADASS Proceedings volumes are printed, which is quite small. (See Figures.)
-\item Copyright forms signed and filled out - don't use electronic signatures. (See Miscellany.)
-\item Author lists follow the correct format: comma separated, with an `and' for the final author. (See Authors and Affiliations.)
-\item The first author of the paper must be the person who presented the paper at the conference. (See Authors and Affiliations.)
-\item No repetition of affiliations - list each organisation once, with multiple e-mail addresses if you really must. (See Authors and Affiliations.)
-\item Running heads should fit in the same horizontal space as the text does, not pushing the page numbers over to the right. (See LaTeX warnings and errors.)
-\item Run through a spelling checker. (I know that can be tricky with LaTeX.) (See Content and Typesetting.)
-\item Proofread, or have the text proofread, to check for proper English usage. In particular, note that ``allows to'' is not conventional English, and English uses articles (`a',`an',`the') in places where other languages, particularly Eastern European languages, don't have them. (See Content and Typesetting.)
+    \item The Astropy consortium, which develops the Astropy software suite. Astropy provides an open-source Python library that is widely used throughout the astronomical community \citep{2013A&A...558A..33A}.
+    \item The International Virtual Observatory Alliance (IVOA)\footnote{\url{https://ivoa.net/}}, which defines standards that can be used to find and access astronomical data. 
+    \item The SKA Regional Centre Network \citep[SRCNet;][]{2024eas..conf.2549B}, which aims at developing the system that will be used to provide user access to the data coming out of SKA, and the means to process it.
 \end{itemize}
+These three collaborations illustrate contrasting funding and organisational models. The Astropy consortium, which obtained base funding over the years, still heavily relies on volunteers. The IVOA has been defining standards since 2002, and brings together many of the world's major astronomy data centres to shape the way in which astronomical data products are shared. The SRCNet relies of in-kind contribution, locally funded by SKA member states.
+\par This paper reports on a Birds of a Feather session, which featured a discussion between representatives of these three projects and the audience.
 
-\section{Compiling}
-It is highly recommended that all figures be non-`eps' format, i.e., `png' or `jpg.'  For this case, compiling this article is done simply by using the command \texttt{pdflatex} at least twice on the command line from inside the same folder as the article LaTeX `.tex' file.  If there are references to `eps' image files, pdfLaTeX will not work, and the images should be converted to a non-`eps' type of image file format.
+\section{Project coordination}
+\par The first topic of discussion revolved around decision making and how to balance autonomy and coordination. Too little coordination can leave essential work unclaimed, while overly prescriptive management can undermine motivation. This point is well illustrated by Astropy. As other projects came to depend on Astropy, necessary but unpopular tasks remained undone for years. In some cases, nobody stepped forward even when there was money to pay for the work. The project introduced a roadmap and objective-setting process, retaining community voting and flexibility for urgent work such as fixing issues that block downstream projects.
+\par Within the IVOA, the higher-level prioritisation is done by the standing Committee for Scientific Priorities (CSP). The decision making is delegated to the working groups that work on developing the standards. In SRCNet, the high-level long-term goals are set by the project management, leaving the technical direction and decision power to the teams. The two levels regularly sync to align the planning. 
+\par Both Astropy and SRCNet started out with a strong focus on team autonomy. Over the years it became clear that more coordination and management were needed. Even long-standing collaborators who had resisted management sometimes called for more top-level coordination. Both projects took care to retain developers' autonomy for any decision that does not require higher-level coordination.
+\par An essential part of coordination is communication, which comes with its own trade-off. Building trust between teams and the project leadership requires time and careful communication to ensure that everybody's voice is heard before decisions are made.  At the same time, as a development team, you want to move fast and just build things. Taking time for appropriate communication on decision making then feels like hampering development. This trade-off requires clarity about who decides what, although there is no universal rule for when to seek agreement and when to act.
 
-\section{Text}
-Sometimes you just need to have different styles of fonts.  \emph{Sometimes you just need to have different styles of fonts.} \textbf{Sometimes you just need to have different styles of fonts.}
+\section{Experimentation and operations}
+\par Unconventional ideas and experiments can lead to great improvements, but should be weighed against operational project goals. Finding motivated people to work on experimentation is generally easier than finding people to maintain a system or code base. Also, the funding landscape is typically geared towards the experimental and early phases of development, which also makes it hard to obtain in-kind contributions for pure operational work.
+\par However, when others start to rely on the software and systems developed in a collaboration, more weight needs to be put on pure operational goals like reliability or backwards compatibility. This does shift the attention away from exploratory work, which may constrain further innovation. 
+\par The pressure on operations becomes more immediate for SRCNet as delivery is becoming critical. Astropy managed to secure funding from NASA to support its day-to-day operations. Astropy uses separate internal funding calls for innovation and operations. However, contributions are still very welcome, even if funding is declined. Within the IVOA, standards development and software implementation are separated: the organisation defines standards, while member institutes implement them and report practical problems that inform revisions or potential improvements.
+\par The Astropy example suggests that it can be worth the effort to carefully check calls for scope and applicability to operational funding. The panellists recommended reserving at least 10\% of effort for innovation when a collaboration moves into an operational state, particularly under delivery pressure. How easy this is to achieve also depends on people's ability to allocate their own effort, which is often shaped by government funding or set by managers.
 
-Sometimes you just need to have different sizes of fonts.  {\small Sometimes you just need to have different sizes of fonts.} {\footnotesize Sometimes you just need to have different sizes of fonts.}  It would be very rare to require larger fonts within an ASP volume.
+\section{Keeping people engaged}
+\articlefiguretwo{B601_f1a.png}{B601_f1b.png}{fig:B601_f1}{Word clouds of answers to two questions. \emph{Left:} "Why join an existing collaboration without funding?" With the exception of FOMO, all answers appeared once in the submitted data. \emph{Right:} "What made you give up on a project in the past?" Each answer was submitted once.}
+\par The reasons for people to join a project, stay involved or leave vary. The audience was asked two questions \footnote{using an online poll; \url{https://omul.app}}. Word clouds generated based on the answers are shown in Fig. \ref{fig:B601_f1}. Responses highlighted the need for the result itself, enjoyment of the work (self-motivation, fun, freedom), and the expectation that the project can be of use to participants beyond the actual outcome (networking, future funding, opportunities to learn or career opportunities). Notably, FOMO\footnote{Fear Of Missing Out} appeared twice.
+\par Reasons for leaving projects can be summarised as issues with management (poor management, poor leadership, lack of accountability or transparency), disagreements with the direction (technical choices, refusal to accept coding standards), social considerations (expertise no longer welcomed, culture), competing priorities or time constraints (other priorities, insufficient time or greater time demands than anticipated), or completion of the work or the end of the need for a contributor's expertise.
+\par Within SRCNet, people are provided as in-kind contributions by their institutions, based on national funding. Reasons for joining SRCNet are the belief that they can reuse the work done in the project and the greater good of strengthening the field of radio astronomy. Anticipated benefits to participating countries once SKA begins observations also make fear of missing out an incentive. Many people join the Astropy community as volunteers because of enthusiasm or belief in the project goals. In some cases, however, their work becomes part of their formal job duties. People join the IVOA because they see benefit in having appropriate standards, or want to make sure their needs are covered.
 
-Do \emph{not} reduce the size of the main text font to try to squeeze more content into the paper. It will be restored by the editors and the paper will be rejected as too long.
+\section{Conclusions and recommendations}
+\par Projects like these, which rely heavily on volunteers or in-kind contributions by institutions, are challenging to keep running. Generally, the following considerations can help in making a collaboration a long-term success: (i) coordination and communication are key to the success of a project, as is making sure the technical participants retain their autonomy. Poor management and poorly communicated decisions are important reasons for people to leave. (ii) Even though many volunteers participate because they enjoy it, fun is not enough and making sure the project is delivering a useful outcome is essential. To this end, attention should be given to operations and maintenance, while also making sure time can be spent on innovation work. (iii) People also care about other opportunities the project offers them to network, learn, collaborate and shape their careers. This requires a welcoming culture; an unwelcoming culture drives people away.
+\par The discussion could not cover all topics; audience feedback highlighted smaller-team and remote collaboration as areas that could offer complementary insights and may be a good basis for a future discussion.
 
-\section{Math}
-Sometimes authors include formulas inside the main text which should always be enclosed within \$ signs.  Look at the Pythagorean Formula $a^2 + b^2 = c^2$.
+\paragraph{AI disclaimer} The session recording was processed using local models for transcription (Whisper v3) diaritisation (pyannote) and summarising (Ornith 1.5). 
 
-Sometimes authors include formulas on their own lines.  This example uses the \verb"displaymath" environment which does not include an equation number.  To include an equation number, use the \verb"equation" environment.
-\begin{displaymath}
-c = \sqrt{a^2 + b^2} \qquad \textrm{Pythagorean Theorem}
-\end{displaymath}
-
-\section{Lists}
-\label{ex_lists}
-There are a lot of ways to make lists including itemized lists with bullets, for which you use  (\verb"\begin{itemize}"), numbered lists (\verb"\begin{enumerate}"), and description lists (\verb"\begin{description}").  This is an example of an itemized list.
-
-\subsection{Itemized Lists}
-Here is an itemized list:
-\begin{itemize}
-\item Item 1
-\item Item 2
-\end{itemize}
-
-
-\section{Table}
-Here is an example table that has three colums with various justification and row spacing.
-
-\begin{table}[!ht]
-\caption{Tables in \LaTeXe}
-\smallskip
-\begin{center}
-{\small
-\begin{tabular}{llc}  % l = left, c = centered
-\tableline
-\noalign{\smallskip}
-First Column & Second Column & Third Column:\\
-\noalign{\smallskip}
-\tableline
-\noalign{\smallskip}
-First Row, First Column & First Row, Second Column & First Row, Third Column \\
-Second Row, First Column & Second Row, Second Column & Second Row, Third Column \\
-Third Row, First Column & Third Row, Second Column & Third Row, Third Column \\
-\noalign{\smallskip}
-\tableline % Sometimes you just need a line between table rows
-\noalign{\smallskip}
-Fourth Row, First Column & ~ & Fourth Row, Third Column \\ % Sometimes you have empty cells
-\noalign{\smallskip} % Sometimes you just need space between table rows
-Fifth Row First Column & Fifth Row, Second Column & Fifth Row, Third Column\\ % No \\ if the last row
-\noalign{\smallskip}
-\tableline\
-\end{tabular}
-}
-\end{center}
-\end{table}
-\noindent These tables can get a little messy, but this format is the most common.
-
-\section{Images}
-For some figures, see Figures \ref{ex_fig1}- \ref{ex_fig3}.
-
-These figures have been converted to the `png' image format.  Notice
-that the references to the figures do not need to include the file
-extension and that the pdfLaTeX compiler recognizes the non-`eps'
-image files.
-
- 
-\articlefigure[width=0.65\textwidth]{example.jpg}{ex_fig1}{Welcome to 1365.  Size adjusted to be a little smaller than full.}
-% It is possible to reduce the size of a figure among other changes (see the instructions).  Here is an example:
-% \articlefigure[width=.5\textwidth]{example_image}{ex_fig1_reduced}{Welcome to 1953 a little smaller.}
-
-\articlefiguretwo{example}{example}{ex_fig2}{Now there are two of them.  \emph{Left:} An image from long ago.  \emph{Right:} The same exact thing.}
-% There is a figure command allowing for three figures:
-% \articlefigurethree{example.eps}{example.eps}{example.eps}{ex_fig1_triple}{Now there are three of them.}
-
-\articlefigurefour{example}{example}{example}{example}{ex_fig3}{Now four of them?}
-
-\clearpage % To force this stuff to happen by this point in the text, otherwise these will probably end up after the references.
-
-There are also the landscape versions \verb"\articlelandscapefigure" and \\
-\verb"\articlelandscapefiguretwo" which are further described in the instructions.
-
-\section{References}
-References must be provided in BibTeX format, in a .bib file, and should usually be referenced using \verb"\citet" or \verb"\citep". The file example.bib supplied with this template is taken from an ADASS 2015 paper, and includes references to previous ADASS proceedings 
-\citep[such as][]{1999ASPC..172..487P} and to papers in what was then the current 2015 proceedings (e.g.\ \citet{O11-4_adassxxv}). Note that the `TBD' entries that appear for papers in the current proceedings will be dealt with by the ADASS editors when the final volume is produced. The example .bib file has a large number of references unused by this template file; such unused references have been left in as an example, but should be removed before a paper is submitted.
-
-\section{Conference Photographs}
-
-At the end of this template you may find a commented line with the bookpartphoto where the editors could decided to add a conference photo,
-might there be enough room at the end of your paper. Leave this comment in, do not supply your own photos in this paper but contact the editors
-if you have some interesting shots.
-
-\acknowledgements The ASP would like to thank the dedicated researchers who are publishing with the ASP.  It will make things a lot easier if you keep this text on the same line as the \verb"\acknowledgements" command. Place it just before the bibliography. It's optional of course.
+\acknowledgements The authors thank the panellists Kelle Cruz (Astropy), Bruce Berriman (IVOA), and Janneke de Boer (SRCNet) for the interesting discussion.
 
 
 \bibliography{B601}  % For BibTex
