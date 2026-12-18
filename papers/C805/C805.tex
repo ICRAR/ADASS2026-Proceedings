@@ -34,11 +34,15 @@
 % Use mixed case type for the shortened title
 % Ensure shortened title does not cause an overfull hbox LaTeX error
 % See ASPmanual2010.pdf 2.1.4  and ManuscriptInstructions.pdf for more details
-\markboth{Author1, Author2, and Author3}{Short Title}
+\markboth{Eigenbrot}{\texttt{solar-wavelength-calibration}}
 
 \begin{document}
 
-\title{ADASS Author Template with Long Title}
+\newcommand{\swc}{\texttt{solar\allowbreak -\allowbreak wavelength\allowbreak -\allowbreak calibration}}
+\newcommand{\WCP}{\texttt{Wavelength\allowbreak Calibration\allowbreak Parameters}}
+\newcommand{\WCF}{\texttt{Wavelength\allowbreak Calibration\allowbreak Fitter}}
+
+\title{\swc: A New Tool for Computing Wavelength Solutions of Solar Spectra}
 
 % Note the position of the comma between the author name and the 
 % affiliation number.
@@ -49,14 +53,11 @@
 % authors share an affiliation this should be in a single \affil which can then
 % be referenced for several author names. If only one affiliation, no footnotes are needed.
 % See ManuscriptInstructions.pdf and ASP's manual2010.pdf 3.1.4 for more details
-\author{Sample~Author1,$^1$ Sample~Author2,$^2$ and Sample~Author3$^2$}
-\affil{$^1$Institution Name, Institution City, State/Province, Country; \email{AuthorEmail@email.edu}}
-\affil{$^2$Institution Name, Institution City, State/Province, Country}
+\author{Arthur~D.~Eigenbrot$^1$}
+\affil{$^1$National Solar Observatory, Boulder CO, USA; \email{aeigenbrot@nso.edu}}
 
 % This section is for ADS Processing.  There must be one line per author. paperauthor has 9 arguments.
-\paperauthor{Sample~Author1}{Author1Email@email.edu}{ORCID_Or_Blank}{Author1 Institution}{Author1 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author2}{Author2Email@email.edu}{ORCID_Or_Blank}{Author2 Institution}{Author2 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author3}{Author3Email@email.edu}{ORCID_Or_Blank}{Author3 Institution}{Author3 Department}{City}{State/Province}{Postal Code}{Country}
+\paperauthor{Arthur~D.~Eigenbrot}{aeigenbrot@nso.edu}{0000-0003-0810-4368}{National Solar Observatory}{}{Boulder}{Colorado}{80309}{United States of America}
 
 % There should be one \aindex line (commented out) for each author. These are used to
 % build up the author index for the Proceedings. The surname must come first, followed by
@@ -66,165 +67,151 @@
 % The Aindex.py command willl create them for you after you have constructed the \author
 % The first entry should be the first author, for bold-facing the author index page-reference
 
-%\aindex{FistAuthor1,~S.~A.}
-%\aindex{Author2,~S.~B.}
-%\aindex{Author3,~S.}
-
+%\aindex{Eigenbrot,~A.~D.}
 
 \begin{abstract}
-This is the ADASS 2025 author template file.  This is based on the
-Astronomical Society of the Pacific (ASP) 2021 template, but has been
-modified to reflect the specific ADASS requirements.
+Spectroscopic data require accurate wavelength solutions to fully unlock their scientific potential. While there are many tools for fitting wavelength solutions, there are no tools tailored specifically for solar data. In this paper we present a new Python package called \swc{}, maintained by the Daniel K. Inouye Solar Telescope's Data Center and designed to accurately fit wavelength solutions to spectroscopic observations of the Sun. The novel features of this package include the use of a solar spectral atlas (as opposed to line lists) and the explicit treatment of telluric lines (with varying intensity and an optional Doppler offset). Additionally, the parametrization of the wavelength solution does not use polynomials, as is common in other tools, but rather relies on a physically motivated model with fit parameters corresponding to the optical  characteristics of the spectrograph. As a result, the final fit is fully compliant with the FITS parametrization of non-linear wavelength axes for grating data (\verb|AWAV-GRA|), eliminating the need to interpolate data onto a linear grid.
 \end{abstract}
 
 % These lines show examples of subject index entries. At this stage these have to commented
 % out, and need to be on separate lines. Eventually, they will be automatically uncommented
 % and used to generate entries in the Subject Index at the end of the Proceedings volume.
 % Don't leave these in! - replace them with ones relevant to your paper.
-%\ssindex{FOOBAR!conference!ADASS 2019}
-%\ssindex{FOOBAR!organisations!ASP}
+%\ssindex{astronomy!solar}
+%\ssindex{astronomy!spectra}
+%\ssindex{software!spectral analysis}
+%\ssindex{calibration!wavelength}
+%\ssindex{data formats!FITS!WCS}
 
 % These lines show examples of ASCL index entries. At this stage these have to commented
 % out, and need to be on separate lines. Eventually, they will be automatically uncommented
 % and used to generate entries in the ASCL Index at the end of the Proceedings volume.
 % The ascl.py command will scan your paper on possible code names.
 % Don't leave these in! - replace them with ones relevant to your paper.
-%\ooindex{FOOBAR, ascl:1101.010}
+%\ooindex{Spectra, ascl:1701.003}
+%\ooindex{SPECTRUM, ascl:9910.002}
 
+\section{Introduction}
+\swc{} is a Python package designed to match observed solar spectra to a reference solar atlas in order to produce a mapping from raw pixel index to absolute wavelength value (the ``wavelength solution'').
+While there are already many software options for computing wavelength solutions \citep[e.g.,][]{spectroflat, specreduce, astropy_tutorial} there are none that are focused on the specific challenges and considerations posed by solar spectra.
+In particular, because solar telescopes can easily record spectra of the Sun, \swc{} uses a full solar atlas as its reference spectrum (in contrast to arc lamp line lists commonly used in nighttime astronomy).
+Furthermore, this package explicitly fits the presence of telluric lines in the input spectrum and has parameters to vary their strength and relative Doppler offset.
 
-\section{The Template}
-To fill in this template, make sure that you read and follow the ASPCS Instructions for Authors and Editors available for download online. Further hints and tips for including graphics, tables, citations, and other formatting helps are available there. With this template, you should have received a copy of the specific ADASS manuscript instructions, and you should also read these.
+In addition to capabilities more tailored to solar spectra, \swc{} has unique features that make it a useful wavelength-fitter in any context.
+Most importantly is the parametrization of the wavelength solution using the FITS formalism of \citet{greisen}.
+By using this parametrization, the complete wavelength solution can be simply written into a FITS header (with the \verb|AWAV-GRA| ctype) that can then be understood by common FITS libraries such as \verb|gWCS| \citep{gwcs} or \verb|wcslib| \citep{wcslib}.
+As a result, non-linear wavelength solutions do \emph{not} require interpolating data onto a linear grid so they can be described with the simpler, linear FITS WCS keys.
+A welcome side-effect of this parametrization is that all of the parameters in the fit correspond to real physical properties of the observing spectrograph, which allows users to turn their knowledge of the instrument into tighter fit constraints and more accurate solutions.
 
-\subsection{The Author Checklist}
-The following checklist should be followed when writing a submission to a conference proceedings to be published by the ASP for ADASS. The references are to sections in the ADASS manuscript instructions.\footnote{Most URLs should be in a footnote like this one.  In this case, you can download the online material from \url{http://www.adass.org}.} 
+Further capabilities that improve fit solutions are: the ability to match the reference spectrum's resolution to that of the input spectrum; a fit parameter for estimating stray light in the input spectrum; the enforcement of \verb|astropy.units| throughout to eliminate mistakes caused by incorrect unit assumptions; and a fitter built on top of \verb|scipy.optimize| \citep{scipy} and \verb|lmfit| \citep{lmfit} that allows the user to easily change which parameters are fit, their bounds, and the core fitting algorithm used.
 
-\begin{itemize}
-\checklistitemize
+\swc{} is available for download from \verb|pypi| and full documentation (including examples) can be found at \url{https://docs.dkist.nso.edu/projects/solar-wavelength-calibration}.
 
-\item References must all use BibTeX entries in a .bib file. No use of \verb"\bibitem"! (Even though some older ASP templates have them.) (See References.)
-\item All references must be cited in the text, usually using \verb"\citet" or \verb"\citep".  Do not use \verb"\cite". (See References.)
-\item No LaTeX warnings. Particularly, no overfull hboxes or unresolved references. (See LaTeX warnings and errors.)
-\item No use of \verb"\usepackage" except for \verb"\usepackage{asp2023}". (See LaTeX packages and commands.)
-\item No use of \verb"\renewcommand" or \verb"\renewenvironment". (See LaTeX packages and commands.)
-\item Arguments to \verb"\citep" etc., should use ADS type references where possible, fall back on <author><year> or something suitably unique if not. (See References.)
-\item References in the text are all generated automatically (using \verb"\citep" etc), not put in explicitly as ordinary text that just looks like a generated reference. (See References.)
-\item Definitely no LaTeX errors. (See LaTeX warnings and errors.)
-\item Paper is the right length. References don't spill over into one more page. (See Length of Paper.)
-\item Paper has an abstract. (See Length of Paper.)
-\item References are to things that actually exist and can be expected to continue to exist. Not papers ``in preparation'' or URLs for blog items. (See References.)
-\item Graphics files have to be .eps encapsulated Postscript format. Yes they do! Sorry, but they do. (See Figures.)
-\item Name all the files properly:- figures are <paper>\_f<n>.eps, eg O1-3\_f1.eps. Paper names use dashes not periods, O1-3.tex not O1.3.tex. Posters now use the same naming convention as oral papers, e.g.\ X3-21. (See File names and Paper IDs.)
-\item Figure captions should make sense if the figure is printed in monochrome - because it will be! (See Figures.)
-\item Figures are legible at the size ADASS Proceedings volumes are printed, which is quite small. (See Figures.)
-\item Copyright forms signed and filled out - don't use electronic signatures. (See Miscellany.)
-\item Author lists follow the correct format: comma separated, with an `and' for the final author. (See Authors and Affiliations.)
-\item The first author of the paper must be the person who presented the paper at the conference. (See Authors and Affiliations.)
-\item No repetition of affiliations - list each organisation once, with multiple e-mail addresses if you really must. (See Authors and Affiliations.)
-\item Running heads should fit in the same horizontal space as the text does, not pushing the page numbers over to the right. (See LaTeX warnings and errors.)
-\item Run through a spelling checker. (I know that can be tricky with LaTeX.) (See Content and Typesetting.)
-\item Proofread, or have the text proofread, to check for proper English usage. In particular, note that ``allows to'' is not conventional English, and English uses articles (`a',`an',`the') in places where other languages, particularly Eastern European languages, don't have them. (See Content and Typesetting.)
-\end{itemize}
+\section{Software Overview}
+\label{sec:overview}
+Broadly speaking, \swc{} is organized into two packages: one that facilitates the definition and usage of a reference atlas, and one that encodes the physical model and performs the fit.
 
-\section{Compiling}
-It is highly recommended that all figures be non-`eps' format, i.e., `png' or `jpg.'  For this case, compiling this article is done simply by using the command \texttt{pdflatex} at least twice on the command line from inside the same folder as the article LaTeX `.tex' file.  If there are references to `eps' image files, pdfLaTeX will not work, and the images should be converted to a non-`eps' type of image file format.
+\subsection{The \texttt{atlas} Package}
+The abstract base class \verb|AtlasBase| defines the interface for atlas data expected by the rest of the software, specifically properties that return both a wavelength and transmission vector for solar and telluric spectra.
+Any atlas that is used for fitting must subclass this base class and populate these properties, but the user is free to define them however they like.
+For example, the telluric atlas transmission could be read from a lookup table or computed in real time based on a particular model of the atmosphere.
 
-\section{Text}
-Sometimes you just need to have different styles of fonts.  \emph{Sometimes you just need to have different styles of fonts.} \textbf{Sometimes you just need to have different styles of fonts.}
+\swc{} provides two useful atlas classes out of the box: \texttt{Atlas} (the default) downloads solar and telluric transmission spectra from the internet. It has a sensible default \citep{default_atlas}, but can easily retrieve any set of objects with a DOI. \texttt{LocalAtlas} exposes the required properties as arguments to \verb|__init__|, which allows a user to easily convert in-memory arrays to the format expected by \swc{}.
 
-Sometimes you just need to have different sizes of fonts.  {\small Sometimes you just need to have different sizes of fonts.} {\footnotesize Sometimes you just need to have different sizes of fonts.}  It would be very rare to require larger fonts within an ASP volume.
+\subsection{The \texttt{fitter} Package}
+The majority of the structure in the \verb|fitter| package defines the physical model used for fitting.
+The core object in this package is the \WCP{} class that holds all of the fitting priors: parameter values (or initial guesses if they are free in the fit), their bounds, and whether they are free or fixed in the fit.
+The full list of parameters for the physical model is shown in Table \ref{tab:params}.
+These parameters contain both the core WCS parameters that define the wavelength solution and parameters used to match the reference atlas spectral shape as closely as possible to that of the input spectrum (e.g., continuum level, resolving power, etc.).
 
-Do \emph{not} reduce the size of the main text font to try to squeeze more content into the paper. It will be restored by the editors and the paper will be rejected as too long.
-
-\section{Math}
-Sometimes authors include formulas inside the main text which should always be enclosed within \$ signs.  Look at the Pythagorean Formula $a^2 + b^2 = c^2$.
-
-Sometimes authors include formulas on their own lines.  This example uses the \verb"displaymath" environment which does not include an equation number.  To include an equation number, use the \verb"equation" environment.
-\begin{displaymath}
-c = \sqrt{a^2 + b^2} \qquad \textrm{Pythagorean Theorem}
-\end{displaymath}
-
-\section{Lists}
-\label{ex_lists}
-There are a lot of ways to make lists including itemized lists with bullets, for which you use  (\verb"\begin{itemize}"), numbered lists (\verb"\begin{enumerate}"), and description lists (\verb"\begin{description}").  This is an example of an itemized list.
-
-\subsection{Itemized Lists}
-Here is an itemized list:
-\begin{itemize}
-\item Item 1
-\item Item 2
-\end{itemize}
-
-
-\section{Table}
-Here is an example table that has three colums with various justification and row spacing.
-
-\begin{table}[!ht]
-\caption{Tables in \LaTeXe}
-\smallskip
-\begin{center}
-{\small
-\begin{tabular}{llc}  % l = left, c = centered
-\tableline
-\noalign{\smallskip}
-First Column & Second Column & Third Column:\\
-\noalign{\smallskip}
-\tableline
-\noalign{\smallskip}
-First Row, First Column & First Row, Second Column & First Row, Third Column \\
-Second Row, First Column & Second Row, Second Column & Second Row, Third Column \\
-Third Row, First Column & Third Row, Second Column & Third Row, Third Column \\
-\noalign{\smallskip}
-\tableline % Sometimes you just need a line between table rows
-\noalign{\smallskip}
-Fourth Row, First Column & ~ & Fourth Row, Third Column \\ % Sometimes you have empty cells
-\noalign{\smallskip} % Sometimes you just need space between table rows
-Fifth Row First Column & Fifth Row, Second Column & Fifth Row, Third Column\\ % No \\ if the last row
-\noalign{\smallskip}
-\tableline\
-\end{tabular}
-}
-\end{center}
+\begin{table}[ht]
+  \begin{center}
+    {\small
+    \caption{Full list of physical model parameters}
+    \label{tab:params}
+    \begin{tabular}{l|l|l}
+      \tableline
+      \textbf{variable name} & \textbf{description} & \textbf{WCS key}\\
+      \tableline
+      \verb|crval| & Reference wavelength & \verb|CRVALn|\\
+      \verb|dispersion| & Spectral dispersion & \verb|CDELTn|\\
+      \verb|grating_constant| & Grating constant & \verb|PVn_0|\\
+      \verb|order| & Spectral order & \verb|PVn_1|\\
+      \verb|incident_light_angle| & Incident light angle ($\alpha$) & \verb|PVn_2|\\
+      \verb|doppler_velocity| & Relative velocity b/t Sun and observer & -\\
+      \verb|continuum_level| & Overall scaling of input spectrum & -\\
+      \verb|resolving_power| & Spectrograph resolving power & -\\
+      \verb|opacity_factor| & Scaling factor for telluric opacity & -\\
+      \verb|straylight_fraction| & Fractional additive stray light & -\\
+      \hline
+    \end{tabular}
+    }
+  \end{center}
 \end{table}
-\noindent These tables can get a little messy, but this format is the most common.
 
-\section{Images}
-For some figures, see Figures \ref{ex_fig1}- \ref{ex_fig3}.
+\WCP{} is instantiated with some or all of the parameters listed in Table \ref{tab:params} (many have default values) and, optionally, an instance of the \verb|FitFlagsModel| and/or \verb|BoundsModel| classes.
+The \verb|FitFlagsModel| controls which input parameters are free in the fit and the \verb|BoundsModel| sets bounds on the fitted parameters.
+Setting reasonable fitting bounds is an excellent way for a user to use knowledge of their setup to improve fitting performance.
+%Bounds are required for some fitting alogrithms (e.g., \texttt{differential\allowbreak\_\allowbreak evolution}).
 
-These figures have been converted to the `png' image format.  Notice
-that the references to the figures do not need to include the file
-extension and that the pdfLaTeX compiler recognizes the non-`eps'
-image files.
+\subsection{Computing a Fit and Using the Output}
+The \WCF{} class is the top-level interface used to fit wavelength solutions.
+It is instantiated with instances of both a \WCP{} class and an \verb|Atlas| class and is then called directly with the input spectrum to be fit.
+The fitting call can take additional arguments that are passed to \verb|lmfit| or \verb|scipy.optimize| and can be used to set the details of the fitting algorithm.
 
- 
-\articlefigure[width=0.65\textwidth]{example.jpg}{ex_fig1}{Welcome to 1365.  Size adjusted to be a little smaller than full.}
-% It is possible to reduce the size of a figure among other changes (see the instructions).  Here is an example:
-% \articlefigure[width=.5\textwidth]{example_image}{ex_fig1_reduced}{Welcome to 1953 a little smaller.}
+When called, a \WCF{} object returns a \texttt{Fit\allowbreak Result} object that contains the results and information about the fit ($\chi^2$, etc.).
+\texttt{Fit\allowbreak Result} also has a method that returns a Python dictionary containing the full set of FITS header key/values that parametrize the best fit wavelength solution: \verb|CTYPEn|, \verb|CUNITn|, \verb|CRPIXn|, \verb|CRVALn|, \verb|CDELTn|, \verb|PVn_0|, \verb|PVn_1|, \verb|PVn_2| (the specific axis, \verb|n|, is set when calling the method).
 
-\articlefiguretwo{example}{example}{ex_fig2}{Now there are two of them.  \emph{Left:} An image from long ago.  \emph{Right:} The same exact thing.}
-% There is a figure command allowing for three figures:
-% \articlefigurethree{example.eps}{example.eps}{example.eps}{ex_fig1_triple}{Now there are three of them.}
+%% The result of a fit contains useful by-products of the fit and, most importantly, a method that prints out the full set of WCS keys needed to parametrize the fit according to the FITS standard.
+%% An example usage is show below where \verb|params| is an instance of \WCP{} and \verb|atlas| is an instance of \verb|Atlas|:
+%% {\footnotesize
+%% \begin{verbatim}
+%% >>> fitter = WavelengthCalibrationFitter(
+%%       input_parameters=params,
+%%       atlas=atlas
+%%       )
 
-\articlefigurefour{example}{example}{example}{example}{ex_fig3}{Now four of them?}
+%% # Run the actual fit
+%% >>> fit_result = fitter(
+%%       input_spectrum=spectrum,
+%%       method="differential_evolution",
+%%       tol=1e-10
+%%       )
 
-\clearpage % To force this stuff to happen by this point in the text, otherwise these will probably end up after the references.
+%% # Print the solution as a FITS header
+%% >>> print(fit_result.wavelength_parameters.to_header(axis_num=2))
+%% {'CTYPE2': 'AWAV-GRA',
+%%  'CUNIT2': 'nm',
+%%  'CRPIX2': 491,
+%%  'CRVAL2': 630.1492172228517,
+%%  'CDELT2': 0.001280789155906839,
+%%  'PV2_0': 2300,
+%%  'PV2_1': 34,
+%%  'PV2_2': 36.1524}
+%% \end{verbatim}
+%% }
 
-There are also the landscape versions \verb"\articlelandscapefigure" and \\
-\verb"\articlelandscapefiguretwo" which are further described in the instructions.
+\section{Extensibility}
+Great care has been made to allow a user to modify the core mechanisms of \swc{} to suit any peculiarities of their specific problem.
+The classes that define fitting priors (\WCP{} and \texttt{Atlas\allowbreak Base}) can be easily subclassed to add additional priors or modify behavior.
 
-\section{References}
-References must be provided in BibTeX format, in a .bib file, and should usually be referenced using \verb"\citet" or \verb"\citep". The file example.bib supplied with this template is taken from an ADASS 2015 paper, and includes references to previous ADASS proceedings 
-\citep[such as][]{1999ASPC..172..487P} and to papers in what was then the current 2015 proceedings (e.g.\ \citet{O11-4_adassxxv}). Note that the `TBD' entries that appear for papers in the current proceedings will be dealt with by the ADASS editors when the final volume is produced. The example .bib file has a large number of references unused by this template file; such unused references have been left in as an example, but should be removed before a paper is submitted.
+For example, \WCP{} can be modified to allow a custom continuum function to be fit simultaneously with the wavelength fit.
+This can be extremely useful for data with a non-flat continuum where a simple fit to the continuum could be affected by broad spectral lines.
+A full example of this modification can be found in the online documentation\footnote{\url{https://docs.dkist.nso.edu/projects/solar-wavelength-calibration/en/latest/advanced_usage.html\#custom-continuum-parameterization}}.
 
-\section{Conference Photographs}
+Finally, it should be noted that, while the default structure of the library is geared to solar data, at its core \swc{} is a tool for matching an input spectrum to a reference by fitting FITS WCS parameters.
+Simple changes to the reference spectrum and/or the fit parameters can allow fits for \emph{any} spectral data.
 
-At the end of this template you may find a commented line with the bookpartphoto where the editors could decided to add a conference photo,
-might there be enough room at the end of your paper. Leave this comment in, do not supply your own photos in this paper but contact the editors
-if you have some interesting shots.
+\section{Conclusion}
+\swc{} is a simple yet powerful tool for fitting wavelength solutions to spectral data.
+It is unique for its use of the FITS WCS parametrization and, while it is designed for solar data, its high extensibility potential makes it a viable tool for any type of spectral data.
 
-\acknowledgements The ASP would like to thank the dedicated researchers who are publishing with the ASP.  It will make things a lot easier if you keep this text on the same line as the \verb"\acknowledgements" command. Place it just before the bibliography. It's optional of course.
+\acknowledgements ADE thanks the team at the US National Science Foundation (NSF) Daniel K. Inouye Solar Telescope (DKIST) who co-wrote \swc{}, in particular A. Derks, K. Larson, T. Schad, and F. Watson.
+DKIST was built and is operated by the NSF National Solar Observatory, which is managed by the Association of Universities for Research in Astronomy, Inc., and funded under a cooperative agreement with the NSF.
+DKIST is located on land of spiritual and cultural significance to Native Hawaiian people.
+The use of this important site to further scientific knowledge is done so with appreciation and respect.
 
-
-\bibliography{C805}  % For BibTex
+\bibliography{C805}
 
 % if we have space left, we might add a conference photograph here. Leave commented for now.
 % \bookpartphoto[width=1.0\textwidth]{foobar.eps}{FooBar Photo (Photo: Any Photographer)}

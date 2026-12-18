@@ -2,6 +2,6 @@
 P = C805
 V = 1
 A = Eigenbrot
-E = you@example.edu
+E = aeigenbrot@nso.edu
 # your figures, named C805_f1.eps, C805_f2.png, ...
 FIGS = $(filter-out C805_inc.tex,$(wildcard C805_*))
