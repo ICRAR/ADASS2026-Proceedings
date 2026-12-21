@@ -84,6 +84,8 @@ From your paper's folder you can then run:
 |---|---|
 | `make pdf` | builds `<PID>.pdf` |
 | `make check` | checks your paper for common problems (see [Step 2](#step-2-check-your-manuscript)) |
+| `make fix` | replaces non-ASCII characters with their LaTeX equivalents, keeping the original as `<PID>.tex_1` |
+| `make words` | lists the words in your paper by how often they occur, to help choose [subject index entries](#adding-subject-index-entries) |
 | `make clean` | removes the build products |
 
 You don't need the `tar`, `zip` and `overleaf` targets any more.
@@ -106,13 +108,7 @@ It helps the editors if you add subject index entries for the important terms in
 %\ssindex{observatories!ground-based!VLT}
 ```
 
-`python3 Index.py <term>` searches the entries used in previous volumes, so you can reuse them and keep the index consistent. Full details are in an appendix of `ManuscriptInstructions.pdf`. For a quick word cloud of your paper, to see which terms are worth indexing:
-
-```
-detex C101.tex | grep -o -E '\w+' | sort | uniq -c | sort -n
-```
-
-If you don't have `detex`, use `cat`.
+`python3 Index.py <term>` searches the entries used in previous volumes, so you can reuse them and keep the index consistent. Full details are in an appendix of `ManuscriptInstructions.pdf`. For a quick word count of your paper, to see which terms are worth indexing, run `make words`. It needs `detex`; if you don't have it, run `make words DETEX=cat`.
 
 ### Adding ASCL index entries
 

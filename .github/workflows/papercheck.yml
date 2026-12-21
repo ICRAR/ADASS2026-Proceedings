@@ -3,10 +3,14 @@ name: PaperCheck
 # The ADASS PaperCheck ("make check"): PID and file names, packages, unprintable
 # characters, BibTeX references against citations, figures, author index and
 # running heads. It reads only the source files, so it needs no LaTeX build.
-# The signed copyright form is the one check left out (see below).
+# The signed copyright form is the one check left out (see below), and figures
+# may be in any format pdflatex reads, not only .eps (see ci/papercheck.py).
 
 on:
   pull_request:
+    # labeled: adding any label to a PR runs PaperCheck again on it, as it is
+    # now merged with main, which a re-run of an earlier run does not do
+    types: [opened, synchronize, reopened, labeled]
     paths:
       - 'papers/**'
   workflow_dispatch:
@@ -35,12 +39,12 @@ jobs:
         working-directory: papers/${{ matrix.pid }}
         run: |
           # authors email their signed copyright forms, so none is in the repo; give
-          # PaperCheck the blank form under the expected name, or it always fails
+          # PaperCheck a file under the expected name, or it always fails. It only
+          # looks for the name, and authors may have deleted the blank form.
           author=$(sed -n 's/^A *= *//p' makedefs)
-          form="copyrightForm_${{ matrix.pid }}_${author}.pdf"
-          [ -f "$form" ] || cp copyrightform.pdf "$form"
+          touch "copyrightForm_${{ matrix.pid }}_${author}.pdf"
 
-          if ! make check; then
+          if ! python3 -W ignore::SyntaxWarning ../../ci/papercheck.py "${{ matrix.pid }}" "$author"; then
             echo "::error file=papers/${{ matrix.pid }}/${{ matrix.pid }}.tex::PaperCheck reported problems for ${{ matrix.pid }}; the job log lists them"
             exit 1
           fi
